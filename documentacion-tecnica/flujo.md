@@ -73,7 +73,8 @@ sequenceDiagram
    (`segmentation.py`).
 4. **ROI.** `mask_to_original_space` devuelve la máscara a la rejilla original por vecino más cercano; se
    guardan `imagen.nii.gz` y `mascara.nii.gz` sin texto libre en la cabecera (`roi.py`, `io.save_nifti`).
-5. **Evaluación.** Si hay referencia, `dice` e `iou` se calculan en la rejilla original (`evaluation.py`).
+5. **Evaluación.** Si hay referencia, `dice`, `iou`, `hd95` y `distancia_media_superficie` se calculan en la
+   rejilla original (`evaluation.py`). La aplicación web guarda y muestra solo Dice e IoU.
 6. **Imagen con aviso** (fuera del pipeline, en `scripts/generar_roi.py` y en `ServicioProcesamiento`):
    `guardar_imagen_roi` dibuja el corte axial con más ROI, la superposición y la banda con
    `AVISO_EXPERIMENTAL` (`visualizacion.py`). En la aplicación se guarda como `roi.png` del trabajo.
@@ -100,8 +101,8 @@ sequenceDiagram
     P->>S: segment(prepared)
     S-->>P: máscara binaria (espacio preparado)
     P->>P: ROI (mask_to_original_space + save_nifti)
-    P->>P: evaluación (dice, iou si hay referencia)
-    P-->>G: PipelineOutput(image_path, mask_path, dice, iou, durations)
+    P->>P: evaluación (dice, iou, hd95 si hay referencia)
+    P-->>G: PipelineOutput(image_path, mask_path, dice, iou, hd95, durations)
     G->>V: guardar_imagen_roi(imagen, máscara, roi_prostate_13.png)
     V-->>G: índice del corte usado
     G-->>U: rutas, Dice/IoU y tiempos por etapa
