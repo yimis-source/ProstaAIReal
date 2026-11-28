@@ -29,7 +29,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # 2. Entorno del backend con las versiones exactas
 cd backend
-uv sync --extra dev          # crea backend/.venv e instala prosta_ai en modo editable
+uv sync --extra dev          # crea backend/.venv e instala las dependencias
+uv pip install -e . --no-deps   # instala prosta_ai en modo editable (uv sync no lo instala: pyproject.toml no declara [build-system])
 cd ..
 
 # 3. Comprobar
