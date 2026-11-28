@@ -67,3 +67,90 @@ python scripts/analizar_errores.py --peores reports/evaluacion/<informe>_32casos
   que la imagen, es binaria, la cabecera no tiene texto libre y el Dice recalculado coincide con el del informe.
 - `reports/evaluacion/analisis_errores_2026-11-11.md`: análisis de prostate_07, prostate_10, prostate_28 y
   prostate_46 (ver [Limitaciones](limitaciones.md)).
+
+## API web
+
+Desde `backend/`, con las dependencias de `pyproject.toml` instaladas:
+
+```bash
+cd backend
+uvicorn prosta_ai.api.app:create_app --factory --reload --port 8000
+curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.6.0"}
+```
+
+Todas las rutas van bajo `/api`; los errores responden `{"detalle": "..."}` (el 422 añade `campos`). Los
+orígenes permitidos por CORS se leen de `PROSTA_CORS_ORIGINS` (separados por comas; por defecto
+`http://localhost:5173`). La documentación interactiva queda en `http://localhost:8000/docs`. Uso académico,
+no diagnóstico.
+
+### Procesar un estudio por la API (CU03)
+
+Con PostgreSQL activo (`scripts/postgres_local.sh iniciar` y `alembic upgrade head` desde `backend/`) y
+`PROSTA_MODELO_DIR` apuntando a la carpeta de pesos. Al arrancar, la API marca como `fallido` los trabajos que
+quedaron `en proceso` en un cierre anterior y levanta la tarea en segundo plano, que toma los trabajos
+`pendiente` de uno en uno (cada `PROSTA_WORKER_INTERVALO_S` segundos si no hay ninguno; se apaga con
+`PROSTA_WORKER_ACTIVO=false`).
+
+```bash
+# 1. Cuenta y token (el primer acceso crea la cuenta)
+TOKEN=$(curl -s -X POST localhost:8000/api/acceso -H 'Content-Type: application/json' \
+  -d '{"alias":"estudiante01","contrasena":"clave-segura-1","confirmacion":"clave-segura-1"}' \
+  | python -c 'import sys,json; print(json.load(sys.stdin)["token"])')
+
+# 2. Cargar el estudio (la referencia es opcional; sin ella Dice e IoU quedan en null)
+curl -s -X POST localhost:8000/api/estudios -H "Authorization: Bearer $TOKEN" \
+  -F archivos=@estudio.nii.gz -F referencia=@mascara.nii.gz      # {"id": 1, ..., "estado": "listo para procesar"}
+
+# 3. Procesar: responde 201 de inmediato con el trabajo pendiente y sus 5 etapas
+curl -s -X POST localhost:8000/api/estudios/1/procesar -H "Authorization: Bearer $TOKEN"
+
+# 4. Consultar el trabajo hasta que quede completado o fallido (la interfaz lo hace cada 2 s)
+curl -s localhost:8000/api/trabajos/1 -H "Authorization: Bearer $TOKEN"
+
+# 5. Detalle del estudio: estado visible, Dice/IoU del último trabajo y la lista de trabajos
+curl -s localhost:8000/api/estudios/1 -H "Authorization: Bearer $TOKEN"
+```
+
+| Respuesta | Cuándo |
+|---|---|
+| `201` | Trabajo creado en `pendiente` |
+| `404` «Estudio no encontrado.» / «Trabajo no encontrado.» | No existe o es de otro usuario |
+| `409` «El estudio no es compatible y no se puede procesar.» | El estudio quedó `no compatible` |
+| `409` «El estudio ya tiene un procesamiento pendiente o en curso.» | Ya hay un trabajo `pendiente` o `en proceso`; tras un `fallido` o un `completado` se puede volver a procesar |
+
+Si una etapa falla, el trabajo trae `etapa_fallida` y `mensaje_error`, y las etapas siguientes quedan en
+`pendiente`. Prueba del 26/11/2026 con `prostate_13` (caso público de MSD) y su máscara, en CPU: el trabajo pasó
+por `pendiente` → `en proceso` → `completado` en 21,5 s desde «Procesar» (segmentación 17,5 s) y el resultado
+quedó con Dice 0,901 e IoU 0,820, igual que en la evaluación del modelo.
+
+### Ver la ROI de un trabajo (CU04)
+
+Cuando el trabajo queda `completado`, dos rutas alimentan la pantalla de resultados:
+
+```bash
+# Métricas, número de cortes, forma del volumen y el aviso de uso no diagnóstico
+curl -s localhost:8000/api/trabajos/1/resultado -H "Authorization: Bearer $TOKEN"
+# {"id_trabajo":1,"codigo":"EST-0001","dice":0.901,"iou":0.82,"tiempo_total_s":17.26,
+#  "modelo":{"nombre":"prostate_mri_anatomy","version":"0.3.6"},"cortes":20,"forma":[320,320,20],"aviso":"..."}
+
+# Un corte axial en PNG: la imagen en gris y, encima, la máscara (RGBA, fondo transparente)
+curl -s localhost:8000/api/trabajos/1/corte/12 -H "Authorization: Bearer $TOKEN" -o corte.png
+curl -s "localhost:8000/api/trabajos/1/corte/12?capa=mascara" -H "Authorization: Bearer $TOKEN" -o roi.png
+```
+
+- `dice` e `iou` quedan en `null` si el estudio se cargó sin máscara de referencia.
+- `indice` va de `0` a `cortes - 1`. Las dos capas tienen el mismo tamaño (ancho = `forma[0]`, alto =
+  `forma[1]`), así que la interfaz las apila; para ver la imagen sin la ROI solo oculta la capa `mascara`.
+- El volumen se lee una vez por trabajo y queda en un caché pequeño en memoria (los últimos 4 trabajos):
+  mover el deslizador no vuelve a leer el NIfTI.
+
+| Respuesta | Cuándo |
+|---|---|
+| `404` «Trabajo no encontrado.» | No existe o es de otro usuario |
+| `404` «El trabajo no tiene resultado disponible.» | El trabajo no está `completado` |
+| `422` «El corte debe estar entre 0 y 19.» | `indice` fuera de rango (el número final depende de `cortes`) |
+| `422` «Datos no válidos.» con `campos: ["capa"]` | `capa` no es `imagen` ni `mascara` |
+
+Prueba del 27/11/2026 con `prostate_13` y su máscara: Dice 0,901, 20 cortes, forma `[320, 320, 20]`; los cortes
+salen en menos de 10 ms una vez cargado el volumen y, en el corte 12 (el de más máscara), la capa `mascara` tiene
+3395 píxeles visibles sobre la próstata y el resto transparente.
