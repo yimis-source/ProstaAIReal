@@ -3,7 +3,8 @@
 Responsable: Sergio Gabriel Meneses Silva (Gerente de soporte). Ciclo 3; actualizado en el ciclo 4.
 
 Objetivo: que los cinco integrantes y Google Colab ejecuten el pipeline con **las mismas versiones** (RA-01).
-Las versiones quedan fijadas en `backend/pyproject.toml`; no instale otras sin pasar por control de cambios.
+Las dependencias directas quedan fijadas en `backend/pyproject.toml`; las transitivas no (ver
+`documentacion-tecnica/limitaciones.md`). No instale otras versiones sin pasar por control de cambios.
 
 ## Versiones fijadas
 
@@ -29,7 +30,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # 2. Entorno del backend con las versiones exactas
 cd backend
-uv sync --extra dev          # crea backend/.venv e instala prosta_ai en modo editable
+uv sync --extra dev          # crea backend/.venv e instala las dependencias
+uv pip install -e . --no-deps   # instala prosta_ai en modo editable (uv sync no lo instala: pyproject.toml no declara [build-system])
 cd ..
 
 # 3. Comprobar
@@ -55,7 +57,7 @@ en `.gitignore`. Antes de cada commit revise
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `numpy.core.multiarray failed to import` | Se instaló numpy 2.x | `uv sync` de nuevo (vuelve a 1.26.4) |
-| `ModuleNotFoundError: prosta_ai` | Se ejecutó fuera del entorno o sin instalar el backend | Usar `backend/.venv/bin/python` desde la raíz del repositorio |
+| `numpy.core.multiarray failed to import` | Se instaló numpy 2.x | `uv sync --extra dev` (vuelve a 1.26.4) y después `uv pip install -e . --no-deps` |
+| `ModuleNotFoundError: prosta_ai` | Se ejecutó fuera del entorno o sin instalar el backend | Usar `backend/.venv/bin/python` desde la raíz del repositorio; si sigue, en `backend/`: `uv sync --extra dev` y después `uv pip install -e . --no-deps` |
 | La descarga de torch pesa 2 GB | Se tomó el índice con CUDA | Revisar que `[tool.uv.sources]` apunte a `pytorch-cpu` |
 | En Colab pide reiniciar tras instalar | Colab ya trae otras versiones cargadas | Reiniciar el entorno y seguir desde la celda de clonado |

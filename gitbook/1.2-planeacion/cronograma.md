@@ -29,6 +29,8 @@ Diagrama de Gantt con los ciclos, las actividades por rango de ID, los hitos H00
 
 Los números del diagrama son los ID de la [Lista de actividades](lista-de-actividades.md) y los H001 a H009 son los de la [Lista de hitos](lista-de-hitos.md); las llaves indican los responsables y los días en gris son festivos.
 
+**Fechas reales:** los ciclos 3 y 4 se replanificaron para adelantar su cierre (10/11 y 12/11), el ciclo 5 cerró el 23/11 y, por el adelanto de la entrega final al 28/11, los ciclos 6 y 7 se replanificaron el 24/11 y el 27/11: los dos cierran el 27/11. Ver [Lanzamientos y postmortems de los ciclos](../1.4-monitoreo-y-control/ciclos-tsp.md) y [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md).
+
 ## Documento original
 
 * [Cronograma (PNG)](../carpeta-docs.md) — `docs/docsf/1.2 Planeación/1.2.2.3 Cronograma del proyecto (corregido).png`
