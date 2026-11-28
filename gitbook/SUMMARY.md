@@ -30,10 +30,20 @@
 * [Arquitectura de software](1.3-ejecucion/arquitectura-de-software.md)
 * [Justificación de la arquitectura de software](1.3-ejecucion/justificacion-arquitectura.md)
 * [Arquitectura de datos](1.3-ejecucion/arquitectura-de-datos.md)
+* [Contrato de la API](1.3-ejecucion/contrato-api.md)
+* [Evaluación del modelo y rendimiento (RR-01)](1.3-ejecucion/evaluacion-y-rendimiento.md)
 
 ## 1.4 Monitoreo y control
 
 * [Artefactos de control TSP](1.4-monitoreo-y-control/artefactos-tsp.md)
+* [Lanzamientos y postmortems de los ciclos](1.4-monitoreo-y-control/ciclos-tsp.md)
+* [Replanificación de los ciclos 6 y 7](1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md)
+* [Matriz de trazabilidad de implementación (T6)](1.4-monitoreo-y-control/trazabilidad-t6.md)
+
+## 1.5 Cierre
+
+* [Riesgos residuales](1.5-cierre/riesgos-residuales.md)
+* [Registro de decisiones](1.5-cierre/registro-de-decisiones.md)
 
 ## Anexos
 
