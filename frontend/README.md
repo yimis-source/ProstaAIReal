@@ -40,7 +40,7 @@ npm run preview   # sirve dist/ en http://localhost:4173, con el mismo proxy de 
 | `/cargar` | CU02 Cargar estudio: imagen NIfTI y máscara de referencia opcional (50 MB por archivo, 150 MB por estudio) | Sí |
 | `/estudios/:id/estado` | CU03 Estado del procesamiento: botón «Procesar» y las 5 etapas, consultadas cada 2 s | Sí |
 | `/estudios/:id/roi` | CU04 ROI: visor de cortes y panel «¿Qué estoy viendo?» | Sí |
-| `/estudios` | CU05 Mis estudios: historial con estado, Dice e IoU | Sí |
+| `/estudios` | CU05 Mis estudios: historial con estado y Dice | Sí |
 
 Sin sesión, las rutas protegidas llevan a `/acceso` y, al ingresar, vuelven a la ruta pedida. El token y el alias se guardan en `sessionStorage` y se borran al cerrar la pestaña o ante un 401.
 

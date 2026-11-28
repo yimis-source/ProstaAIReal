@@ -30,8 +30,8 @@ Versiones fijadas en `backend/pyproject.toml`:
 
 Solo las dependencias directas están fijadas. El repositorio no versiona `uv.lock` ni `.python-version`, así que
 las dependencias transitivas se resuelven al instalar y pueden variar de un equipo a otro (ver
-[Limitaciones](limitaciones.md)). `uv sync` crea un `backend/uv.lock` local; `.gitignore` no lo excluye, así que aparece en `git status` como
-archivo sin seguimiento: no se agrega a los commits.
+[Limitaciones](limitaciones.md)). `uv sync` crea un `backend/uv.lock` local; `.gitignore` lo excluye, así que no aparece en `git status` ni se
+versiona.
 
 ## Entorno
 

@@ -92,7 +92,7 @@ de Vite. Con todo en marcha, `http://localhost:5173` abre la interfaz:
 | `/cargar` | Cargar estudio (CU02) | Imagen NIfTI y máscara de referencia opcional; al cargar va al estado |
 | `/estudios/:id/estado` | Estado (CU03) | Botón «Procesar» y avance de las 5 etapas, consultado cada 2 s; «Ver resultado» al completar |
 | `/estudios/:id/roi` | ROI (CU04) | Visor de cortes con la ROI, opacidad y panel «¿Qué estoy viendo?» |
-| `/estudios` | Mis estudios (CU05) | Historial con estado, Dice e IoU del último trabajo |
+| `/estudios` | Mis estudios (CU05) | Historial con estado y Dice del último trabajo |
 
 `/cargar` y `/estudios/...` piden sesión; sin ella llevan a `/acceso` y vuelven a la ruta pedida al ingresar.
 Todas las pantallas muestran el aviso de uso no diagnóstico en el pie.
