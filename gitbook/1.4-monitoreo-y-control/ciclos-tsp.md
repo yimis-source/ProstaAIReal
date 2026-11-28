@@ -7,7 +7,7 @@ Registros TSP de cada ciclo: el lanzamiento fija objetivos, alcance, tareas y ho
 | Campo | Detalle |
 |---|---|
 | Paquete EDT | 1.4.1 (ciclo planning y ciclo review de cada ciclo) |
-| Fecha y versión | Del ciclo 1 (octubre de 2026) al lanzamiento del ciclo 7 replanificado el 27/11/2026; LOGT versión L14 y LOGD versión D6.3, del 27/11/2026 |
+| Fecha y versión | Del ciclo 1 (octubre de 2026) al lanzamiento del ciclo 7 replanificado el 27/11/2026; LOGT versión L14 y LOGD versión D6.4, del 27/11/2026 |
 | Autores | Fernando José Angulo Núñez (Gerente de planeación): lanzamientos, postmortems y LOGT; Juan David Riascos Erazo (Gerente de calidad y proceso): LOGD |
 | Formato | Markdown en el repositorio |
 
@@ -19,7 +19,7 @@ Registros TSP de cada ciclo: el lanzamiento fija objetivos, alcance, tareas y ho
 * **Postmortem del ciclo 6 (27/11):** las 18 tareas terminadas; 88 h reales frente a 81 h plan (+9 %); valor ganado del 100 %; 21 defectos del ciclo en el LOGD; código congelado el 27/11 a media tarde con `v0.6-ciclo6`. Entregó CU01 a CU05 (CU02 solo con NIfTI); quedaron fuera CU06, el visor 3D y DICOM, y RU-01 no se hizo con personas.
 * **Lecciones del ciclo 6:** el contrato de la API antes del código permitió trabajar en paralelo; integrar un día antes del cierre dio tiempo de corregir; un requisito se mide sobre la versión que se entrega.
 * **Lanzamiento del ciclo 7 (25/11) y su replanificación (27/11):** el cierre del ciclo 7 pasa al 27/11, junto con el del ciclo 6, y el plan sube de 27 h a 30 h (documentación técnica, README y GitBook). El 28/11 queda como margen. El acta de aceptación, el Informe de Fin de Proyecto y las lecciones aprendidas se preparan fuera del repositorio.
-* **LOGT y LOGD:** horas plan y reales por tarea, ayudas entre integrantes y valor ganado; defectos D-001 a D-032 con su fase de inyección y de remoción. D-006 («Ejecutar» en lugar de «Procesar»), abierto desde el ciclo 2, quedó cerrado el 27/11.
+* **LOGT y LOGD:** horas plan y reales por tarea, ayudas entre integrantes y valor ganado; defectos D-001 a D-033 con su fase de inyección y de remoción (21 del ciclo 6; D-024 y D-033 del ciclo 7). D-006 («Ejecutar» en lugar de «Procesar»), abierto desde el ciclo 2, quedó cerrado el 27/11.
 * **Marco:** los artefactos y las métricas están descritos en [Artefactos de control TSP](artefactos-tsp.md); la replanificación, en [Replanificación de los ciclos 6 y 7](replanificacion-ciclos-6-y-7.md).
 
 ## Documento original

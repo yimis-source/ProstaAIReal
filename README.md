@@ -35,7 +35,7 @@ a ese día.
 | Ciclo 4 | Generación de la región de interés (ROI) e imagen con aviso no clínico | Cerrado (12/11, `v0.4-ciclo4`; replanificado desde el 20/11) |
 | Ciclo 5 | Evaluación técnica del modelo: métricas, análisis de errores, ajuste fino y límites | Cerrado (23/11, `v0.5-ciclo5`) |
 | Ciclo 6 | Aplicación web integrada (Entregables 6 y 7) | Cerrado (27/11, `v0.6-ciclo6`; replanificado desde el 02/12) |
-| Ciclo 7 | Cierre académico (Entregable 8) | En cierre (27/11, `v0.7-ciclo7`; replanificado desde el 09/12) |
+| Ciclo 7 | Cierre académico (Entregable 8) | En cierre (27/11; la etiqueta `v0.7-ciclo7` va en el merge de cierre a `main`; replanificado desde el 09/12) |
 
 ## Qué hace la aplicación
 

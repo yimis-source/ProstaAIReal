@@ -22,6 +22,7 @@ Modelo UML de las interacciones del usuario académico con Prosta-AI; sustenta l
 * **CU04** Visualizar y comparar la ROI.
 * **CU05** Consultar estudios y resultados registrados.
 * **CU06** Consultar orientación mediante agentes de IA (opcional).
+* **En la versión entregada:** CU06 y su pantalla quedaron fuera (replanificación del 24/11; ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md)). En la interfaz, CU03 se inicia con el botón «Procesar», como pide la SRS; el defecto D-006 («Ejecutar» en lugar de «Procesar») quedó cerrado el 27/11.
 * Los casos de uso se enlazan con los requisitos en el [SRS](requisitos.md) y con las pantallas del [diseño de interfaz](diseno-de-interfaz.md).
 
 ## Documento original
