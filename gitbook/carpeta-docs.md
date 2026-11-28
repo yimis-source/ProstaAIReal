@@ -14,4 +14,4 @@ Junto a cada enlace de este libro aparece la ruta exacta del archivo dentro del 
 | `docs/datos/` | Fichas y revisiones de los conjuntos de datos. |
 | `docs/diseno/` | Diseño del visor y textos de la región de interés. |
 | `docs-tecnicos/` | Modelo preentrenado y licencias. |
-| `reports/` | Resultados de los scripts: datos, calidad, división, evaluación del modelo, rendimiento (RR-01) y ROI. |
+| `reports/` | Resultados de los scripts: datos, calidad, división, evaluación del modelo, rendimiento (RR-01), reproducibilidad (RA-01) y ROI. |

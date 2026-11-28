@@ -31,7 +31,7 @@
 * [Justificación de la arquitectura de software](1.3-ejecucion/justificacion-arquitectura.md)
 * [Arquitectura de datos](1.3-ejecucion/arquitectura-de-datos.md)
 * [Contrato de la API](1.3-ejecucion/contrato-api.md)
-* [Evaluación del modelo y rendimiento (RR-01)](1.3-ejecucion/evaluacion-y-rendimiento.md)
+* [Evaluación del modelo, rendimiento (RR-01) y reproducibilidad (RA-01)](1.3-ejecucion/evaluacion-y-rendimiento.md)
 
 ## 1.4 Monitoreo y control
 

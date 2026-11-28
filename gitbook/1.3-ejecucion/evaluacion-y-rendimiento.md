@@ -1,14 +1,14 @@
-# Evaluación del modelo y rendimiento (RR-01)
+# Evaluación del modelo, rendimiento (RR-01) y reproducibilidad (RA-01)
 
-Evidencias de calidad del producto: las métricas del modelo en el conjunto de prueba (ciclo 5) y el tiempo de procesamiento de un estudio por la API web (ciclo 6).
+Evidencias de calidad del producto: las métricas del modelo en el conjunto de prueba (ciclo 5), el tiempo de procesamiento de un estudio por la API web (ciclo 6) y la reproducibilidad desde un clon limpio (RA-01, ciclo 7).
 
 ## Ficha
 
 | Campo | Detalle |
 |---|---|
 | Paquete EDT | 1.3.4 (pruebas: evaluación técnica del modelo y pruebas del producto) |
-| Fecha y versión | Informe de métricas del ciclo 5 (evaluación del 19/11/2026, tarea 1605); RR-01 por la API del 27/11/2026 (tarea 1715) |
-| Autores | Equipo Prosta-AI; RR-01 por la API: Fernando José Angulo Núñez (Tester) |
+| Fecha y versión | Informe de métricas del ciclo 5 (evaluación del 19/11/2026, tarea 1605); RR-01 por la API del 27/11/2026 (tarea 1715); RA-01 del 27/11/2026 (tarea 1807) |
+| Autores | Equipo Prosta-AI; RR-01 por la API y RA-01: Fernando José Angulo Núñez (Tester) |
 | Formato | Markdown en el repositorio |
 
 ## Contenido principal
@@ -21,9 +21,11 @@ Evidencias de calidad del producto: las métricas del modelo en el conjunto de p
 * **Métricas por la API:** Dice medio 0,892 e IoU medio 0,807, los mismos valores de la evaluación del modelo.
 * **Límites:** cinco casos y un solo equipo; los tiempos de CPU no se comparan con los de GPU (Colab), que medían solo la inferencia, sin la API ni la base.
 * **Versión medida:** la API de `desarrollo` antes de integrar la ruta del resultado; el script tomó Dice e IoU del detalle del estudio (defecto D-032).
+* **RA-01:** desde un clon limpio, 241 pruebas en verde y `prostate_34` con Dice 0,910 por la API; **se cumple con observaciones** (transitivas sin fijar, proxy de Vite fijo en el puerto 8000).
 
 ## Documento original
 
 * [Informe de métricas y límites del ciclo 5 (Markdown)](../carpeta-docs.md) — `reports/evaluacion/informe_metricas_ciclo5.md`
 * [RR-01 por la API con los casos de prueba (Markdown)](../carpeta-docs.md) — `reports/rendimiento/rr01_api_2026-11-27.md`
+* [RA-01, reproducibilidad desde un clon limpio (Markdown)](../carpeta-docs.md) — `reports/reproducibilidad/ra01_2026-11-27.md`
 * [Modelo y licencias (Markdown)](../carpeta-docs.md) — `docs-tecnicos/modelo-y-licencias.md`

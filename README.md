@@ -69,6 +69,9 @@ Detalle en el [análisis de impacto del recorte](docs/gestion/replanificacion/im
 - **RR-01 por la API** ([informe del 27/11](reports/rendimiento/rr01_api_2026-11-27.md)): los 5 casos de prueba
   enviados por la API web en CPU (AMD Ryzen 5 5600G, sin GPU). Procesamiento: media 15,2 s y máximo 17,5 s; de
   punta a punta, con la carga: media 20,8 s y máximo 24,0 s, frente a 120 s. **Se cumple.**
+- **RA-01** ([informe del 27/11](reports/reproducibilidad/ra01_2026-11-27.md)): desde un clon limpio, 241 pruebas
+  en verde y `prostate_34` con Dice 0,910 por la API; **se cumple con observaciones** (transitivas sin fijar, proxy
+  de Vite fijo en el puerto 8000).
 - Antes, sin la API: 13–16 s por estudio en CPU con memoria pico ≈ 2 GB
   ([tarea 1408](reports/rendimiento/rendimiento_1408_2026-11-07.md)); en GPU (Colab, Tesla T4) unos 5 s por estudio
   ([tarea 1602](reports/rendimiento/rendimiento_1408_gpu_2026-11-13.md)). Las cifras de CPU y GPU no son comparables.
@@ -84,7 +87,7 @@ superior y PostgreSQL (`initdb`, `pg_ctl`) en el `PATH`.
 
 ```bash
 # Desde la raíz del repositorio
-cd backend && uv sync --extra dev && cd ..             # entorno de Python (PyTorch de CPU)
+cd backend && uv sync --extra dev && uv pip install -e . --no-deps && cd ..   # entorno de Python (PyTorch de CPU) y paquete prosta_ai
 backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate (CC BY-SA 4.0) en datos/
 backend/.venv/bin/python scripts/descargar_modelo.py   # modelos/prostate_mri_anatomy (Apache 2.0)
 scripts/postgres_local.sh iniciar                      # clúster local en .pgdata/, puerto 5433
@@ -95,7 +98,7 @@ backend/.venv/bin/python -m pytest -q                  # pruebas
 cd backend && .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000
 
 # Terminal 2: interfaz en http://localhost:5173
-cd frontend && npm install && npm run dev
+cd frontend && npm ci && npm run dev
 ```
 
 La configuración se lee de variables `PROSTA_*` o de `backend/.env` (copiar `backend/.env.example`). La
@@ -126,7 +129,8 @@ entrenamiento/         División por paciente, evaluación (evaluar.py) y ajuste
 scripts/               Descarga, inventario, anonimización, control de calidad, conversión, fuga, ROI, rendimiento
                        y PostgreSQL local
 tests/                 Pruebas de los scripts (las del backend están en backend/tests/)
-reports/               datos/, calidad/, division/, evaluacion/, rendimiento/ y roi/: resultados de los scripts
+reports/               datos/, calidad/, division/, evaluacion/, rendimiento/, reproducibilidad/ (RA-01) y roi/: resultados
+                       de los scripts y de las pruebas
 docs/gestion/          Metodología TSP, trazabilidad, registros TSP (tsp/), replanificación y cierre
 docs/ejecucion/        Requisitos, arquitectura, módulos, modelo de datos y contrato de la API
 docs/datos/            Criterios, fichas de licencia, revisiones en 3D Slicer, informe de datos, protocolo de evaluación
