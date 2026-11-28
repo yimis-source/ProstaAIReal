@@ -21,7 +21,7 @@ Control de cambios por el adelanto de la entrega final al 28/11/2026: análisis 
 * **Sale:** CU06 (RF-20 a RF-22, Could) y el visor 3D, que no es requisito de la SRS.
 * **Calidad reducida:** RU-01 queda en una prueba corta, que al final no se hizo, y no hay pruebas automatizadas de la interfaz.
 * **Informe al Propietario:** qué cambia, por qué se recorta, qué se entrega el 28/11, qué queda condicionado o fuera y el efecto en los criterios de aceptación del Acta. Su respuesta no está registrada en el repositorio.
-* **Seguimiento:** el resultado del recorte se mide en la [trazabilidad T6](trazabilidad-t6.md) y en el [postmortem del ciclo 6](ciclos-tsp.md); los riesgos que deja están en [Riesgos residuales](../1.5-cierre/riesgos-residuales.md).
+* **Seguimiento:** el resultado del recorte se mide en la [trazabilidad T6 y T7](trazabilidad-t6.md) y en el [postmortem del ciclo 6](ciclos-tsp.md); los riesgos que deja están en [Riesgos residuales](../1.5-cierre/riesgos-residuales.md).
 
 ## Documento original
 

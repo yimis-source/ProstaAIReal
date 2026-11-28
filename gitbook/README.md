@@ -27,12 +27,12 @@ La parte de gestión sigue la Estructura de Desglose del Trabajo (EDT) por grupo
 | 1.1 Inicio | Acta de constitución y matriz de partes interesadas | [Acta de constitución](1.1-inicio/acta-de-constitucion.md) |
 | 1.2 Planeación | Planes de dirección, alcance, tiempo y calidad; trazabilidad, EDT, actividades, hitos y cronograma | [Plan para la dirección](1.2-planeacion/plan-para-la-direccion.md) |
 | 1.3 Ejecución | Requisitos, casos de uso, diseño, arquitecturas, contrato de la API, evaluación del modelo y rendimiento | [Requisitos](1.3-ejecucion/requisitos.md) |
-| 1.4 Monitoreo y control | Artefactos de control TSP, lanzamientos y postmortems, replanificación de los ciclos 6 y 7 y trazabilidad T6 | [Artefactos TSP](1.4-monitoreo-y-control/artefactos-tsp.md) |
+| 1.4 Monitoreo y control | Artefactos de control TSP, lanzamientos y postmortems, replanificación de los ciclos 6 y 7 y trazabilidad T6 y T7 | [Artefactos TSP](1.4-monitoreo-y-control/artefactos-tsp.md) |
 | 1.5 Cierre | Riesgos residuales y registro de decisiones | [Riesgos residuales](1.5-cierre/riesgos-residuales.md) |
 
 ## Estado final
 
-Los ciclos 1 a 6 están cerrados; el ciclo 7 es el de cierre académico. La aplicación entrega CU01 a CU05 (la carga, solo con NIfTI). Quedaron fuera CU06 (asistente de IA), el visor 3D y la carga de DICOM, y la prueba de usabilidad RU-01 no se hizo. En los 5 casos de prueba el modelo da un Dice de 0,8925 ± 0,0340 y, por la API web, ningún estudio pasa de 24,0 s de punta a punta frente a los 120 s de RR-01. RA-01 se cumple con observaciones: desde un clon limpio, 241 pruebas en verde y `prostate_34` con Dice 0,910 por la API (quedan sin fijar las dependencias transitivas y el proxy de Vite va fijo al puerto 8000). Detalle en [Replanificación de los ciclos 6 y 7](1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md), [Trazabilidad T6](1.4-monitoreo-y-control/trazabilidad-t6.md) y [Evaluación del modelo y rendimiento](1.3-ejecucion/evaluacion-y-rendimiento.md).
+Los ciclos 1 a 6 están cerrados; el ciclo 7 es el de cierre académico. La aplicación entrega CU01 a CU05 (la carga, solo con NIfTI). Quedaron fuera CU06 (asistente de IA), el visor 3D y la carga de DICOM, y la prueba de usabilidad RU-01 no se hizo. En los 5 casos de prueba el modelo da un Dice de 0,8925 ± 0,0340 y, por la API web, ningún estudio pasa de 24,0 s de punta a punta frente a los 120 s de RR-01. RA-01 se cumple con observaciones: desde un clon limpio, 241 pruebas en verde y `prostate_34` con Dice 0,910 por la API (quedan sin fijar las dependencias transitivas y el proxy de Vite va fijo al puerto 8000). Detalle en [Replanificación de los ciclos 6 y 7](1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md), [Trazabilidad T7](1.4-monitoreo-y-control/trazabilidad-t6.md) y [Evaluación del modelo y rendimiento](1.3-ejecucion/evaluacion-y-rendimiento.md).
 
 ## Calendario de hitos
 

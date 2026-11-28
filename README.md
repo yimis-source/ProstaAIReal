@@ -56,7 +56,7 @@ Quedó fuera de la versión entregada, por la replanificación del 24/11:
 
 Detalle en el [análisis de impacto del recorte](docs/gestion/replanificacion/impacto_ciclo6.md), el
 [informe al Propietario del Proyecto](docs/gestion/replanificacion/informe_docente_ciclo6.md) y la sección
-«Alcance excluido y pendiente» de la [trazabilidad T6](docs/gestion/trazabilidad.md).
+«Alcance excluido y no realizado» de la [trazabilidad T7](docs/gestion/trazabilidad.md).
 
 ## Resultados
 
@@ -169,8 +169,9 @@ postmortem en [`docs/gestion/tsp/`](docs/gestion/tsp/).
 | 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11: cierre el 27/11, 30 h) | Al cerrar el ciclo |
 
 - Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md).
-- [Trazabilidad T6](docs/gestion/trazabilidad.md): los 39 requisitos de la SRS con su evidencia; de los 29 Must,
-  27 completos y 2 sin la parte de DICOM.
+- [Trazabilidad T7](docs/gestion/trazabilidad.md), foto final al cierre del ciclo 7: los 39 requisitos de la SRS con su
+  evidencia; de los 29 Must, 27 completos y 2 sin la parte de DICOM; RA-01 cumplido con observaciones y RU-01 no
+  realizada.
 - Replanificación de los ciclos 6 y 7: [análisis de impacto](docs/gestion/replanificacion/impacto_ciclo6.md) e
   [informe al Propietario del Proyecto](docs/gestion/replanificacion/informe_docente_ciclo6.md).
 - Cierre: [riesgos residuales](docs/gestion/cierre/riesgos_residuales.md) y

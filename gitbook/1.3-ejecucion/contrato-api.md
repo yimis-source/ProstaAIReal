@@ -20,7 +20,7 @@ Define las rutas, los formatos, los estados y los errores de la API web antes de
 * **Etapas del trabajo:** control de calidad, preparación, segmentación, ROI y evaluación, en ese orden; si una falla, el trabajo trae la etapa fallida y el mensaje (RF-08).
 * **Rutas:** salud; verificación del alias y acceso (CU01); carga y detalle del estudio (CU02); procesar y estado del trabajo (CU03); resultado y cortes con capa de imagen o de máscara (CU04); lista de estudios del usuario (CU05).
 * **Fuera del contrato:** el asistente de CU06, el borrado de estudios, la exportación y el visor 3D, por el recorte del alcance del ciclo 6 (ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md)).
-* **Uso posterior:** la [matriz de trazabilidad T6](../1.4-monitoreo-y-control/trazabilidad-t6.md) cita las rutas del contrato como evidencia de RF-01 a RF-19.
+* **Uso posterior:** la [matriz de trazabilidad](../1.4-monitoreo-y-control/trazabilidad-t6.md) cita las rutas del contrato como evidencia de RF-01 a RF-19.
 
 ## Documento original
 
