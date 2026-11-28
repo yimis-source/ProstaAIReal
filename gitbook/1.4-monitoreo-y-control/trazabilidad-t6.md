@@ -6,7 +6,7 @@ Relaciona cada requisito de la SRS con su caso de uso, la tarea que lo implement
 
 | Campo | Detalle |
 |---|---|
-| Paquete EDT | 1.4.1 (trazabilidad, artefacto A06) |
+| Paquete EDT | 1.4.1 (artefacto de trazabilidad de los artefactos de control TSP) |
 | Fecha y versión | Versión T6 del 27/11/2026 (congelamiento del código, `v0.6-ciclo6`); tarea 1716 |
 | Responsable | Yimis Buenaventura (Trazabilidad) |
 | Formato | Markdown en el repositorio |

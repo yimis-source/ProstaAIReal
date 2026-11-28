@@ -83,16 +83,19 @@ y el uso en [`documentacion-tecnica/uso.md`](documentacion-tecnica/uso.md). Requ
 superior y PostgreSQL (`initdb`, `pg_ctl`) en el `PATH`.
 
 ```bash
+# Desde la raíz del repositorio
 cd backend && uv sync --extra dev && cd ..             # entorno de Python (PyTorch de CPU)
 backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate (CC BY-SA 4.0) en datos/
 backend/.venv/bin/python scripts/descargar_modelo.py   # modelos/prostate_mri_anatomy (Apache 2.0)
-
 scripts/postgres_local.sh iniciar                      # clúster local en .pgdata/, puerto 5433
-cd backend && .venv/bin/alembic upgrade head           # tablas de la base
-.venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000   # API en http://localhost:8000
+(cd backend && .venv/bin/alembic upgrade head)         # tablas de la base
+backend/.venv/bin/python -m pytest -q                  # pruebas
 
-cd frontend && npm install && npm run dev              # interfaz en http://localhost:5173
-backend/.venv/bin/python -m pytest -q                  # pruebas, desde la raíz
+# Terminal 1: API en http://localhost:8000
+cd backend && .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000
+
+# Terminal 2: interfaz en http://localhost:5173
+cd frontend && npm install && npm run dev
 ```
 
 La configuración se lee de variables `PROSTA_*` o de `backend/.env` (copiar `backend/.env.example`). La
