@@ -41,7 +41,8 @@ section p + p { margin-top: 12px; }
 .menu a { display: block; color: var(--suave); padding: 8px 14px; border-radius: 8px; text-decoration: none; font-size: 15px; }
 .menu a:hover { background: var(--fondo); }
 .menu a.active { background: var(--azul-claro); color: var(--primario); }
-main { flex: 1; padding: 32px; max-width: 1280px; width: 100%; }
+main { flex: 1; padding: 32px 32px 150px; max-width: 1280px; width: 100%; margin: 0 auto; }
+/* El padding inferior deja libre la franja del botón flotante del asistente y del aviso fijo (D-01, D-02). */
 
 /* Indicador de la API */
 .estado-api { margin-left: auto; display: inline-flex; align-items: center; border-radius: 6px; padding: 3px 10px; font-size: 12px; font-weight: 500; background: var(--fondo); color: var(--tenue); }
