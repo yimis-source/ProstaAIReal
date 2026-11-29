@@ -42,7 +42,7 @@ cd backend
 uv sync --extra dev                 # crea backend/.venv con las versiones de uv.lock y el paquete prosta_ai
 cd ..
 backend/.venv/bin/python -c "import torch, monai, prosta_ai; print(torch.__version__, monai.__version__, prosta_ai.__version__)"
-# 2.5.1+cpu 1.4.0 0.7.0
+# 2.5.1+cpu 1.4.0 0.7.1
 ```
 
 `backend/pyproject.toml` declara `[build-system]` (setuptools), así que `uv sync` instala también el paquete
@@ -141,7 +141,7 @@ Desde `backend/`, con la base migrada y `PROSTA_MODELO_DIR` apuntando a la carpe
 ```bash
 cd backend
 .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000
-curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.7.0"}
+curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.7.1"}
 ```
 
 `uvicorn` está en `backend/.venv/bin/`: sin activar el entorno hay que escribir esa ruta (o

@@ -106,7 +106,7 @@ Para mostrar la aplicación en un solo proceso, sin PostgreSQL ni Vite, está la
 ## API web
 
 ```bash
-curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.7.0"}
+curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.7.1"}
 ```
 
 Todas las rutas van bajo `/api`; los errores responden `{"detalle": "..."}` (el 422 añade `campos`). Los

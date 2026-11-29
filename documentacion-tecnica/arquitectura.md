@@ -4,7 +4,7 @@
 
 ```
 backend/
-  pyproject.toml            paquete prosta-ai 0.7.0, versiones fijadas y [build-system]
+  pyproject.toml            paquete prosta-ai 0.7.1, versiones fijadas y [build-system]
   uv.lock                   versiones exactas de todas las dependencias (versionado)
   alembic.ini, migrations/  migraciones del esquema (0001 esquema inicial, 0002 rutas de salida)
   .env.example              plantilla de las variables PROSTA_* (backend/.env no se sube)

@@ -89,7 +89,7 @@ Sin autenticación. Sirve para que la interfaz y las pruebas sepan que la API es
 Respuesta `200`:
 
 ```json
-{"estado": "ok", "version": "0.7.0"}
+{"estado": "ok", "version": "0.7.1"}
 ```
 
 ### 4.2 `POST /api/acceso/verificar` (CU01)
