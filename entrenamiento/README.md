@@ -3,9 +3,9 @@
 Aplicación académica y experimental, **no diagnóstica**. Esta carpeta contiene lo necesario para
 reproducir la división de datos, el ajuste fino de la UNet 3D y la evaluación (RA-01).
 
-> **Estado (ciclo 3):** se usa el modelo preentrenado `prostate_mri_anatomy` sin ajuste (decisión del equipo del
-> 04/11/2026; ver `docs-tecnicos/modelo-y-licencias.md`). El ajuste fino de esta carpeta queda preparado pero no
-> ejecutado: solo se adoptaría si supera el Dice del preentrenado (0,8925) en el mismo conjunto de prueba.
+> **Estado (ciclo 5):** el ajuste fino se ejecutó en Colab (1603) con Dice 0,8735 en los 5 casos de prueba, por
+> debajo del preentrenado (0,8925), y no se adoptó. La aplicación usa el modelo preentrenado `prostate_mri_anatomy`
+> sin ajuste (ver `docs-tecnicos/modelo-y-licencias.md`).
 
 | Archivo | Función |
 |---|---|
@@ -20,9 +20,9 @@ Python 3.12 con las versiones de `backend/pyproject.toml` (numpy 1.26.4, nibabel
 monai 1.4.0, torch 2.5.1). Los comandos se ejecutan desde la **raíz del repositorio**:
 
 ```bash
-cd backend && uv sync --extra dev && cd ..     # crea backend/.venv e instala prosta_ai
+cd backend && uv sync --extra dev && uv pip install -e . --no-deps && cd ..   # crea backend/.venv, instala las dependencias y luego prosta_ai
 backend/.venv/bin/python scripts/descargar_modelo.py   # bundle prostate_mri_anatomy en modelos/
-backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate en datos/ (CC-BY-SA 4.0)
+backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate en datos/ (CC BY-SA 4.0)
 ```
 
 ## Pasos

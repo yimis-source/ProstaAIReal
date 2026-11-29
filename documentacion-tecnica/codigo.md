@@ -6,16 +6,60 @@
 |---|---|---|
 | `stages.py` | `CONTROL_CALIDAD`, `PREPARACION`, `SEGMENTACION`, `ROI`, `EVALUACION`, `STAGES` | Nombres de las etapas en su orden fijo. |
 | `errors.py` | `StageError(stage: str, message: str)` | Error controlado con la etapa que falló. |
-| `io.py` | `Volume(data, affine, spacing)`; `load_volume(files: list[Path], fmt: str) -> Volume`; `save_nifti(data, affine, path) -> None` | Lee un único NIfTI con nibabel; si es 4D usa el canal 0 (T2). Archivo dañado → `StageError`. `fmt="DICOM"` falla con aviso de ciclo 6. `save_nifti` borra `descrip`, `db_name` y `aux_file`. |
+| `io.py` | `Volume(data, affine, spacing)`; `load_volume(files: list[Path], fmt: str) -> Volume`; `save_nifti(data, affine, path) -> None` | Lee un único NIfTI con nibabel; si es 4D usa el canal 0 (T2). Archivo dañado → `StageError`. `fmt="DICOM"` falla con un `StageError` controlado (DICOM quedó fuera de la versión entregada). `save_nifti` borra `descrip`, `db_name` y `aux_file`. |
 | `validators.py` | `Validator.set_next/handle/check`; `IntegrityValidator`; `MetadataValidator`; `detailed_validation(volume, reference=None)` | Cadena: 3D, valores finitos, intensidad no constante; luego ≥ 8 cortes (`MIN_SLICES`), cortes ≥ 32×32 (`MIN_SIDE`), espaciado positivo y referencia con la misma forma. |
 | `progress.py` | `PipelineObserver` (Protocol); `PipelineProgress.attach/notify_start/notify_end/notify_failed`; `TimingRecorder.durations` | Reparte eventos de avance; `TimingRecorder` guarda segundos por etapa. |
 | `preparation.py` | `PreparationConfig` (+ `from_json(path)`); `PreparedVolume`; `build_transforms(config) -> Compose`; `prepare_volume(volume, config) -> PreparedVolume` | Lee `preparacion.json` y aplica en MONAI `Orientationd` (RAS) → `Spacingd` (0,5 mm, bilineal) → `ScaleIntensityd` [0, 1] → `NormalizeIntensityd`. Guarda forma y afín originales para revertir. |
 | `segmentation.py` | `SegmentationStrategy.segment(prepared) -> np.ndarray`; `PretrainedUNetStrategy(weights_dir, device=None)`; `NnUNetStrategy`; `create_strategy(name, weights_dir)`; `resolve_model_dir(name, weights_dir)` | Carga `UNet(**cfg.red)` una sola vez (`weights_only=True`, `.eval()`), infiere con `SlidingWindowInferer` (96³, lote 4, solape 0,5), hace `argmax`, conserva la mayor componente conexa de cada etiqueta (SimpleITK) y une las etiquetas 1 y 2. `NnUNetStrategy` solo informa que no está disponible. |
 | `roi.py` | `mask_to_original_space(mask, prepared, original, stage=ROI) -> np.ndarray` | Para cada vóxel original calcula su índice en el espacio preparado con `inv(prepared.affine) @ original.affine` y toma el vecino más cercano, corte a corte. Resultado uint8 con la forma de la imagen original. |
-| `evaluation.py` | `dice(pred, ref) -> float`; `iou(pred, ref) -> float` | Binariza (> 0); formas distintas → `ValueError`; ambas vacías → 1.0. |
-| `base.py` | `PipelineInput(files, fmt, reference_files, output_dir)`; `PipelineOutput(image_path, mask_path, dice, iou, durations)`; `PipelineContext`; `BasePipeline.run(inp, progress)`; `Segmentation3DPipeline(strategy, config=None)` | `run` ejecuta las cinco etapas, notifica avance y convierte cualquier excepción no prevista en `StageError`. `build_roi` escribe `imagen.nii.gz` y `mascara.nii.gz` con la misma afín; `evaluate` solo calcula Dice/IoU si hay referencia. |
+| `evaluation.py` | `dice(pred, ref) -> float`; `iou(pred, ref) -> float`; `hd95(pred, ref, spacing=None)`; `distancia_media_superficie(pred, ref, spacing=None)` | Binariza (> 0); formas distintas → `ValueError`; ambas vacías → 1.0 en Dice/IoU y 0 en las distancias; solo una vacía → distancia infinita. Con `spacing`, las distancias salen en mm. |
+| `base.py` | `PipelineInput(files, fmt, reference_files, output_dir)`; `PipelineOutput(image_path, mask_path, dice, iou, hd95, distancia_media_superficie, durations)`; `PipelineContext`; `BasePipeline.run(inp, progress)`; `Segmentation3DPipeline(strategy, config=None)` | `run` ejecuta las cinco etapas, notifica avance y convierte cualquier excepción no prevista en `StageError`. `build_roi` escribe `imagen.nii.gz` y `mascara.nii.gz` con la misma afín; `evaluate` solo calcula Dice, IoU, HD95 y distancia media de superficie si hay referencia. |
 | `visualizacion.py` | `cargar_volumen(ruta_imagen, ruta_mascara=None)`; `corte_representativo(vol)`; `ImageSliceRenderer`, `MaskSliceRenderer`, `OverlaySliceRenderer`; `AvisoDecorator(renderer, aviso=AVISO_EXPERIMENTAL)`; `renderizador_exportacion()`; `guardar_imagen_roi(ruta_imagen, ruta_mascara, destino, indice=None) -> int` | Normaliza intensidad (percentiles 1–99), elige el corte axial con más ROI, superpone la ROI (#2dd4bf, alfa 0,45) y añade debajo una banda con el aviso (ancho mínimo 512 px). Todo lo exportado pasa por `AvisoDecorator`. |
 | `factory.py` | `build_pipeline(model_name, model_dir) -> Segmentation3DPipeline`; `model_info(model_name, model_dir) -> dict` | Crea el pipeline con la estrategia; `model_info` devuelve nombre, versión, rutas y SHA-256 de los pesos para los informes. |
+
+## Aplicación web (`backend/prosta_ai/`)
+
+| Módulo | Elementos principales | Lógica |
+|---|---|---|
+| `config.py` | `Settings`, `get_settings()`, `BACKEND_DIR` | Lee las variables `PROSTA_*` del entorno o de `backend/.env`; `storage_dir` y `modelo_dir` relativas se resuelven desde `backend/`. |
+| `constantes.py` | `AVISO_EXPERIMENTAL`; `PENDIENTE`, `EN_PROCESO`, `COMPLETADO`, `FALLIDO`, `NO_COMPATIBLE`; mensajes de error | Texto único del aviso y estados del trabajo. |
+| `db.py` | `Base`, `ahora()`, `crear_motor(url)`, `crear_fabrica_sesiones(motor)` | Motor de SQLAlchemy 2.0; en SQLite activa las llaves foráneas. |
+| `models.py` | `Usuario`, `Estudio`, `Archivo`, `Modelo`, `Trabajo`, `EtapaTrabajo`, `Resultado` | Tablas del modelo de datos (`docs/ejecucion/04_modelo_datos.md`). El esquema real lo crean las migraciones `0001_esquema_inicial.py` y `0002_resultado_rutas_salida.py` (`ruta_imagen` y `ruta_roi` en `resultado`). |
+| `seguridad.py` | `hash_contrasena`, `verificar_contrasena`, `crear_token`, `leer_token`, `TokenNoValido` | bcrypt (12 rondas, primeros 72 bytes) y JWT HS256 firmado con `PROSTA_SECRET_KEY`, vigente `PROSTA_TOKEN_HORAS`. |
+| `storage.py` | `AlmacenamientoPrivado(raiz)`: `guardar`, `guardar_salida`, `absoluta`, `carpeta_temporal`, `borrar_estudio`, `borrar_salidas`; `ArchivoGuardado(ruta, tamano_bytes, sha256)` | Escribe en `estudios/<EST-0001>/<rol>.<ext>` y `trabajo-<id>/`; roles `imagen`, `referencia`, `volumen`, `mascara`, `roi`. Nunca usa el nombre original. |
+| `repositories/` | `RepositorioUsuarios`, `RepositorioEstudios`, `RepositorioArchivos`, `RepositorioModelos`, `RepositorioTrabajos`, `RepositorioResultados` | Consultas por tabla. `RepositorioTrabajos.siguiente_pendiente` usa `FOR UPDATE SKIP LOCKED` en PostgreSQL; `recuperar_interrumpidos` pasa a `fallido` los `en proceso`. |
+| `processing/service.py` | `ProveedorPipeline(nombre, carpeta)` (+ `desde_ajustes`); `ObservadorEtapas`; `ServicioProcesamiento.procesar_siguiente/procesar/recuperar_interrumpidos` | Facade: construye el pipeline al primer trabajo, corre las 5 etapas, guarda las salidas y el `resultado`, o marca `fallido` con la etapa y un mensaje sin detalles internos. |
+| `api/app.py` | `create_app(settings=None, *, motor=None, almacenamiento=None, proveedor_pipeline=None)` | Arranque con `--factory`; al iniciar recupera los interrumpidos y lanza la tarea si `PROSTA_WORKER_ACTIVO`; errores `{"detalle"}`, 422 con `campos`, 500 genérico. |
+| `api/segundo_plano.py` | `TareaProcesamiento(servicio, intervalo_s)`: `iniciar`, `detener`, `activa` | Hilo del mismo proceso; si no hay pendientes espera `PROSTA_WORKER_INTERVALO_S`. |
+| `api/deps.py` | `sesion`, `ajustes`, `almacenamiento`, `servicio`, `usuario_actual` | Dependencias de FastAPI; `usuario_actual` responde 401 sin token o con token alterado o vencido. |
+| `api/admision.py` | `comprobar_nifti`, `leer_limitado`, `limpiar_cabecera`, `a_bytes`, `ArchivoRechazado` | Solo `.nii`/`.nii.gz` con cabecera NIfTI real; límites RF-03; borra `descrip`, `aux_file`, `intent_name` y `db_name` (RF-05). |
+| `api/vistas.py`, `api/esquemas.py` | `detalle_estudio`, `detalle_trabajo`, `estado_visible`; `AliasEntrada`, `AccesoEntrada` | Cuerpos JSON del contrato (`docs/ejecucion/contrato_api.md`); el estado visible del estudio se calcula del último trabajo. |
+| `api/volumenes.py` | `CacheVolumenes(maximo=4)` | Guarda en memoria el volumen y la máscara de los últimos 4 trabajos vistos. |
+
+Rutas, todas bajo `/api`:
+
+| Ruta | Módulo | Caso de uso |
+|---|---|---|
+| `GET /salud` | `api/salud.py` | Estado y versión |
+| `POST /acceso/verificar`, `POST /acceso` | `api/acceso.py` | CU01 |
+| `POST /estudios`, `GET /estudios/{id_estudio}` | `api/estudios.py` | CU02 |
+| `POST /estudios/{id_estudio}/procesar`, `GET /trabajos/{id_trabajo}` | `api/estudios.py`, `api/trabajos.py` | CU03 |
+| `GET /trabajos/{id_trabajo}/resultado`, `GET /trabajos/{id_trabajo}/corte/{indice}?capa=imagen\|mascara` | `api/trabajos.py` | CU04 |
+| `GET /estudios` | `api/historial.py` | CU05 |
+
+## Frontend (`frontend/src/`)
+
+| Archivo | Función |
+|---|---|
+| `main.jsx`, `App.jsx` | Arranque, `AuthProvider` y rutas; `/cargar` y `/estudios/...` pasan por `RutaProtegida`. |
+| `api/cliente.js` | `pedir(ruta, opciones)` (exportada): token Bearer, errores `ErrorApi` con `detalle` y `campos`, cierre de sesión ante un 401 y cuerpo binario para los PNG. Funciones por ruta: `consultarSalud`, `verificarAlias`, `acceder`, `cargarEstudio`, `obtenerEstudio`, `procesarEstudio`, `obtenerTrabajo`, `obtenerResultado`, `obtenerCorte`. |
+| `api/historial.js`, `api/consultaPeriodica.js` | `listarEstudios()` con `pedir`; `consultarTrabajo(...)` cada 2 s (`INTERVALO_MS`) sin consultas solapadas. |
+| `auth/AuthContext.jsx` | Sesión en `sessionStorage` (`prosta_token`, `prosta_alias`). |
+| `pages/` | `Inicio` (CU00), `Acceso` (CU01), `Cargar` (CU02), `Estado` (CU03), `Roi` (CU04), `MisEstudios` (CU05), `NoEncontrada`. |
+| `components/Visor.jsx` | Visor de cortes: dos capas PNG apiladas (`imagen` y `mascara`), deslizador «Corte N de M», interruptor «Mostrar ROI» y opacidad (0,45 por defecto). Libera las URL de los PNG al cambiar de corte. |
+| `components/PanelExplicativo.jsx` | Panel «¿Qué estoy viendo?» (RF-17) con Dice, IoU, modelo, tiempo y límites; textos de `docs/diseno/texto_roi.md`. |
+| `components/` (resto) | `Layout` (navegación y aviso fijo), `Aviso`, `EstadoApi`, `Etapas`, `EtiquetaEstado`, `Pasos`, `Mensaje`, `ErrorApi`, `RutaProtegida`. |
+| `validacion.js`, `constantes.js` | Validación de la carga en el navegador (50/150 MB, NIfTI) y textos fijos (aviso, etapas, estados finales). |
 
 ## Scripts (`scripts/`)
 
@@ -34,6 +78,8 @@
 | `medir_rendimiento.py` | Tiempo por paso y pico de RSS con `medir(caso, datos, modelos, repeticiones, dispositivo)`; en GPU también el nombre de la GPU y su memoria pico (`torch.cuda.max_memory_allocated`). |
 | `verificar_roi.py` | Comprueba forma/afín, binariedad, cabeceras limpias y Dice recalculado desde la máscara guardada. |
 | `analizar_errores.py` | VP/FP/FN, componentes conexas y cobertura de cortes por caso (`--casos` o `--peores CSV --n N`). |
+| `medir_rr01_api.py` | RR-01 contra una API en marcha (`--url`, `--imagenes`, `--etiquetas`): crea una cuenta de prueba, carga y procesa los 5 casos de prueba y escribe `reports/rendimiento/rr01_api_<fecha>.md`. |
+| `postgres_local.sh` | `iniciar`, `estado`, `detener` de un clúster PostgreSQL propio en `.pgdata/` (ver [Instalación](instalacion.md)). |
 
 ## Entrenamiento (`entrenamiento/`)
 

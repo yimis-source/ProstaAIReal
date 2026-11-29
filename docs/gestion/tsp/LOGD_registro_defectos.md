@@ -1,10 +1,10 @@
 # Registro de defectos (LOGD) · Prosta-AI
 
-**Versión:** D6.3 · **Fecha:** 27/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
+**Versión:** D6.4 · **Fecha:** 27/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
 
 Se agrega D-008 (ciclo 4). El 23/11/2026 se agregan al resumen los defectos del ciclo 5 (D-009 y D-010). El 13/11/2026 (PR #50) se corrigió D-006 en el diseño; quedó abierto hasta implementarlo en la interfaz del ciclo 6.
 
-El 24/11/2026 se agregan los defectos del ciclo 6 (D-011 a D-019) y la fase COMP (compilación del frontend). El 25/11/2026 se agregan D-020 a D-022. El 26/11/2026 se agregan D-023 a D-029 (D-024 es del ciclo 7). El 27/11/2026 se agregan D-030 a D-032, se cierra D-006 (verificado en la 1714) y se cierra el resumen del ciclo 6.
+El 24/11/2026 se agregan los defectos del ciclo 6 (D-011 a D-019) y la fase COMP (compilación del frontend). El 25/11/2026 se agregan D-020 a D-022. El 26/11/2026 se agregan D-023 a D-029 (D-024 es del ciclo 7). El 27/11/2026 se agregan D-030 a D-032, se cierra D-006 (verificado en la 1714) y se cierra el resumen del ciclo 6. En la noche del 27/11/2026 se agrega D-033 (ciclo 7), encontrado en la revisión de calidad de la documentación final (1806, `docs/gestion/cierre/revision_calidad_documentacion.md`).
 
 ## Leyenda
 
@@ -60,7 +60,7 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | D-016 | 24/11 | C6 | 1702 | 40 | IMP | REV | 0,1 h | `config.py` tenía `max_upload_mb = 500`; RF-03 pide 50 MB por archivo y 150 MB por estudio. Se agregó `max_estudio_mb`. | Fernando (al escribir el contrato) | Yimis | `9ea8a5d` |
 | D-017 | 24/11 | C6 | 1700 | 50 | DIS | REV | 0,2 h | El contrato de la API definía el error como `{"detail": ...}`, pero la API (1703) y el cliente de la interfaz (1704) usan `{"detalle": ...}`, con `campos` en el 422. Se igualó el contrato. | Yimis (revisión de integración) | Fernando | `940846c` |
 | D-018 | 24/11 | C6 | 1700 | 10 | DIS | REV | 0,3 h | El lanzamiento y el contrato daban RF-05 por cubierto con el `MetadataValidator`, que no revisa metadatos; el contrato pedía validar antes de guardar y a la vez registrar el estudio rechazado; y el criterio para abrir lo condicionado no coincidía con el del análisis de impacto. RF-05 pasa a la 1705. | Yimis (revisión de integración) | Fernando | `76a4507` |
-| D-019 | 24/11 | C6 | 1701 | 10 | REQ | REV | 0,3 h | El análisis de impacto hablaba de cuatro etapas (son cinco, con evaluación) y de un estado «Error» (es `fallido`), ponía el punto de decisión el 26/11 a las 18:00 con CU04 incluido (CU04 va el 27/11) y fechas distintas del lanzamiento para el postmortem del ciclo 6 y RR-01. | Yimis (revisión de integración) | Juan | `76b4ea5` |
+| D-019 | 24/11 | C6 | 1701 | 10 | REQ | REV | 0,3 h | El análisis de impacto hablaba de cuatro etapas (son cinco, con evaluación) y de un estado «Error» (es `fallido`), ponía el punto de decisión el 26/11 al final de la tarde con CU04 incluido (CU04 va el 27/11) y fechas distintas del lanzamiento para el postmortem del ciclo 6 y RR-01. | Yimis (revisión de integración) | Juan | `76b4ea5` |
 | D-020 | 25/11 | C6 | 1707 | 80 | IMP | PU | 0,2 h | `AlmacenamientoPrivado.guardar` devolvía la ruta absoluta en disco y no la ruta relativa a `storage_dir`, que es la que pide RB-02 para la base. Fallaron `test_guarda_con_ruta_relativa_y_sha256` y dos pruebas de repositorios (`RepositorioArchivos.registrar` rechaza rutas absolutas). | Yimis (pruebas de almacenamiento) | Yimis | `6344072` |
 | D-021 | 25/11 | C6 | 1706 | 50 | IMP | PU | 0,1 h | El cliente de la interfaz enviaba la imagen en el campo `archivo` del multipart y el contrato (4.4) pide `archivos`: toda carga habría dado 422 «Seleccione al menos un archivo de imagen.». `npm run build` no lo detecta; se vio con una prueba del cliente contra una API mínima del contrato. | Sergio (prueba del cliente en node) | Sergio | `dce7ba2` |
 | D-022 | 25/11 | C6 | 1705 | 80 | IMP | PU | 0,6 h | RF-05: la cabecera NIfTI se limpiaba en memoria, pero se guardaban los bytes originales, así que el archivo en disco conservaba `descrip`, `aux_file`, `intent_name` y `db_name`. Prueba: `test_rf05_cabecera_guardada_sin_texto_libre`. Ahora se guarda el NIfTI limpio y la prueba comprueba también que vóxeles y matriz no cambian. | Yeison (prueba `test_estudios.py`) | Yeison | `8b5feea` |
@@ -74,6 +74,7 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | D-030 | 27/11 | C6 | 1713 | 80 | IMP | PU | 0,1 h | La validación del índice del corte usaba `0 <= indice <= cortes` y no `< cortes`: con `indice == cortes` el renderizador lanzaba `IndexError` y la API respondía 500 en vez de 422. Prueba `test_corte_fuera_de_rango_da_422` (`assert 500 == 422`). | Yeison (prueba `test_corte_fuera_de_rango_da_422`) | Yeison | `daee4dd` |
 | D-031 | 27/11 | C6 | 1713 | 80 | IMP | PU | 0,2 h | El visor de CU04 creaba una URL con `URL.createObjectURL` por cada PNG de corte y nunca la liberaba; tras 6 cambios de corte quedaban 12 URLs vivas en vez de 2. Prueba del visor en jsdom. | Sergio (prueba del visor en jsdom) | Sergio | `e146119` |
 | D-032 | 27/11 | C6 | 1715 | 50 | IMP | PU | 0,2 h | El script de RR-01 leía Dice e IoU de `GET /api/trabajos/{id}/resultado`, que todavía no estaba integrado en `desarrollo` (es de la 1713): respondía 404 y el script fallaba con `TypeError`. Ahora, si la ruta no existe, los toma del detalle del estudio comprobando el trabajo. | Fernando (pruebas del script) | Fernando | `10b1645` |
+| D-033 | 27/11 | C7 | 1801 | 10 | DIS | REV | 0,1 h | En `registro_decisiones.md`, la evidencia de RD-06 citaba `fuentes/1.3.2.4b_justificacion_arquitectura_software.md`, una ruta que no existe desde la raíz; el archivo está en `docs/ejecucion/fuentes/`. | Juan (revisión de calidad de la documentación, 1806) | Juan | Commit de la revisión de calidad (1806) |
 
 ## Resumen por ciclo
 
@@ -86,17 +87,17 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | C4 | 1 | IMP 1 | PU 1 | 50: 1 | 0,5 h | 0 de 1 (0 %) |
 | C5 | 2 | IMP 2 | PU 1, EJE 1 | 80: 2 | 0,2 h (D-010 dentro de 1602) | 0 de 2 (0 %) |
 | C6 | 21 | IMP 16, DIS 3, REQ 2 | PU 11, REV 6, INT 2, EJE 1, COMP 1 | 80: 9, 50: 4, 10: 3, 20: 1, 40: 1, 60: 1, 70: 1, 100: 1 | 5,9 h | 6 de 21 (29 %) |
-| C7 (al 26/11) | 1 | DIS 1 | REV 1 | 10: 1 | 0,1 h | 1 de 1 (100 %) |
-| **Acumulado** | 32 | | | | 11,7 h | 11 de 32 (34 %) |
+| C7 (al 27/11) | 2 | DIS 2 | REV 2 | 10: 2 | 0,2 h | 2 de 2 (100 %) |
+| **Acumulado** | 33 | | | | 11,8 h | 12 de 33 (36 %) |
 
 **Defectos por fase (acumulado):**
 
 | Fase | Inyectados | Removidos |
 |---|---:|---:|
 | REQ | 3 | 0 |
-| DIS | 6 | 0 |
+| DIS | 7 | 0 |
 | IMP | 23 | 0 |
-| REV | 0 | 11 |
+| REV | 0 | 12 |
 | EJE | 0 | 2 |
 | PU | 0 | 16 |
 | COMP | 0 | 1 |
@@ -106,7 +107,7 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 
 | Tipo | Cantidad |
 |---|---:|
-| 10 Documentación | 6 |
+| 10 Documentación | 7 |
 | 20 Sintaxis | 1 |
 | 40 Asignación | 1 |
 | 50 Interfaz | 6 |

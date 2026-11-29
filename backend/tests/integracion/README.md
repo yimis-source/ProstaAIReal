@@ -17,10 +17,15 @@ PROSTA_TEST_DATABASE_URL=postgresql+psycopg://prosta@localhost:5433/prosta_ai_pr
 scripts/postgres_local.sh detener
 ```
 
+- Si el clúster usa otro puerto (`PROSTA_PG_PUERTO`), el mismo puerto va en el `-p` de `createdb` y en
+  `PROSTA_TEST_DATABASE_URL`.
+
 - Sin `PROSTA_TEST_DATABASE_URL` se omiten con el motivo «sin PROSTA_TEST_DATABASE_URL: las pruebas de
   integración necesitan PostgreSQL». Con `-rs` se ve el motivo.
-- La misma variable activa la comparación de la migración en PostgreSQL de `backend/tests/db/`, así que con
-  ella definida `python -m pytest -q` corre todo.
+- La misma variable activa la comparación de la migración en PostgreSQL de `backend/tests/db/` y la prueba de
+  la cola con dos procesos de `backend/tests/processing/test_procesamiento_cola_postgresql.py`, así que con ella
+  definida `python -m pytest -q` corre todo menos la prueba con el modelo real (`PROSTA_TEST_MODELO_DIR` y
+  `PROSTA_TEST_CASO`, ver `documentacion-tecnica/instalacion.md`).
 - Cada prueba hace `alembic downgrade base` y `upgrade head` al empezar y `downgrade base` al terminar: la
   base queda vacía (solo la tabla `alembic_version`, sin filas). Por eso la base **debe** ser aparte: si el
   nombre no contiene «prueba» (por ejemplo, `prosta_ai`), las pruebas fallan sin tocarla.
@@ -30,7 +35,7 @@ scripts/postgres_local.sh detener
 
 | Prueba | Qué comprueba |
 |---|---|
-| `test_esquema_creado_por_la_migracion` | La base queda en la revisión `0001` de Alembic y sin filas |
+| `test_esquema_creado_por_la_migracion` | La base queda en la revisión `0002` de Alembic, la última (rutas de salida del resultado; la prueba se actualizó con D-029), y sin filas |
 | `test_flujo_cuenta_ingreso_carga_y_detalle` | Verificar alias, crear cuenta, ingresar, 401 con otra clave, hash bcrypt; carga sin referencia (201, `EST-0001`), detalle con `fecha_carga` con zona; filas de estudio y archivo, ruta relativa, SHA-256 y tamaño iguales al archivo en disco, cabecera limpia (RF-05) y el nombre original ausente de la base y del disco |
 | `test_carga_con_referencia` | Imagen y referencia: dos filas de archivo, rutas `imagen` y `referencia`, huellas, cabeceras limpias y vóxeles de la referencia intactos |
 | `test_rechazo_no_registra_nada[...]` | `.zip`, gzip dañado, `.nii` truncado y referencia dañada: 422 con el mensaje del contrato, ninguna fila nueva, ninguna carpeta ni archivo nuevo, y la carga siguiente conserva la numeración |

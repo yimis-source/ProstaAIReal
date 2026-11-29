@@ -29,6 +29,8 @@ Todos los hitos son obligatorios. H001 a H009 coinciden con las fechas del [Acta
 
 Cada ciclo se cierra con una etiqueta de versión del repositorio (v0.1 a v0.6 y versión final).
 
+**Replanificación:** el 24/11/2026, por el adelanto de la entrega final al 28/11, H008 pasó del 02/12 al 27/11 y H009 del 09/12 al 28/11; el 27/11 el equipo adelantó H009 al 27/11. Ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md).
+
 ## Documento original
 
 * [Lista de hitos (PDF)](../carpeta-docs.md) — `docs/docsf/1.2 Planeación/1.2.2.2 Lista de hitos.pdf`
