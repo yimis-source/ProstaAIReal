@@ -1,0 +1,107 @@
+/* Animaciones de la interfaz. Son cortas (150 a 450 ms), solo mueven opacidad y transform, y se apagan con
+   prefers-reduced-motion. No cambian ningún texto ni el aviso de uso académico. */
+:root {
+  --curva: cubic-bezier(.2, .7, .2, 1);
+  --rapida: 160ms;
+  --media: 280ms;
+  --lenta: 450ms;
+}
+
+@keyframes subir-aparecer { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
+@keyframes entrar-derecha { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes latido { 0%, 100% { box-shadow: 0 0 0 0 rgba(30, 58, 138, .35); } 50% { box-shadow: 0 0 0 7px rgba(30, 58, 138, 0); } }
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes brillo { from { background-position: -240px 0; } to { background-position: 240px 0; } }
+@keyframes marcar { 0% { transform: scale(.4); opacity: 0; } 70% { transform: scale(1.15); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes barra-indeterminada { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@keyframes punto-vivo { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Entrada de cada pantalla (Layout.jsx reinicia la clase al cambiar de ruta) */
+.pagina-entrada > * { animation: subir-aparecer var(--lenta) var(--curva) both; }
+
+/* Aparición escalonada de tarjetas, filas y etapas */
+.tarjetas > *, .resumen-cifras > *, .tabla tbody tr, .etapa, .sugerencias > *, .lista-archivos > * {
+  animation: subir-aparecer var(--lenta) var(--curva) both;
+}
+.tarjetas > :nth-child(2), .resumen-cifras > :nth-child(2), .tabla tbody tr:nth-child(2), .etapa:nth-child(2) { animation-delay: 60ms; }
+.tarjetas > :nth-child(3), .resumen-cifras > :nth-child(3), .tabla tbody tr:nth-child(3), .etapa:nth-child(3) { animation-delay: 120ms; }
+.tabla tbody tr:nth-child(4), .etapa:nth-child(4) { animation-delay: 180ms; }
+.tabla tbody tr:nth-child(5), .etapa:nth-child(5) { animation-delay: 240ms; }
+.tabla tbody tr:nth-child(n+6) { animation-delay: 280ms; }
+
+/* Tarjetas: se elevan un poco al pasar el mouse */
+.tarjeta-paso, .cifra, .visor-panel, .sugerencia {
+  transition: transform var(--media) var(--curva), box-shadow var(--media) var(--curva), border-color var(--media);
+}
+.tarjeta-paso:hover, .cifra:hover, .sugerencia:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -12px rgba(23, 36, 59, .25);
+  border-color: #c7d5ff;
+}
+.tarjeta-enlace .icono, .enlace-accion .icono { transition: transform var(--rapida) var(--curva); }
+.tarjeta-enlace:hover .icono, .enlace-accion:hover .icono { transform: translateX(3px); }
+
+/* Botones y enlaces */
+.btn, .menu a, .lateral-salir, .control-boton {
+  transition: background-color var(--rapida), color var(--rapida), border-color var(--rapida), box-shadow var(--rapida), transform var(--rapida);
+}
+.btn:not(:disabled):active, .control-boton:not(:disabled):active { transform: scale(.97); }
+.btn-primario:not(:disabled):hover { box-shadow: 0 6px 16px -8px rgba(30, 58, 138, .7); }
+.menu a .icono { transition: transform var(--rapida) var(--curva); }
+.menu a:hover .icono { transform: scale(1.08); }
+.menu a.active::before {
+  content: ''; position: absolute; left: -20px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0;
+  background: var(--primario); animation: aparecer var(--media) both;
+}
+
+/* Indicador de pasos */
+.paso-num { transition: background-color var(--media), color var(--media), border-color var(--media); }
+.paso-hecho .paso-num { animation: marcar var(--lenta) var(--curva) both; }
+.paso-actual .paso-num { animation: latido 2.4s ease-in-out infinite; }
+.paso-linea { transition: background-color var(--lenta); }
+
+/* Progreso del procesamiento */
+.progreso-barra span { transition: width 700ms var(--curva); }
+.progreso-indeterminado span { width: 40% !important; animation: barra-indeterminada 1.4s ease-in-out infinite; }
+.etapa-en-proceso .etapa-icono::after {
+  content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent;
+  border-top-color: var(--primario); animation: girar .9s linear infinite;
+}
+.etapa-icono { position: relative; }
+.etapa-completado .etapa-icono { animation: marcar var(--lenta) var(--curva) both; }
+.estado-api-ok .punto, .chip-teal .punto, .lateral-entorno .punto { animation: punto-vivo 2.6s ease-in-out infinite; }
+
+/* Visor de la ROI */
+.visor-capa { transition: opacity var(--media); }
+.visor-lienzo img { animation: aparecer var(--media) both; }
+.interruptor-pista { transition: background-color var(--media); }
+.interruptor-pista::after { transition: transform var(--media) var(--curva); }
+
+/* Esqueleto mientras carga */
+.esqueleto {
+  border-radius: 8px; min-height: 16px;
+  background: linear-gradient(90deg, #eef2f7 0, #f8fafc 120px, #eef2f7 240px) #eef2f7;
+  background-size: 480px 100%; animation: brillo 1.2s linear infinite;
+}
+
+/* Asistente: el panel entra desde la derecha y los mensajes aparecen */
+.asistente-panel { animation: entrar-derecha var(--media) var(--curva) both; }
+.asistente-abrir { transition: transform var(--media) var(--curva), box-shadow var(--media); }
+.asistente-abrir:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(30, 58, 138, .55); }
+.mensaje-asistente, .chat-mensaje, .mensaje { animation: subir-aparecer var(--media) var(--curva) both; }
+
+/* Zona de carga */
+.zona { transition: background-color var(--media), border-color var(--media), transform var(--media) var(--curva); }
+.zona-encima { transform: scale(1.01); }
+.zona .icono-nube { transition: transform var(--media) var(--curva); }
+.zona:hover .icono-nube, .zona-encima .icono-nube { transform: translateY(-4px); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 1ms !important;
+  }
+}
