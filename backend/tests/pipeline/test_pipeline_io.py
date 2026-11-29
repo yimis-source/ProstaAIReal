@@ -50,7 +50,7 @@ def test_nifti_sin_comprimir(tmp_path, nifti_path):
     assert load_volume([p], "NIfTI").data.shape == (48, 48, 16)
 
 
-@pytest.mark.parametrize("fmt, mensaje", [("DICOM", "ciclo 6"), ("PNG", "desconocido")])
+@pytest.mark.parametrize("fmt, mensaje", [("DICOM", ".zip"), ("PNG", "desconocido")])
 def test_formatos_no_disponibles(nifti_path, fmt, mensaje):
     with pytest.raises(StageError) as e:
         load_volume([nifti_path], fmt)

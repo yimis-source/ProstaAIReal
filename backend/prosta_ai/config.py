@@ -16,6 +16,8 @@ class Settings(BaseSettings):
 
     database_url: str = "postgresql+psycopg://prosta@localhost:5433/prosta_ai"
     storage_dir: Path = Path("../almacenamiento")
+    # Interfaz compilada (frontend/dist) que la API sirve en / para la demostración (1825)
+    frontend_dir: Path | None = None
     # Firma del token de acceso (1705); cambiarla fuera de desarrollo
     secret_key: str = "cambiar-esta-clave-en-desarrollo"
     token_horas: int = 8
