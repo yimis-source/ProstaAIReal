@@ -1,0 +1,194 @@
+{
+ "preparacion": [
+  {
+   "ok": true,
+   "detalle": "estudio 1, trabajo 1: completado"
+  }
+ ],
+ "CP-SEG-01": [
+  {
+   "ok": true,
+   "detalle": {
+    "GET /api/estudios": 401,
+    "POST /api/estudios": 401,
+    "GET /api/estudios/1": 401,
+    "DELETE /api/estudios/1": 401,
+    "POST /api/estudios/1/procesar": 401,
+    "GET /api/trabajos/1": 401,
+    "GET /api/trabajos/1/resultado": 401,
+    "GET /api/trabajos/1/corte/10": 401,
+    "GET /api/trabajos/1/malla": 401,
+    "GET /api/trabajos/1/exportar": 401,
+    "POST /api/asistente": 401
+   }
+  }
+ ],
+ "CP-SEG-02": [
+  {
+   "ok": true,
+   "detalle": {
+    "alterado": 401,
+    "alg_none": 401,
+    "otra_clave": 401,
+    "vencido": 401,
+    "control_valido": 200
+   }
+  }
+ ],
+ "CP-SEG-03": [
+  {
+   "ok": true,
+   "detalle": {
+    "detalle_ajeno": 404,
+    "trabajo_ajeno": 404,
+    "resultado_ajeno": 404,
+    "corte_ajeno": 404,
+    "procesar_ajeno": 404,
+    "inexistente": 404,
+    "historial_de_b": []
+   }
+  }
+ ],
+ "CP-SEG-04": [
+  {
+   "ok": true,
+   "detalle": {
+    "columnas_usuario": [
+     "id_usuario",
+     "alias",
+     "hash_contrasena",
+     "fecha_creacion"
+    ],
+    "usuarios": 2,
+    "prefijos": [
+     "$2b$12$"
+    ]
+   }
+  }
+ ],
+ "CP-SEG-05": [
+  {
+   "ok": true,
+   "detalle": {
+    "json_mal": [
+     422,
+     "{\"detalle\":\"Datos no válidos.\",\"campos\":[]}"
+    ],
+    "corte_fuera": [
+     422,
+     "{\"detalle\":\"El corte debe estar entre 0 y 19.\"}"
+    ],
+    "id_texto": [
+     422,
+     "{\"detalle\":\"Datos no válidos.\",\"campos\":[\"id_estudio\"]}"
+    ],
+    "inexistente": [
+     404,
+     "{\"detalle\":\"Recurso no encontrado.\"}"
+    ],
+    "fuga": []
+   }
+  }
+ ],
+ "CP-SEG-06": [
+  {
+   "ok": false,
+   "detalle": {
+    "nombres": [
+     201,
+     201,
+     201
+    ],
+    "zips": {
+     "zip_slip_relativa.zip": [
+      422,
+      "El archivo .zip contiene rutas no permitidas."
+     ],
+     "zip_slip_absoluta.zip": [
+      201,
+      "DICOM"
+     ],
+     "zip_slip_mixta.zip": [
+      422,
+      "El archivo .zip contiene rutas no permitidas."
+     ],
+     "serie_valida.zip": [
+      201,
+      "DICOM"
+     ]
+    },
+    "fuera_de_la_carpeta": [],
+    "archivos_guardados": 10,
+    "rutas_no_esperadas": [
+     "estudios/EST-0001/trabajo-1/mascara.nii.gz",
+     "estudios/EST-0001/trabajo-1/roi.png",
+     "estudios/EST-0001/trabajo-1/volumen.nii.gz"
+    ]
+   }
+  }
+ ],
+ "CP-SEG-07": [
+  {
+   "ok": true,
+   "detalle": {
+    "preflight": 400,
+    "acao_preflight": null,
+    "acao_get": null
+   }
+  }
+ ],
+ "CP-SEG-10": [
+  {
+   "ok": false,
+   "detalle": {
+    "codigos": [
+     401
+    ],
+    "media_s": 0.197,
+    "min_s": 0.197,
+    "max_s": 0.199,
+    "intento_21_correcto": 200
+   }
+  }
+ ],
+ "CP-SEG-12": [
+  {
+   "ok": true,
+   "detalle": {
+    "asistente_trabajo_ajeno": 404,
+    "exportar_ajeno": 404,
+    "malla_ajena": 404,
+    "eliminar_ajeno": 404,
+    "exportar_inexistente": 404,
+    "estudio_de_a_sigue": 200
+   }
+  }
+ ],
+ "P6": [
+  {
+   "ok": true,
+   "detalle": {
+    "zip": [
+     "mascara_roi.nii.gz",
+     "imagen_roi.png",
+     "resultado.json"
+    ],
+    "en_base": [],
+    "en_registro": [],
+    "en_disco": [],
+    "en_zip": [],
+    "alias_en_zip": false,
+    "tablas": [
+     "alembic_version",
+     "usuario",
+     "estudio",
+     "archivo",
+     "modelo",
+     "trabajo",
+     "etapa_trabajo",
+     "resultado"
+    ]
+   }
+  }
+ ]
+}
