@@ -3,8 +3,10 @@
 Responsable: Sergio Gabriel Meneses Silva (Gerente de soporte). Ciclo 3; actualizado en el ciclo 4.
 
 Objetivo: que los cinco integrantes y Google Colab ejecuten el pipeline con **las mismas versiones** (RA-01).
-Las dependencias directas quedan fijadas en `backend/pyproject.toml`; las transitivas no (ver
-`documentacion-tecnica/limitaciones.md`). No instale otras versiones sin pasar por control de cambios.
+Las dependencias directas quedan fijadas en `backend/pyproject.toml` y todas las demás (transitivas incluidas) en
+`backend/uv.lock`, que se versiona desde la tarea 1825 (RA-01, D-2). No instale otras versiones sin pasar por
+control de cambios; si cambia `pyproject.toml`, regenere el lock con `uv lock` (en `backend/`) y súbalo en el
+mismo commit.
 
 ## Versiones fijadas
 
@@ -30,12 +32,11 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 # 2. Entorno del backend con las versiones exactas
 cd backend
-uv sync --extra dev          # crea backend/.venv e instala las dependencias
-uv pip install -e . --no-deps   # instala prosta_ai en modo editable (uv sync no lo instala: pyproject.toml no declara [build-system])
+uv sync --extra dev          # crea backend/.venv con las versiones de uv.lock e instala prosta_ai en modo editable
 cd ..
 
 # 3. Comprobar
-backend/.venv/bin/python -c "import torch, monai; print(torch.__version__, monai.__version__)"
+backend/.venv/bin/python -c "import torch, monai, prosta_ai; print(torch.__version__, monai.__version__)"
 backend/.venv/bin/python -m pytest -q
 ```
 
@@ -57,7 +58,8 @@ en `.gitignore`. Antes de cada commit revise
 
 | Síntoma | Causa | Solución |
 |---|---|---|
-| `numpy.core.multiarray failed to import` | Se instaló numpy 2.x | `uv sync --extra dev` (vuelve a 1.26.4) y después `uv pip install -e . --no-deps` |
-| `ModuleNotFoundError: prosta_ai` | Se ejecutó fuera del entorno o sin instalar el backend | Usar `backend/.venv/bin/python` desde la raíz del repositorio; si sigue, en `backend/`: `uv sync --extra dev` y después `uv pip install -e . --no-deps` |
+| `numpy.core.multiarray failed to import` | Se instaló numpy 2.x | `uv sync --extra dev` en `backend/` (vuelve a 1.26.4) |
+| `ModuleNotFoundError: prosta_ai` | Se ejecutó fuera del entorno o sin instalar el backend | Usar `backend/.venv/bin/python` desde la raíz del repositorio; si sigue, en `backend/`: `uv sync --extra dev` |
+| `uv sync --locked` falla con «The lockfile needs to be updated» | Cambió `pyproject.toml` sin regenerar el lock | En `backend/`: `uv lock` y versionar el nuevo `uv.lock` |
 | La descarga de torch pesa 2 GB | Se tomó el índice con CUDA | Revisar que `[tool.uv.sources]` apunte a `pytorch-cpu` |
 | En Colab pide reiniciar tras instalar | Colab ya trae otras versiones cargadas | Reiniciar el entorno y seguir desde la celda de clonado |

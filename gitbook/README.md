@@ -26,17 +26,19 @@ La parte de gestión sigue la Estructura de Desglose del Trabajo (EDT) por grupo
 |---|---|---|
 | 1.1 Inicio | Acta de constitución y matriz de partes interesadas | [Acta de constitución](1.1-inicio/acta-de-constitucion.md) |
 | 1.2 Planeación | Planes de dirección, alcance, tiempo y calidad; trazabilidad, EDT, actividades, hitos y cronograma | [Plan para la dirección](1.2-planeacion/plan-para-la-direccion.md) |
-| 1.3 Ejecución | Requisitos, casos de uso, diseño, arquitecturas, contrato de la API, evaluación del modelo y rendimiento | [Requisitos](1.3-ejecucion/requisitos.md) |
-| 1.4 Monitoreo y control | Artefactos de control TSP, lanzamientos y postmortems, replanificación de los ciclos 6 y 7 y trazabilidad T6 y T7 | [Artefactos TSP](1.4-monitoreo-y-control/artefactos-tsp.md) |
+| 1.3 Ejecución | Requisitos, casos de uso, diseño, arquitecturas, contrato de la API, evaluación del modelo y rendimiento, pruebas de la fase B y demostración | [Requisitos](1.3-ejecucion/requisitos.md) |
+| 1.4 Monitoreo y control | Artefactos de control TSP, lanzamientos y postmortems, replanificación de los ciclos 6 y 7 y trazabilidad T6, T7 y T8 | [Artefactos TSP](1.4-monitoreo-y-control/artefactos-tsp.md) |
 | 1.5 Cierre | Riesgos residuales y registro de decisiones | [Riesgos residuales](1.5-cierre/riesgos-residuales.md) |
 
 ## Estado final
 
-Los ciclos 1 a 6 están cerrados; el ciclo 7 es el de cierre académico. La aplicación entrega CU01 a CU05 (la carga, solo con NIfTI). Quedaron fuera CU06 (asistente de IA), el visor 3D y la carga de DICOM, y la prueba de usabilidad RU-01 no se hizo. En los 5 casos de prueba el modelo da un Dice de 0,8925 ± 0,0340 y, por la API web, ningún estudio pasa de 24,0 s de punta a punta frente a los 120 s de RR-01. RA-01 se cumple con observaciones: desde un clon limpio, 241 pruebas en verde y `prostate_34` con Dice 0,910 por la API (quedan sin fijar las dependencias transitivas y el proxy de Vite va fijo al puerto 8000). Detalle en [Replanificación de los ciclos 6 y 7](1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md), [Trazabilidad T7](1.4-monitoreo-y-control/trazabilidad-t6.md) y [Evaluación del modelo y rendimiento](1.3-ejecucion/evaluacion-y-rendimiento.md).
+Los siete ciclos están cerrados; la versión final es la 0.7.0 (`v0.7-ciclo7`). La aplicación entrega CU00 a CU06: inicio, acceso, carga de NIfTI y de DICOM en `.zip` (convertido a NIfTI sin metadatos), procesamiento, visor de la ROI por cortes y en 3D con descarga del resultado, «Mis estudios» con la opción de eliminar y un asistente de orientación por reglas que rechaza las preguntas de salud. DICOM, CU06 y el visor 3D habían quedado fuera con el recorte del 24/11 y entraron con la ampliación del ciclo 7 de la noche del 28/11 (RD-36).
+
+En los 5 casos de prueba el modelo da un Dice de 0,8925 ± 0,0340. En la fase B de pruebas sobre la versión final pasan las 405 pruebas automáticas y el recorrido de CU01 a CU06 en el navegador; con 5 usuarios procesando a la vez ningún trabajo pasa de 68,4 s frente a los 120 s de RR-01; la seguridad no tiene hallazgos críticos ni altos; Chromium y Firefox pasan en tres resoluciones. RA-01 se cumple. Quedan a cargo del equipo las sesiones de usabilidad RU-01 con personas, la aceptación con el docente, Edge y Windows, y crear el Space de la demostración. Detalle en [Trazabilidad T8](1.4-monitoreo-y-control/trazabilidad-t6.md), [Pruebas de la fase B](1.3-ejecucion/pruebas-fase-b.md), [Demostración](1.3-ejecucion/demostracion.md) y [Evaluación del modelo y rendimiento](1.3-ejecucion/evaluacion-y-rendimiento.md).
 
 ## Calendario de hitos
 
-Fechas de la Lista de hitos (11/10/2026), coherentes con el Acta de constitución; la última columna da la fecha de cierre de cada hito con las replanificaciones (H009, la prevista). Más detalle en [Lista de hitos](1.2-planeacion/lista-de-hitos.md) y [Cronograma](1.2-planeacion/cronograma.md).
+Fechas de la Lista de hitos (11/10/2026), coherentes con el Acta de constitución; la última columna da la fecha de cierre de cada hito con las replanificaciones (H009 con la ampliación del ciclo 7; la aceptación del docente, pendiente). Más detalle en [Lista de hitos](1.2-planeacion/lista-de-hitos.md) y [Cronograma](1.2-planeacion/cronograma.md).
 
 | Hito | Fecha | Qué se entrega | Cierre |
 |---|---|---|---|
@@ -48,7 +50,7 @@ Fechas de la Lista de hitos (11/10/2026), coherentes con el Acta de constitució
 | H006 | 20/11/2026 | Ciclo 4 cerrado: ROI superpuesta a la imagen original, con explicación, límites y aviso de uso experimental (Entregable 5). | 12/11/2026 (replanificado) |
 | H007 | 25/11/2026 | Ciclo 5 cerrado: informe con Dice e IoU, análisis de errores y limitaciones, y confirmación de la división por paciente. | 23/11/2026 |
 | H008 | 02/12/2026 | Ciclo 6 cerrado: aplicación web con el flujo completo operativo y evidencias de calidad (Entregables 6 y 7). | 27/11/2026 (replanificado el 24/11) |
-| H009 | 09/12/2026 | Ciclo 7 cerrado: cierre académico, documentación final completa y repositorio organizado; el docente acepta la finalización (Entregable 8). | 27/11/2026, previsto (replanificado el 24/11 y el 27/11) |
+| H009 | 09/12/2026 | Ciclo 7 cerrado: cierre académico, documentación final completa y repositorio organizado; el docente acepta la finalización (Entregable 8). | 29/11/2026, con la ampliación del ciclo 7 (replanificado el 24/11, el 27/11 y el 28/11); la aceptación del docente está pendiente |
 
 ## Repositorio
 

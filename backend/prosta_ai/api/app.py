@@ -4,11 +4,13 @@ Arranque (desde backend/): uvicorn prosta_ai.api.app:create_app --factory
 """
 import logging
 from contextlib import asynccontextmanager
+from pathlib import Path
 
 from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from prosta_ai import __version__
@@ -107,4 +109,30 @@ def create_app(
     routers = (salud.router, acceso.router, estudios.router, historial.router, trabajos.router)
     for router in routers:
         app.include_router(router, prefix="/api")
+    if settings.frontend_dir:
+        _montar_interfaz(app, settings.frontend_dir)
     return app
+
+
+class _Interfaz(StaticFiles):
+    """Archivos de la interfaz; una ruta de React (sin extensión) recibe index.html."""
+
+    async def get_response(self, path: str, scope):
+        # Lo que empieza por api/ es de la API: un 404 en JSON, nunca la interfaz
+        if path == "api" or path.startswith("api/"):
+            raise StarletteHTTPException(404)
+        try:
+            return await super().get_response(path, scope)
+        except StarletteHTTPException as exc:
+            if exc.status_code != 404 or Path(path).suffix:
+                raise
+            return await super().get_response("index.html", scope)
+
+
+def _montar_interfaz(app: FastAPI, carpeta: Path) -> None:
+    """Monta la interfaz compilada en / (demostración, 1825); se registra después de /api."""
+    carpeta = Path(carpeta).resolve()
+    if not (carpeta / "index.html").is_file():
+        log.warning("No se encontró %s/index.html: la interfaz no se sirve", carpeta)
+        return
+    app.mount("/", _Interfaz(directory=carpeta, html=True), name="interfaz")

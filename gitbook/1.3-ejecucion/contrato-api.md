@@ -18,8 +18,8 @@ Define las rutas, los formatos, los estados y los errores de la API web antes de
 * **Formato de error:** un solo cuerpo `{"detalle": "..."}` con un mensaje en español que la interfaz muestra tal cual.
 * **Estados:** el estudio queda `admitido` o `no compatible`; el trabajo pasa de `pendiente` a `en proceso` y termina `completado` o `fallido`.
 * **Etapas del trabajo:** control de calidad, preparación, segmentación, ROI y evaluación, en ese orden; si una falla, el trabajo trae la etapa fallida y el mensaje (RF-08).
-* **Rutas:** salud; verificación del alias y acceso (CU01); carga y detalle del estudio (CU02); procesar y estado del trabajo (CU03); resultado y cortes con capa de imagen o de máscara (CU04); lista de estudios del usuario (CU05).
-* **Fuera del contrato:** el asistente de CU06, el borrado de estudios, la exportación y el visor 3D, por el recorte del alcance del ciclo 6 (ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md)).
+* **Rutas:** salud; verificación del alias y acceso (CU01); carga y detalle del estudio, con NIfTI o DICOM en `.zip` (CU02); procesar y estado del trabajo (CU03); resultado, cortes con capa de imagen o de máscara, malla 3D de la ROI y exportación del resultado en `.zip` (CU04); lista de estudios del usuario y eliminación de un estudio (CU05); asistente de orientación (CU06).
+* **Ampliación del ciclo 7:** el asistente, el borrado, la exportación, la malla del visor 3D y DICOM quedaron fuera del contrato con el recorte del 24/11 y entraron con la ampliación de la noche del 28/11 (RD-36); el contrato los agrega en las secciones 4.11 a 4.13 y en la carga (ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md)).
 * **Uso posterior:** la [matriz de trazabilidad](../1.4-monitoreo-y-control/trazabilidad-t6.md) cita las rutas del contrato como evidencia de RF-01 a RF-19.
 
 ## Documento original

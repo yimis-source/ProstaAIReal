@@ -32,13 +32,15 @@
 * [Arquitectura de datos](1.3-ejecucion/arquitectura-de-datos.md)
 * [Contrato de la API](1.3-ejecucion/contrato-api.md)
 * [Evaluación del modelo, rendimiento (RR-01) y reproducibilidad (RA-01)](1.3-ejecucion/evaluacion-y-rendimiento.md)
+* [Pruebas de la fase B](1.3-ejecucion/pruebas-fase-b.md)
+* [Demostración](1.3-ejecucion/demostracion.md)
 
 ## 1.4 Monitoreo y control
 
 * [Artefactos de control TSP](1.4-monitoreo-y-control/artefactos-tsp.md)
 * [Lanzamientos y postmortems de los ciclos](1.4-monitoreo-y-control/ciclos-tsp.md)
 * [Replanificación de los ciclos 6 y 7](1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md)
-* [Matriz de trazabilidad de implementación (T6 y T7)](1.4-monitoreo-y-control/trazabilidad-t6.md)
+* [Matriz de trazabilidad de implementación (T6, T7 y T8)](1.4-monitoreo-y-control/trazabilidad-t6.md)
 
 ## 1.5 Cierre
 

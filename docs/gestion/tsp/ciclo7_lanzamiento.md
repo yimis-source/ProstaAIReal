@@ -38,6 +38,68 @@ Registrada el 27/11/2026 a primera hora por Fernando (Gerente de planeación), s
 
 **Aprobación.** Aprueba Yimis (Líder). Como cambia el hito H009 (28/11 → 27/11), se informa al Propietario del Proyecto (docente Jair Enrique Sanclemente Castro), que puede objetar. No hay respuesta suya registrada en el repositorio, así que este plan no depende de ella. El LOGT sube a la versión L13 con el plan nuevo y la tabla de ciclos de `metodologia_tsp.md` conserva las fechas originales junto a las nuevas. En el postmortem del ciclo 7 se mide contra este plan (30 h, cierre el 27/11), contra el del lanzamiento (27 h, cierre el 28/11) y contra el plan original del Acta.
 
+## Ampliación (28/11, noche)
+
+Registrada el 28/11/2026 por Yimis (Líder), tarea 1809, después de los PR de cierre del ciclo 7 y antes de la etiqueta `v0.7-ciclo7`. Decisión RD-36 en `docs/gestion/cierre/registro_decisiones.md`. Donde esta sección y las anteriores no coincidan, vale esta.
+
+**Motivo.** Con el cierre documental del 28/11 terminado quedó tiempo esa misma noche. El equipo decidió usarlo para entregar el alcance completo de la SRS dentro del ciclo 7 en lugar de dejarlo como mejora posterior (v0.8), y para ejecutar la fase B del Plan de Pruebas v1.0 sobre la versión final en lugar de hacerla solo con el código congelado de `v0.6-ciclo6`.
+
+**Qué cambia en el alcance.**
+
+| Elemento | Antes (RD-21, RD-34 y RD-35) | Ahora (RD-36) |
+|---|---|---|
+| DICOM en `.zip` (RF-02, RF-03) | Fuera de la versión entregada | **Dentro del ciclo 7**: una serie axial T2 en `.zip` se lee, se valida y se convierte a NIfTI sin ningún metadato DICOM (RF-05) |
+| CU06, asistente de orientación (RF-20 a RF-22) | Fuera; trabajo futuro | **Dentro del ciclo 7**, por reglas y sin modelos de lenguaje |
+| Visor 3D de la ROI | Fuera | **Dentro del ciclo 7**, en versión simple |
+| Demostración desplegable | No estaba en el plan | Dockerfile y guía para levantar la demostración |
+| RU-01 | Riesgo residual, sin hacerse con personas | Se ejecuta en la fase B (1817) |
+| Fase B del Plan de Pruebas v1.0 | No se hacía | Se ejecuta completa sobre la versión final: seguridad, compatibilidad, rendimiento, carga, estrés, usabilidad (RU-01), regresión y aceptación |
+| Cierre | `v0.7-ciclo7` el 28/11 | `v0.7-ciclo7` al terminar la ampliación, con el informe final de pruebas |
+
+**Tareas de la ampliación.** Las horas plan incluyen el margen de 15 %. Primero el código (1822 a 1825), después el congelamiento y la regresión (1810) y, sobre esa versión, la fase B (1811 a 1817 y 1820) y el cierre (1819 a 1821). Si en la fase B aparece un defecto, se registra en el LOGD y solo se corrige si impide la demostración y Yimis lo aprueba (RD-27).
+
+| ID | Tarea | Responsable | Fecha | Plan h |
+|---|---|---|---|---:|
+| 1809 | Replanificación (RD-36) | Yimis | 28/11 | 0,5 |
+| 1822 | DICOM en `.zip`: pipeline, desidentificación, API y carga | Yimis / Yeison | 28/11 | 4 |
+| 1823 | Asistente de orientación CU06 | Juan | 28/11 | 3 |
+| 1824 | Visor 3D de la ROI | Sergio | 28/11 | 2,5 |
+| 1825 | Demostración desplegable (Dockerfile y guía) | Yimis | 28/11 | 1,5 |
+| 1810 | Ambiente desde cero, versiones, humo y regresión final | Fernando | 28/11 | 1,5 |
+| 1811 | Preparación de herramientas de prueba | Todos | 28/11 | 2 |
+| 1812 | Seguridad | Juan | 28/11 | 1,5 |
+| 1813 | Compatibilidad | Sergio | 28/11 | 1,5 |
+| 1814–1816 | Rendimiento, carga y estrés | Fernando / Yeison | 28/11 | 2,5 |
+| 1817 | Usabilidad RU-01 | Sergio / Juan | 28/11 | 2 |
+| 1820 | Aceptación con el Propietario | Yimis / Fernando | 28/11 | 1 |
+| 1819–1821 | Informe final, T8, riesgos y decisiones v1.2, adenda, LOGT, README y etiqueta | Fernando / Yimis / Juan | 28/11 | 2,5 |
+| | **Total de la ampliación** | | | **26** |
+
+Horas del ciclo 7: 30 h del plan anterior + 26 h de la ampliación = **56 h**. El valor planificado se recalcula sobre 56 h en el LOGT (versión L16).
+
+**Plan por persona de la ampliación.** Las tareas compartidas se reparten así: 1822 2 h Yimis y 2 h Yeison; 1811 0,4 h cada integrante; 1814–1816 1,25 h Fernando y 1,25 h Yeison; 1817 1 h Sergio y 1 h Juan; 1820 0,5 h Yimis y 0,5 h Fernando; 1819–1821 1 h Fernando, 1 h Yimis y 0,5 h Juan.
+
+| Persona | Tareas | Plan h | % de la ampliación | Plan del ciclo 7 (30 h + 26 h) | % del ciclo |
+|---|---|---:|---:|---:|---:|
+| Juan | 1823, 1811, 1812, 1817, 1819–1821 | 6,4 | 24,6 % | 8 + 6,4 = 14,4 | 25,7 % |
+| Yimis | 1809, 1822 (pipeline), 1825, 1811, 1820, 1819–1821 | 5,9 | 22,7 % | 7 + 5,9 = 12,9 | 23,0 % |
+| Sergio | 1824, 1811, 1813, 1817 | 5,4 | 20,8 % | 7,25 + 5,4 = 12,65 | 22,6 % |
+| Fernando | 1810, 1811, 1814–1816, 1820, 1819–1821 | 4,65 | 17,9 % | 5 + 4,65 = 9,65 | 17,2 % |
+| Yeison | 1822 (API y carga), 1811, 1814–1816 | 3,65 | 14,0 % | 2,75 + 3,65 = 6,4 | 11,4 % |
+| **Total** | | **26** | **100,0 %** | **56** | **99,9 %** |
+
+Por el redondeo, los porcentajes del ciclo suman 99,9 %. Nadie pasa del 30 % de las horas del ciclo.
+
+**Efectos.**
+
+| Efecto | Cómo se maneja |
+|---|---|
+| 26 h del equipo en una noche, después de un día de cierre | Las tareas de código son pequeñas y cada una tiene un solo dueño; la fase B empieza solo cuando Fernando confirma el humo y la regresión sobre la versión congelada (1810). Lo que no quede listo y probado no entra y se registra como limitación |
+| DICOM toca datos que pueden identificar personas (riesgo 5 y criterio 6 del Acta) | El `.zip` se descomprime en una carpeta temporal que se borra al terminar, se rechazan rutas peligrosas y tamaños excesivos, y de la serie solo se guarda un NIfTI con geometría y vóxeles. Las pruebas usan series sintéticas con nombres inventados |
+| CU06 podría ampliar el alcance o dar resultados no verificables (riesgo 8) | Asistente por reglas fijas, sin modelos de lenguaje, con el aviso de uso no diagnóstico |
+| Cambian RD-34 y RD-35 | RD-36 los reemplaza en lo que corresponde; el acta de aceptación y el informe final se actualizan en la 1819–1821 |
+| Se informa al Propietario del Proyecto | La aceptación con el Propietario (1820) se hace sobre la versión final |
+
 ## 1. Contexto
 
 El ciclo 7 es el último del proyecto: documentación final, lecciones aprendidas y acta de aceptación (Entregable 8, hito H009). Ya quedó replanificado en el lanzamiento del ciclo 6 (`ciclo6_lanzamiento.md`, sección 2) y en el análisis de impacto de Juan (`docs/gestion/replanificacion/impacto_ciclo6.md`, tarea 1701), así que aquí no se repite la replanificación, solo se resume:
@@ -186,7 +248,7 @@ Lo que muestra la tabla:
 | 6. Retrasos por baja disponibilidad de integrantes (Yimis, NR 12 en el Acta, 16 en el análisis de Juan) | Con la replanificación del 27/11 todo el cierre cae ese día, junto con el del ciclo 6. Las tareas se ordenan para que el acta y el informe no esperen a quien falte: si alguien no puede, la tarea compartida la termina la otra persona y se registra la ayuda. El 28/11 queda como margen |
 | 5. Que una salida experimental se interprete como uso médico (Sergio, NR 10 en el Acta, 15 en el análisis) | La documentación técnica, el README, el GitBook y las capturas llevan el aviso de uso no diagnóstico; las capturas de la 1802 se toman de pantallas de resultados que ya lo muestran. RU-01 queda como riesgo residual, así que no hay evidencia con usuarios de que vean el aviso |
 | 7. Problemas de integración entre frontend, backend y modelo (Yeison, NR 12 en el Acta, 16 en el análisis) | Lo que no quede integrado la noche del 27/11 no entra. RA-01 comprueba la integración en un equipo distinto; lo que falle queda como riesgo residual en la 1801 y en el acta |
-| 8. Agentes de IA con resultados no verificables o que amplíen el alcance (Juan, NR 9 en el Acta, 3 en el análisis) | CU06 está fuera de la versión entregada. Se documenta como trabajo futuro en la 1801, en el acta y en el Informe de Fin de Proyecto |
+| 8. Agentes de IA con resultados no verificables o que amplíen el alcance (Juan, NR 9 en el Acta, 3 en el análisis) | CU06 estaba fuera de la versión entregada; con la ampliación del 28/11 (RD-36) entra como asistente por reglas fijas, sin modelos de lenguaje (1823) |
 | 12. Que el Propietario objete el recorte cuando ya no hay tiempo para cambiarlo (Yimis, NR 10; análisis de Juan) | El acta de aceptación muestra, criterio por criterio, qué se entrega y qué quedó fuera, con la decisión que conste al cierre |
 | 14. Horas y defectos registrados tarde (Juan, NR 6; análisis de Juan) | Cada persona anota sus horas del ciclo 7 al terminar cada tarea, separadas de las del ciclo 6; Fernando revisa el LOGT cada noche hasta el 28/11 |
 
@@ -204,4 +266,4 @@ Etiqueta de cierre: `v0.7-ciclo7`.
 
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
 
-*Las horas son las del registro de tiempos (`LOGT_registro_tiempos.md`, versión L13, del 27/11/2026). Las horas reales del ciclo 7 las registra cada integrante en sus filas al terminar su tarea.*
+*Las horas son las del registro de tiempos (`LOGT_registro_tiempos.md`, versión L13, del 27/11/2026; con la ampliación del 28/11, versión L16). Las horas reales del ciclo 7 las registra cada integrante en sus filas al terminar su tarea.*

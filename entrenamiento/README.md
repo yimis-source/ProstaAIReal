@@ -20,7 +20,7 @@ Python 3.12 con las versiones de `backend/pyproject.toml` (numpy 1.26.4, nibabel
 monai 1.4.0, torch 2.5.1). Los comandos se ejecutan desde la **raíz del repositorio**:
 
 ```bash
-cd backend && uv sync --extra dev && uv pip install -e . --no-deps && cd ..   # crea backend/.venv, instala las dependencias y luego prosta_ai
+cd backend && uv sync --extra dev && cd ..   # crea backend/.venv con las versiones de uv.lock e instala prosta_ai
 backend/.venv/bin/python scripts/descargar_modelo.py   # bundle prostate_mri_anatomy en modelos/
 backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate en datos/ (CC BY-SA 4.0)
 ```
