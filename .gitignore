@@ -37,8 +37,6 @@ venv/
 # Archivos subidos y resultados de la aplicación; base de datos local
 /almacenamiento/
 /.pgdata/
-# Archivo de bloqueo que genera uv sync en backend/ (las versiones directas están fijadas en pyproject.toml)
-backend/uv.lock
 # Frontend
 node_modules/
 dist/

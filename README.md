@@ -87,7 +87,7 @@ superior y PostgreSQL (`initdb`, `pg_ctl`) en el `PATH`.
 
 ```bash
 # Desde la raíz del repositorio
-cd backend && uv sync --extra dev && uv pip install -e . --no-deps && cd ..   # entorno de Python (PyTorch de CPU) y paquete prosta_ai
+cd backend && uv sync --extra dev && cd ..            # entorno de Python (PyTorch de CPU, uv.lock) y paquete prosta_ai
 backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate (CC BY-SA 4.0) en datos/
 backend/.venv/bin/python scripts/descargar_modelo.py   # modelos/prostate_mri_anatomy (Apache 2.0)
 scripts/postgres_local.sh iniciar                      # clúster local en .pgdata/, puerto 5433

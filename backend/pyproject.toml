@@ -34,6 +34,11 @@ name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
 
+# Con [build-system], uv sync instala también prosta_ai en modo editable (RA-01, D-2)
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
 [tool.setuptools.packages.find]
 include = ["prosta_ai*"]
 
