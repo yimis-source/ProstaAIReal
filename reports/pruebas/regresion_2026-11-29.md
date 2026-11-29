@@ -103,3 +103,36 @@ ninguno impide la demostración con un usuario a la vez.
 
 Todo lo que se levantó (API, demo, `vite preview`, PostgreSQL y Locust) quedó apagado, y las carpetas temporales con
 datos y archivos sintéticos se borraron.
+
+## Regresión tras D-REN-01
+
+Yimis aprobó en la 1818 corregir D-REN-01, y Yeison lo corrigió (`64cac1c`): la carga del estudio corre en un hilo y
+no bloquea la API, con la prueba nueva `backend/tests/api/test_carga_no_bloquea.py`. Frente a `fc70c4d`, la nueva
+versión final cambia solo `backend/prosta_ai/api/estudios.py` y agrega esa prueba. D-EST-01 y D-EST-02 quedan como
+riesgos residuales, sin corregir.
+
+| Dato | Valor |
+|---|---|
+| Commit probado | `c51cfc6`, integración local de las ramas con la corrección de D-REN-01; API `0.7.0` |
+| Equipo y SO | AMD Ryzen 5 5600G (12 hilos), 30,7 GB de RAM, sin GPU; Arch Linux, núcleo 7.3.6 |
+| Ambiente | Entorno del backend nuevo con `uv sync --extra dev --locked` (las mismas versiones de `versiones_2026-11-29.txt`), PostgreSQL 18.7 nuevo en el puerto 5495, Node 24.21.0, Chromium 159.0.8154.6 |
+| Casos ejecutados | CP-REG-01, CP-REG-04, CP-REG-05 |
+| Resultado | **Los tres pasan** |
+
+| Caso | Criterio | Resultado |
+|---|---|---|
+| CP-REG-01 | Suite completa con PostgreSQL (`prosta_ai_pruebas`) y el modelo real, sin fallos | **Pasa**: **405 pasan, 0 omitidas, 0 fallan** (25,6 s). Una más que en `fc70c4d`: la nueva `test_carga_no_bloquea.py`, que también pasa sola. Sin las variables: 392 pasan y 13 omitidas, como indica el equipo |
+| CP-REG-04 | Recorrido CU01 a CU06 con el modelo real en < 5 min, aviso visible | **Pasa**: modo demo con la interfaz recién compilada, Chromium a 1366×768, **16 de 16 pasos en 26 s**, aviso no diagnóstico visible, descarga `EST-0001_trabajo-1.zip`, 0 errores de consola |
+| CP-REG-05 | `npm ci && npm run build` sin errores | **Pasa**: 66 paquetes, 74 módulos, compilación en 1,4 s; los mismos tres archivos con la misma huella que en `fc70c4d` (la corrección no toca la interfaz) |
+
+CP-REG-03 no se repitió: la corrección no toca el pipeline ni el modelo, así que el Dice medio de 0,8925 medido sobre
+`fc70c4d` sigue valiendo.
+
+Las pruebas de carga CP-CAR-01 y CP-CAR-02 se repitieron sobre `c51cfc6` y pasan: p95 de la consulta de estado de 23
+ms en ambas y `/api/salud` con una espera máxima de 1,7 ms durante una carga (ver `carga_2026-11-29.md`).
+**D-REN-01 queda cerrado.**
+
+**Conclusión:** la versión final `c51cfc6` pasa la regresión: 405 de 405 con PostgreSQL y el modelo real, humo
+completo en 26 s y la interfaz se instala y compila desde cero. Siguen abiertos como riesgos residuales D-EST-01
+(Media) y D-EST-02 (Baja), por decisión de Yimis. Todo lo levantado quedó apagado y las carpetas temporales se
+borraron.
