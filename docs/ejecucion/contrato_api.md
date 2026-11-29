@@ -306,7 +306,7 @@ Cuerpo:
 | Campo | Obligatorio | Regla |
 |---|---|---|
 | `pregunta` | Sí | Texto de 1 a 500 caracteres (sin contar espacios al inicio y al final) |
-| `pantalla` | No | Pantalla actual según la ruta de la interfaz: `inicio`, `acceso`, `cargar`, `estudios`, `estado` o `roi`. Una desconocida se ignora |
+| `pantalla` | No | Pantalla actual según la ruta de la interfaz: `inicio`, `acceso`, `cargar`, `estudios`, `estado`, `roi` o `asistente`. Una desconocida se ignora |
 | `id_trabajo` | No | Trabajo del usuario cuyos datos se usan para responder (estado, etapas, mensaje de error, Dice, IoU y número de cortes). Nunca se usa la imagen |
 
 Respuesta `200`:
