@@ -42,6 +42,38 @@ async def _admitir(archivo: UploadFile, settings: Settings, comprobar) -> NiftiA
     return await run_in_threadpool(comprobar, archivo.filename, contenido, settings.max_estudio_bytes)
 
 
+def _guardar(
+    admitidos: dict[str, NiftiAdmitido], db: Session, almacen: AlmacenamientoPrivado,
+    usuario: Usuario,
+) -> dict:
+    """Registra el estudio y guarda sus archivos; si algo falla no queda nada a medias."""
+    estudios, registro = RepositorioEstudios(db), RepositorioArchivos(db)
+    codigo = None
+    try:
+        estudio = estudios.crear(usuario.id_usuario, formato=admitidos["imagen"].formato)
+        codigo = estudio.codigo_anonimo
+        for rol, admitido in admitidos.items():
+            # RF-05: se guarda el NIfTI ya limpio, no los bytes que llegaron
+            limpiar_cabecera(admitido.imagen)
+            limpio = a_bytes(admitido.imagen, admitido.comprimido)
+            # Solo la extensión: el nombre original no se guarda (RB-02)
+            guardado = almacen.guardar(codigo, rol, limpio, f"x{admitido.extension}")
+            registro.registrar(estudio.id_estudio, guardado)
+        db.commit()
+    except Exception:
+        log.exception("No se pudo guardar el estudio %s", codigo)
+        db.rollback()
+        if codigo:
+            almacen.borrar_estudio(codigo)
+        raise HTTPException(500, MSG_NO_GUARDADO)
+    return {
+        "id": estudio.id_estudio,
+        "codigo": codigo,
+        "formato": estudio.formato,
+        "estado": estado_visible(estudio),
+    }
+
+
 @router.post("", status_code=201)
 async def cargar(
     archivos: list[UploadFile] = File(default=[]),
@@ -71,31 +103,9 @@ async def cargar(
             422, f"El estudio supera el máximo de {settings.max_estudio_mb} MB."
         )
 
-    estudios, registro = RepositorioEstudios(db), RepositorioArchivos(db)
-    codigo = None
-    try:
-        estudio = estudios.crear(usuario.id_usuario, formato=admitidos["imagen"].formato)
-        codigo = estudio.codigo_anonimo
-        for rol, admitido in admitidos.items():
-            # RF-05: se guarda el NIfTI ya limpio, no los bytes que llegaron
-            limpiar_cabecera(admitido.imagen)
-            limpio = a_bytes(admitido.imagen, admitido.comprimido)
-            # Solo la extensión: el nombre original no se guarda (RB-02)
-            guardado = almacen.guardar(codigo, rol, limpio, f"x{admitido.extension}")
-            registro.registrar(estudio.id_estudio, guardado)
-        db.commit()
-    except Exception:
-        log.exception("No se pudo guardar el estudio %s", codigo)
-        db.rollback()
-        if codigo:
-            almacen.borrar_estudio(codigo)
-        raise HTTPException(500, MSG_NO_GUARDADO)
-    return {
-        "id": estudio.id_estudio,
-        "codigo": codigo,
-        "formato": estudio.formato,
-        "estado": estado_visible(estudio),
-    }
+    # Limpiar, comprimir, guardar y registrar es síncrono y tarda: fuera del bucle de eventos,
+    # para que la API siga atendiendo las demás peticiones mientras tanto (D-REN-01)
+    return await run_in_threadpool(_guardar, admitidos, db, almacen, usuario)
 
 
 @router.get("/{id_estudio}")
