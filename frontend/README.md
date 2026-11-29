@@ -46,7 +46,7 @@ Sin sesión, las rutas protegidas llevan a `/acceso` y, al ingresar, vuelven a l
 
 ## Visor de la ROI (CU04)
 
-`pages/Roi.jsx` toma el último trabajo `completado` del estudio y pide su resultado (`obtenerResultado`). `components/Visor.jsx` pide cada corte como dos PNG con el token (`obtenerCorte`, capas `imagen` y `mascara`) y los apila: deslizador «Corte N de M», interruptor «Mostrar ROI» y opacidad (0,45 por defecto). `components/PanelExplicativo.jsx` muestra Dice, IoU, modelo, tiempo y los límites del modelo (textos de `docs/diseno/texto_roi.md`). No hay visor 3D, zoom ni descarga de la imagen.
+`pages/Roi.jsx` toma el último trabajo `completado` del estudio y pide su resultado (`obtenerResultado`). `components/Visor.jsx` pide cada corte como dos PNG con el token (`obtenerCorte`, capas `imagen` y `mascara`) y los apila: deslizador «Corte N de M», interruptor «Mostrar ROI» y opacidad (0,45 por defecto). `components/PanelExplicativo.jsx` muestra Dice, IoU, modelo, tiempo y los límites del modelo (textos de `docs/diseno/texto_roi.md`). El botón «Vista 2D / Vista 3D» alterna con `components/Visor3D.jsx`, que pide la superficie de la ROI (`obtenerMalla`, `GET /api/trabajos/{id}/malla`, vértices en mm) y la dibuja con three.js: arrastrar rota (OrbitControls) y la rueda acerca o aleja. Al salir o volver a 2D se liberan la geometría y el renderizador. El panel y el aviso siguen visibles en las dos vistas. No hay descarga de la imagen.
 
 ## Organización
 

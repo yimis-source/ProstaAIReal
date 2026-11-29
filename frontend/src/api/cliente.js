@@ -119,3 +119,7 @@ export const obtenerCorte = (idTrabajo, indice, capa = 'imagen') =>
     `/trabajos/${encodeURIComponent(idTrabajo)}/corte/${encodeURIComponent(indice)}?capa=${encodeURIComponent(capa)}`,
     { binario: true }
   );
+
+// GET /api/trabajos/{id_trabajo}/malla -> {vertices: [[x, y, z]...], caras: [[i, j, k]...], espaciado,
+// unidades: "mm"}: superficie de la ROI para el visor 3D; 404 si el trabajo no está `completado`
+export const obtenerMalla = (idTrabajo) => pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/malla`);
