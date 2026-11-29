@@ -3,8 +3,10 @@
 Todas las series son sintéticas: se generan aquí con SimpleITK, con un nombre y
 un identificador inventados en los tags para comprobar que no llegan al NIfTI.
 """
+import contextlib
 import gzip
 import io
+import locale
 import random
 import tempfile
 import zipfile
@@ -27,6 +29,23 @@ ORIGEN = (-20.0, -15.0, 10.0)
 NX, NY, NZ = 40, 36, 10
 
 
+@contextlib.contextmanager
+def _conservar_locale():
+    """GDCM deja el locale del proceso en «C» al escribir los tags; después open() leería en ASCII."""
+    previo = locale.setlocale(locale.LC_ALL)
+    try:
+        yield
+    finally:
+        locale.setlocale(locale.LC_ALL, previo)
+
+
+@pytest.fixture(scope="module", autouse=True)
+def _locale_del_modulo():
+    # Red de seguridad: ninguna prueba posterior hereda el locale que deje este archivo
+    with _conservar_locale():
+        yield
+
+
 def _volumen_sintetico() -> np.ndarray:
     """(z, y, x) con un valor distinto por corte, para saber si el orden se respeta."""
     rng = np.random.default_rng(7)
@@ -46,7 +65,7 @@ def _cortes_dicom(vol: np.ndarray, uid_serie: str, direccion=(1, 0, 0, 0, 1, 0, 
     escritor.KeepOriginalImageUIDOn()
     filas = "\\".join(str(float(v)) for v in (direccion[0], direccion[3], direccion[6], direccion[1], direccion[4], direccion[7]))
     salida = []
-    with tempfile.TemporaryDirectory() as tmp:
+    with _conservar_locale(), tempfile.TemporaryDirectory() as tmp:
         for k in range(imagen.GetDepth()):
             corte = imagen[:, :, k]
             tags = {
@@ -83,6 +102,12 @@ def _zip(miembros: list[tuple[str, bytes]]) -> bytes:
 def serie():
     vol = _volumen_sintetico()
     return vol, _cortes_dicom(vol, "1.2.826.0.1.3680043.2.1125.10")
+
+
+def test_escribir_la_serie_no_cambia_el_locale():
+    previo = locale.setlocale(locale.LC_ALL)
+    _cortes_dicom(_volumen_sintetico()[:3], "1.2.826.0.1.3680043.2.1125.40")
+    assert locale.setlocale(locale.LC_ALL) == previo
 
 
 def test_lee_la_serie_y_su_geometria(serie):

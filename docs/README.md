@@ -9,4 +9,5 @@ Documentación del proyecto Prosta-AI (uso académico y experimental, no diagnó
 | `gestion/` | Metodología TSP, trazabilidad y registros de cada ciclo (lanzamientos, postmortems, tiempos y defectos). |
 | `datos/` | Criterios, elección y fichas de licencia de los conjuntos de datos, y revisiones de los datos. |
 | `diseno/` | Diseño del visor y textos de la región de interés. |
+| `despliegue/` | Guía de la demostración académica en Hugging Face Spaces (`demo_huggingface.md`, tarea 1825). |
 | `entorno_desarrollo.md` | Cómo instalar el entorno de desarrollo. |
