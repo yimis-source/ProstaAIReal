@@ -5,7 +5,7 @@ Interfaz web (React 18 + Vite 5 + react-router-dom 6) del proyecto académico Pr
 ## Requisitos
 
 - Node.js 20 o superior y npm.
-- La API corriendo en `http://localhost:8000` (rutas bajo `/api`). Desde `backend/`: `.venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000` (ver `documentacion-tecnica/instalacion.md`).
+- La API corriendo (rutas bajo `/api`), por defecto en `http://localhost:8000`; otra dirección se indica con `VITE_API_URL`. Desde `backend/`: `.venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000` (ver `documentacion-tecnica/instalacion.md`).
 
 ## Instalar
 
@@ -20,9 +20,18 @@ npm ci        # instala exactamente las versiones de package-lock.json
 npm run dev
 ```
 
-Abre `http://localhost:5173`. Vite envía las peticiones a `/api` hacia `http://localhost:8000`. El indicador del encabezado consulta `GET /api/salud` y muestra si la API responde.
+Abre `http://localhost:5173`. Vite envía las peticiones a `/api` hacia `VITE_API_URL` (por defecto `http://localhost:8000`). El indicador del encabezado consulta `GET /api/salud` y muestra si la API responde.
 
-El destino del proxy está fijo en `vite.config.js` (`proxy: { '/api': 'http://localhost:8000' }`): la API debe ir en el puerto 8000. Para otro puerto hay que cambiar esa línea. Si la interfaz se sirve desde otra dirección, debe estar en `PROSTA_CORS_ORIGINS`.
+### Variable `VITE_API_URL`
+
+`vite.config.js` toma el destino del proxy de `/api` de `VITE_API_URL`: primero la variable de entorno y, si no está, un archivo `frontend/.env` o `frontend/.env.local`. Sin ninguna de las dos usa `http://localhost:8000`. Vale para `npm run dev` y `npm run preview`.
+
+```bash
+VITE_API_URL=http://localhost:8010 npm run dev   # API en otro puerto
+echo "VITE_API_URL=http://localhost:8010" > .env.local   # o dejarlo fijo en la copia local
+```
+
+Se pone solo la dirección base, sin `/api` al final (el proxy conserva la ruta). El cliente (`src/api/cliente.js`) siempre llama a `/api` en el mismo origen, así que no hay que cambiar código. Si la interfaz se sirve desde otra dirección, debe estar en `PROSTA_CORS_ORIGINS`.
 
 ## Compilar
 

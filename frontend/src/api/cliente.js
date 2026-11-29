@@ -1,5 +1,5 @@
 // Cliente HTTP de la API de Prosta-AI (docs/ejecucion/contrato_api.md, secciones 1, 2 y 4)
-// En desarrollo, Vite envía /api a http://localhost:8000 (vite.config.js)
+// En desarrollo, Vite envía /api a VITE_API_URL, por defecto http://localhost:8000 (vite.config.js)
 const BASE = '/api';
 const CLAVE_TOKEN = 'prosta_token';
 const CLAVE_ALIAS = 'prosta_alias';
