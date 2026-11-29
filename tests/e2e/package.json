@@ -1,0 +1,14 @@
+{
+  "name": "prosta-ai-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Recorrido de compatibilidad CU01 a CU06 de Prosta-AI con Playwright (uso académico, no diagnóstico)",
+  "type": "module",
+  "scripts": {
+    "recorrido": "node recorrido.mjs",
+    "instalar-navegadores": "playwright install chromium firefox webkit"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

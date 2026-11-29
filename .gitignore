@@ -43,3 +43,5 @@ backend/uv.lock
 node_modules/
 dist/
 .vite/
+# Recorrido de compatibilidad con Playwright (tests/e2e, tarea 1813)
+tests/e2e/node_modules/
