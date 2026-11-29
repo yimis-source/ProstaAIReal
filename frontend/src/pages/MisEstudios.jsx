@@ -72,7 +72,7 @@ export default function MisEstudios() {
           <p className="acciones">
             <Link className="btn btn-primario" to="/cargar">Cargar estudio</Link>
           </p>
-          <p className="nota">Solo archivos NIfTI de prueba, sin datos personales.</p>
+          <p className="nota">Solo archivos de prueba (NIfTI o DICOM en .zip), sin datos personales.</p>
         </div>
       )}
 

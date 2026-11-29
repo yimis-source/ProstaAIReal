@@ -85,7 +85,7 @@ export default function Estado() {
     <section>
       <EncabezadoPagina titulo="Procesamiento del estudio" migas={[['Mis estudios', '/estudios'], ['Procesamiento']]}
         subtitulo="El procesamiento corre en segundo plano; esta pantalla se actualiza sola." />
-      <Pasos actual={2} />
+      <Pasos actual={trabajo?.estado === 'completado' ? 3 : 2} />
       <ErrorApi error={error} />
       {!estudio && !error && <p className="nota" role="status">Consultando el estudio…</p>}
       {estudio && (
@@ -120,11 +120,13 @@ export default function Estado() {
           )}
           {trabajo && <Etapas etapas={trabajo.etapas} />}
           <div className="acciones">
-            <button type="button" className="btn btn-primario" onClick={procesar} disabled={!puedeProcesar || enviando}>
+            {/* Con el estudio completado, el paso siguiente es «Ver resultado» (HE-03) */}
+            <button type="button" className={trabajo?.estado === 'completado' ? 'btn' : 'btn btn-primario'}
+              onClick={procesar} disabled={!puedeProcesar || enviando}>
               {trabajo?.estado === 'fallido' ? 'Procesar de nuevo' : 'Procesar'}
             </button>
             {trabajo?.estado === 'completado' && (
-              <Link className="btn" to={`/estudios/${id}/roi`}>Ver resultado</Link>
+              <Link className="btn btn-primario" to={`/estudios/${id}/roi`}>Ver resultado</Link>
             )}
           </div>
         </div>

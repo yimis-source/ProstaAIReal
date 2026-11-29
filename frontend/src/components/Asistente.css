@@ -1,5 +1,5 @@
 /* Panel lateral del asistente de orientación (CU06) */
-.asistente-abrir { position: fixed; right: 24px; bottom: 84px; z-index: 20; height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--primario); background: var(--primario); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(23, 36, 59, 0.18); }
+.asistente-abrir { position: fixed; right: 24px; bottom: 12px; z-index: 20; height: 44px; padding: 0 18px; border-radius: 22px; border: 1px solid var(--primario); background: var(--primario); color: #fff; font: inherit; font-weight: 600; cursor: pointer; box-shadow: 0 4px 14px rgba(23, 36, 59, 0.18); }
 .asistente-panel { position: fixed; top: 0; right: 0; bottom: 0; width: min(400px, 100vw); z-index: 30; background: #fff; border-left: 1px solid var(--borde); box-shadow: -6px 0 24px rgba(23, 36, 59, 0.12); display: flex; flex-direction: column; }
 .asistente-cabecera { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--borde); }
 .asistente-cabecera h2 { margin: 0; font-size: 17px; }
