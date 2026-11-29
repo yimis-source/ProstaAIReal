@@ -1,6 +1,6 @@
 # Postmortem del ciclo 7 · Cierre académico
 
-**Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha:** 28/11/2026 · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2 · **Adenda:** 29/11/2026, sección 12 (ampliación del 28/11 y fase B)
+**Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha:** 28/11/2026 · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2 · **Adendas:** 29/11/2026: sección 12 (ampliación del 28/11 y fase B), sección 13 (fase C del Plan de Pruebas, RD-40) y sección 14 (después de la fase C, RD-43) · **Última actualización:** 29/11/2026, con el LOGT L19
 
 ## 1. Resumen
 
@@ -187,13 +187,13 @@ Contra la replanificación del 27/11, el ciclo cerró un día tarde y con un 28 
 
 ## 12. Adenda: ampliación del 28/11 y fase B (29/11)
 
-**Fecha de la adenda:** 29/11/2026 · **Autor:** Fernando José Angulo Núñez (Gerente de planeación). Las secciones 1 a 11 se conservan como se escribieron en el cierre documental del 28/11. Esta adenda mide la ampliación contra su propio plan (sección «Ampliación (28/11, noche)» de `ciclo7_lanzamiento.md`, RD-36: 26 h, todo el 28/11 por la noche) y da las cifras finales del ciclo con el LOGT L17.
+**Fecha de la adenda:** 29/11/2026 · **Autor:** Fernando José Angulo Núñez (Gerente de planeación). Las secciones 1 a 11 se conservan como se escribieron en el cierre documental del 28/11. Esta adenda mide la ampliación contra su propio plan (sección «Ampliación (28/11, noche)» de `ciclo7_lanzamiento.md`, RD-36: 26 h, todo el 28/11 por la noche) y da las cifras del ciclo con la ampliación. Se escribió con el LOGT L17 y se actualizó el 29/11 con el LOGT L18: la 1817 (RU-01) quedó terminada con método alterno (RD-42) y la 1820 suma el ensayo de los 9 casos (real 1 h: Fernando 0,5 h y Yimis 0,5 h). Las cifras de la fase C están en la sección 13 y las de después de la fase C, en la 14.
 
 ### 12.1 Resumen
 
 La noche del 28/11 ampliamos el ciclo 7 con lo aplazado el 24/11 (DICOM en `.zip`, el asistente CU06 por reglas, el visor 3D y la demostración desplegable) y con la fase B del Plan de Pruebas v1.0 sobre la versión final. El código se congeló el 29/11 a las 03:45 (`e93c02b`); la fase B corrió en la madrugada del 29/11, las correcciones aprobadas en la 1818 dejaron la versión final `c51cfc6` (API `0.7.0`) y la regresión final pasó completa: 405 de 405 pruebas con PostgreSQL y el modelo real, Dice medio 0,8925 y el recorrido CU01 a CU06 en 26 s.
 
-De las 13 tareas de la ampliación con plan terminamos 11; la 1817 (RU-01) y la 1820 (aceptación con el Propietario) quedan solo preparadas. Agregamos tres trabajos sin plan: la 1826 (paridad con la versión base: inicio, pantalla del asistente, eliminar y exportar; RD-39), la actualización de la documentación técnica con lo de la ampliación (1802) y la 1818 (correcciones y regresión; RD-37).
+De las 13 tareas de la ampliación con plan terminamos 12: la 1817 (RU-01) quedó en la mañana del 29/11 solo preparada y se terminó ese mismo día con método alterno (RD-42: prueba interna con Fernando y evaluación heurística). La 1820 (aceptación con el Propietario) sigue sin terminar: el acta está preparada y se ensayaron los 9 casos con el equipo, pero falta la firma del Propietario. Agregamos tres trabajos sin plan: la 1826 (paridad con la versión base: inicio, pantalla del asistente, eliminar y exportar; RD-39), la actualización de la documentación técnica con lo de la ampliación (1802) y la 1818 (correcciones y regresión; RD-37).
 
 ### 12.2 Plan frente a real
 
@@ -211,42 +211,45 @@ De las 13 tareas de la ampliación con plan terminamos 11; la 1817 (RU-01) y la 
 | 1812 | Seguridad | Juan | 1,5 | 1,5 | 0 % | Terminada | `reports/seguridad/seguridad_2026-11-29.md` |
 | 1813 | Compatibilidad | Sergio | 1,5 | 1,5 | 0 % | Terminada, con pendientes | `reports/compatibilidad/compatibilidad_2026-11-29.md` |
 | 1814–1816 | Rendimiento, carga y estrés | Fernando 3,5 h / Yeison 0,5 h | 2,5 | 4 | +60 % | Terminada | `reports/rendimiento/rendimiento_complementario_2026-11-29.md`, `carga_2026-11-29.md`, `estres_2026-11-29.md` |
-| 1817 | Usabilidad RU-01 | Sergio 0,5 h | 2 | 0,5 | — | **No terminada**: solo la preparación; las sesiones están pendientes | `reports/usabilidad/` |
+| 1817 | Usabilidad RU-01 | Sergio 1 h / Juan 0,5 h | 2 | 1,5 | -25 % | Terminada con método alterno (29/11, RD-42): prueba interna con Fernando y evaluación heurística | `reports/usabilidad/` |
 | 1818 | Correcciones y regresión (sin plan) | Yeison 0,75 h / Juan 0,25 h / Sergio 0,25 h / Fernando 1 h | 0 | 2,25 | — | Terminada | `reports/pruebas/regresion_2026-11-29.md`; RD-37 |
-| 1820 | Aceptación con el Propietario | Fernando 0,5 h | 1 | 0,5 | — | **No terminada**: acta preparada; falta la revisión con el docente | `reports/pruebas/aceptacion_2026-11-29.md` |
+| 1820 | Aceptación con el Propietario | Fernando 0,5 h / Yimis 0,5 h | 1 | 1 | — | **No terminada**: acta preparada (Fernando) y ensayo de los 9 casos con el equipo (Yimis, 29/11); falta la firma del Propietario | `reports/pruebas/aceptacion_2026-11-29.md` |
 | 1819–1821 | Informe final, T8, riesgos y decisiones, adenda, LOGT, README y etiqueta | Fernando 1,5 h / Yimis 1 h / Juan 0,5 h | 2,5 | 3 | +20 % | Terminada | `reports/pruebas/informe_final_pruebas_2026-11-29.md`, esta adenda, LOGT L17 |
-| | **Total de la ampliación** | | **26** | **31,5** | **+21 %** | | |
+| | **Total de la ampliación** | | **26** | **33** | **+27 %** | | |
 
 | Grupo | Plan h | Real h | Desviación | Valor ganado |
 |---|---:|---:|---:|---:|
-| Terminadas con plan (11 tareas) | 23 | 23,5 | +2 % | 23 h |
-| Sin terminar (1817, 1820) | 3 | 1 | — | 0 |
+| Terminadas con plan (12 tareas, con la 1817) | 25 | 25 | 0 % | 25 h |
+| Sin terminar (1820) | 1 | 1 | — | 0 |
 | Sin plan (1826, 1802, 1818) | 0 | 7 | — | 0 |
-| **Ampliación** | **26** | **31,5** | **+21 %** | **23 h de 26 (88,5 %)** |
+| **Ampliación** | **26** | **33** | **+27 %** | **25 h de 26 (96,2 %)** |
 
-Las tareas con plan quedaron casi en lo estimado (+2 %). Las 5,5 h de más de la ampliación salen casi todas de lo que no estaba en el plan (7 h de la 1826, la 1802 y la 1818) y de repetir la carga después de corregir D-REN-01 (1814–1816, +1,5 h); la 1817 y la 1820 usaron 2 h menos porque no se terminaron.
+Comprobación del real: 0,5 + 3,5 + 2,5 + 2 + 1,5 + 1,5 + 2 + 1,5 + 1,5 + 4 + 1,5 + 3 = 25 h (terminadas); 1 h (1820); 4 + 0,75 + 2,25 = 7 h (sin plan); 25 + 1 + 7 = 33 h. Con el LOGT L17 la ampliación sumaba 31,5 h reales y 23 h de valor ganado (88,5 %).
+
+Las tareas con plan quedaron en lo estimado (0 %): la repetición de la carga después de corregir D-REN-01 (1814–1816, +1,5 h) y el cierre (1819–1821, +0,5 h) se compensan con la 1822, la 1823, la 1824 y la 1817, que usaron 0,5 h menos cada una. Las 7 h de más de la ampliación son justo lo que no estaba en el plan (la 1826, la 1802 y la 1818).
 
 **Por persona (ampliación):**
 
 | Persona | Plan h | Real h | Desviación |
 |---|---:|---:|---:|
-| Yimis | 5,9 | 5 | -15 % |
-| Juan | 6,4 | 6,25 | -2 % |
-| Sergio | 5,4 | 6,25 | +16 % |
+| Yimis | 5,9 | 5,5 | -7 % |
+| Juan | 6,4 | 6,75 | +5 % |
+| Sergio | 5,4 | 6,75 | +25 % |
 | Yeison | 3,65 | 5,5 | +51 % |
 | Fernando | 4,65 | 8,5 | +83 % |
-| **Equipo** | **26** | **31,5** | **+21 %** |
+| **Equipo** | **26** | **33** | **+27 %** |
 
-**Ciclo 7 completo (LOGT L17):**
+**Ciclo 7 hasta la ampliación (LOGT L18, sin la fase C ni la 1827):**
 
 | Medida | Valor |
 |---|---|
-| Plan del ciclo | 56 h (30 h del plan anterior + 26 h de la ampliación) |
-| Real registrado | 57 h: 49 h en tareas terminadas con plan, 1 h en la 1817 y la 1820 y 7 h sin plan |
-| Desviación (tareas terminadas con plan) | +14 % (49 h frente a 43 h) |
-| Valor ganado | 43 h plan de 56 (76,8 %); faltan la 1803 a la 1805 (10 h, fuera del repositorio), la 1817 (2 h) y la 1820 (1 h) |
-| Por persona (plan en el repositorio → real) | Yimis 10,4 → 11 h (+6 %), Juan 11,4 → 12,75 h (+12 %), Sergio 5,4 → 6,25 h (+16 %), Yeison 9,15 → 12 h (+31 %), Fernando 9,65 → 15 h (+55 %); equipo 46 → 57 h (+24 %). Las 10 h de la 1803 a la 1805 quedan fuera |
-| Proyecto | 430 h plan ganadas de 443 (97,1 %); tareas terminadas: plan 430 h, real 484 h (+13 %) |
+| Plan del ciclo hasta la ampliación | 56 h (30 h del plan anterior + 26 h de la ampliación) |
+| Real registrado | 58,5 h: 50,5 h en tareas terminadas con plan (25,5 + 25), 1 h en la 1820 y 7 h sin plan |
+| Desviación (tareas terminadas con plan) | +12 % (50,5 h frente a 45 h) |
+| Valor ganado | 45 h plan de 56 (80,4 %); faltan la 1803 a la 1805 (10 h, fuera del repositorio) y la 1820 (1 h) |
+| Por persona (plan en el repositorio → real; la 1802 entera para Yeison) | Yimis 10,4 → 11,5 h (+11 %), Juan 11,4 → 13,25 h (+16 %), Sergio 5,4 → 6,75 h (+25 %), Yeison 9,15 → 12 h (+31 %), Fernando 9,65 → 15 h (+55 %); equipo 46 → 58,5 h (+27 %). Las 10 h de la 1803 a la 1805 quedan fuera |
+
+Con el LOGT L17 eran 57 h reales, 43 h de valor ganado (76,8 %) y proyecto 430 h de 443 (97,1 %). Las cifras del ciclo completo, con la fase C, están en la sección 13, y las finales, con la 1827, en la sección 14.
 
 Ayudas: no se registraron. Las horas de las tareas compartidas son de sus responsables.
 
@@ -258,9 +261,9 @@ Ayudas: no se registraron. Las horas de las tareas compartidas son de sus respon
 | Fase B (1810 a 1816) | 28/11 por la noche | Madrugada del 29/11, después del congelamiento |
 | Correcciones y regresión (1818) | No estaba en el plan | 29/11, hasta la corrección de D-REN-01 (06:12) y la regresión sobre `c51cfc6` |
 | Cierre (1819–1821) | 28/11 por la noche | 29/11 por la mañana |
-| RU-01 (1817) y aceptación (1820) | 28/11 por la noche | Sin hacer; solo preparadas |
+| RU-01 (1817) y aceptación (1820) | 28/11 por la noche | En la mañana del 29/11, solo preparadas. Después, el 29/11: la 1817 terminada con método alterno (RD-42) y la 1820 con el ensayo de los 9 casos; falta la firma del Propietario |
 
-La ampliación terminó la mañana del 29/11 y no la noche del 28/11, y sin RU-01 ni la aceptación.
+La ampliación terminó la mañana del 29/11 y no la noche del 28/11, y sin RU-01 ni la aceptación; RU-01 se cerró ese mismo día con método alterno.
 
 ### 12.4 Defectos
 
@@ -298,13 +301,13 @@ Dos defectos de la ampliación eran fugas entre usuarios (D-036 en el asistente 
 - Las pruebas de carga encontraron un defecto que ninguna prueba unitaria podía mostrar (D-REN-01: la carga bloqueaba toda la API). Se corrigió esa misma madrugada y la segunda corrida lo confirmó con las mismas condiciones.
 - Las pruebas de cada tarea de la ampliación encontraron las dos fugas entre usuarios (D-036, D-040) antes de congelar.
 - La regla de la 1818 (corregir solo lo que impide la demostración, con la aprobación de Yimis) evitó tocar dependencias a última hora: starlette y python-multipart quedaron como riesgo residual en lugar de una actualización sin tiempo para la regresión.
-- Las tareas con plan quedaron en +2 %: estimamos bien lo que planeamos.
+- Las tareas con plan quedaron en 0 % (con la 1817 terminada; +2 % con el LOGT L17): estimamos bien lo que planeamos.
 
 ### 12.7 Qué no funcionó
 
-- **RU-01 otra vez sin personas.** La ampliación lo ponía en la fase B, pero a esa hora no había participantes. Quedó preparado y sin hacer, igual que en el cierre documental.
+- **RU-01 otra vez sin personas.** La ampliación lo ponía en la fase B, pero a esa hora no había participantes. Quedó preparado y sin hacer, igual que en el cierre documental; el 29/11 se cerró con método alterno (RD-42), sin las sesiones con participantes.
 - **La aceptación con el docente no cabía en una noche.** La pusimos en el plan de la ampliación con 1 h, aunque depende de una reunión con el Propietario que no podíamos fijar nosotros.
-- **Trabajo sin plan.** La 1826 (4 h) se agregó en la noche y la 1818 no tenía horas aunque el plan ya decía que habría correcciones. Entre las dos y la actualización de la 1802 son 7 h sin plan, el 22 % del real de la ampliación.
+- **Trabajo sin plan.** La 1826 (4 h) se agregó en la noche y la 1818 no tenía horas aunque el plan ya decía que habría correcciones. Entre las dos y la actualización de la 1802 son 7 h sin plan, el 21 % del real de la ampliación (7 de 33 h).
 - **La ampliación terminó al día siguiente.** Todo estaba planeado para la noche del 28/11 y la fase B y el cierre se hicieron en la madrugada y la mañana del 29/11.
 - **Un solo equipo para todo.** Edge, Windows con WSL2, WebKit y PostgreSQL 16 no se pudieron probar, y Locust corrió en el mismo equipo que la API (RP-06).
 - **No todo se repitió sobre la versión final.** La corrección de D-REN-01 llegó después de la seguridad, la compatibilidad, CP-CAR-03 y el estrés, que quedaron medidos sobre versiones anteriores.
@@ -320,7 +323,7 @@ Dos defectos de la ampliación eran fugas entre usuarios (D-036 en el asistente 
 | Riesgos residuales D-047 a D-054 | RT-14 a RT-18 en `docs/gestion/cierre/riesgos_residuales.md` (v1.3) |
 | Entregables 1803, 1804 y 1805 | Fuera del repositorio, a cargo de Yimis |
 
-Con la 1817 y la 1820 terminadas y la entrega de la 1803 a la 1805 registrada, el valor ganado del ciclo llega a 56 h de 56.
+Los pendientes de esta tabla se trabajaron el 29/11 en la fase C (sección 13). Con la 1817 terminada, el valor ganado del ciclo hasta la ampliación queda en 45 h de 56; con la 1820 terminada y la entrega de la 1803 a la 1805 registrada llegaría a 56 h de 56 (64 h de 64 con la fase C).
 
 ### 12.9 Lecciones
 
@@ -330,9 +333,9 @@ Con la 1817 y la 1820 terminadas y la entrega de la 1803 a la 1805 registrada, e
 4. Las pruebas de carga sirven aunque la demostración sea de un solo usuario: encontramos un bloqueo que afectaba a todos. Las hacemos antes del congelamiento cuando sea posible, para tener tiempo de repetir lo demás después de corregir.
 5. Después de la última corrección repetimos todas las pruebas que tocan lo corregido, no solo la regresión. Si no alcanza el tiempo, lo decimos en el informe como hicimos aquí.
 6. Antes de una fase de compatibilidad revisamos qué navegadores, sistemas y bases tenemos de verdad, y pedimos a tiempo el equipo que falte.
-7. Medimos contra el plan de la ampliación por separado del plan anterior; así se ve que lo planeado salió en +2 % y que el exceso vino de lo que no planeamos.
+7. Medimos contra el plan de la ampliación por separado del plan anterior; así se ve que lo planeado salió en 0 % (+2 % con el LOGT L17) y que el exceso vino de lo que no planeamos.
 
-*Las horas de la adenda son las del LOGT L17; los defectos, los del LOGD D7.1 (rama `analista/juan-riascos`); las decisiones RD-37 a RD-39 y los riesgos RT-14 a RT-18, los de las versiones 1.3 del registro de decisiones y de los riesgos residuales (misma rama). Los resultados de las pruebas, los de los informes de la fase B citados en cada fila.*
+*Las horas de la adenda son las del LOGT L18 (escrita con el L17); los defectos, los del LOGD D7.1 (rama `analista/juan-riascos`); las decisiones RD-37 a RD-39 y los riesgos RT-14 a RT-18, los de las versiones 1.3 del registro de decisiones y de los riesgos residuales (misma rama). Los resultados de las pruebas, los de los informes de la fase B citados en cada fila.*
 
 ## 13. Adenda: fase C del Plan de Pruebas (29/11, después del cierre)
 
@@ -342,6 +345,62 @@ pasa con observación; RU-01 se cerró con método alterno (RD-42); Windows 11 c
 encontraron D-055 a D-061 (6 corregidos, D-057 aceptado) y la versión pasó a 0.7.1. Solo queda la firma del
 Propietario en el acta. Detalle en `reports/pruebas/informe_fase_c_2026-11-29.md`; horas en el LOGT L18.
 
+| Medida | Valor (LOGT L18) |
+|---|---|
+| Fase C | Plan 8 h (C1 a C4), real 9,25 h (+16 %): 6,25 h en C1 a C4 (-22 %) y 3 h sin plan (correcciones y versión 0.7.1, 1 h; informe y documentos, 2 h) |
+| Fase C por persona (plan → real) | Yimis 1 → 1 h, Juan 0,75 → 1,5 h, Sergio 1,5 → 1,75 h, Yeison 2,75 → 1,75 h, Fernando 2 → 3,25 h |
+| Plan del ciclo 7 | 64 h (56 h + 8 h de la fase C) |
+| Real del ciclo 7 | 67,75 h: 56,75 h en tareas terminadas con plan (+7 % frente a 53 h), 1 h en la 1820 y 10 h sin plan |
+| Valor ganado del ciclo 7 | 53 h plan de 64 (82,8 %); faltan la 1803 a la 1805 (10 h) y la 1820 (1 h) |
+| Proyecto | 440 h plan ganadas de 451 (97,6 %); tareas terminadas: plan 440 h, real 491,75 h (+12 %); real total 502,75 h |
+
+El mismo 29/11 la 1817 suma 1 h (Sergio 0,5 h y Juan 0,5 h) y la 1820 0,5 h de Yimis (sección 12). Las cifras de después de la fase C están en la sección 14.
+
+## 14. Adenda: después de la fase C (RD-43)
+
+**Fecha de la adenda:** 29/11/2026 · **Autor:** Fernando José Angulo Núñez (Gerente de planeación). Horas del LOGT L19.
+
+Después de la fase C y de la etiqueta `v0.7.1`, el mismo 29/11 integramos tres trabajos dentro de `v0.7.1`:
+
+- El rediseño de la interfaz igual a las pantallas originales (`docs/ejecucion/assets/pantallas`), con animaciones (`2dcdcf7`, `65d5b1a`, `4db4fa5`, Sergio; PR #119).
+- El visor 3D que ubica la malla de la ROI dentro del volumen con un corte axial navegable (`616d75d`, Sergio). La malla de la API (`GET .../malla`) devuelve también `"volumen": {"forma", "afin"}`; se actualizó la sección 4.14 de `contrato_api.md` y hay pruebas nuevas en `backend/tests/api/test_malla.py` (407 pruebas en total).
+- D-062 (`aadd413`, Yimis): con el acceso fuera del marco, el indicador de la API pedía `/api/salud` al entrar y WebKit registraba un error de consola al cancelarse; ahora espera 600 ms y se cancela al salir.
+
+Después de la etiqueta, que no se cambia, entraron el logo con el emblema en alta resolución y el favicon.ico solo con el emblema (`9cb9b55`) y tres ajustes de las animaciones: al entrar solo se mueven las barras (`745c710`); la barra de avance y las etapas quedan fijas al procesar y vuelve el control de opacidad de la ROI (`d2f27d1`); en cola solo se mueve el relleno (`1134571`), todos de Sergio (PR #123 a #125). `desarrollo` → `main` con el PR #126 (`73e5b9c`). La versión de la aplicación sigue en 0.7.1 (no hay 0.7.2) y el backend no cambia después de `v0.7.1`.
+
+**Decisión.** RD-43 (29/11, decide Yimis como Director): se acepta integrar en la 0.7.1 el rediseño, el visor 3D en el volumen (con el cambio de la malla en el backend, después del congelamiento RD-27) y D-062, y después el logo y los ajustes de animación, porque no cambian el flujo ni los criterios. Condición: compilación y recorrido en verde y pruebas del backend en verde (407). El registro de decisiones llega a 43 decisiones.
+
+**Verificación final sobre `73e5b9c`:** `npm run build` limpio; recorrido de 16 pasos con el modelo real a 1366×768: 16 de 16 pasos en Chromium 159, Firefox 159 y WebKit 27.2, sin errores de consola (WebKit ya sin el de D-062); Edge no se repitió porque el ejecutable usado en la fase C ya no estaba en el equipo. Pruebas: 407 de 407 (366 del backend con PostgreSQL 18 y el modelo real, y 41 de `tests/`).
+
+**Defectos.** El LOGD pasa a D7.4: D-062 cambia su tarea de la 1818 a la 1827 y su commit a `aadd413`. El proyecto sigue con 62 defectos.
+
+**Horas (tarea 1827, sin plan, 29/11):**
+
+| Bloque | Quién | Real h |
+|---|---|---:|
+| Rediseño de la interfaz según las pantallas originales, con animaciones | Sergio | 3 |
+| Visor 3D con la ROI dentro del volumen (malla con «volumen», contrato y pruebas) | Sergio 1 · Yeison 0,5 | 1,5 |
+| Logo, favicon y ajustes de las animaciones y de la opacidad | Sergio | 1 |
+| D-062 (consulta de salud en WebKit) | Yimis | 0,25 |
+| Revisión e integración de los PR #119 a #126 y verificación (compilación y recorrido) | Yimis 0,5 · Fernando 0,5 | 1 |
+| Corrección de la documentación (L19, RD-43, T10, informes) | Fernando 0,75 · Juan 0,75 · Yimis 0,5 · Yeison 0,25 | 2,25 |
+| **Total 1827** | | **9** |
+
+Por persona: Sergio 5 h, Yimis 1,25 h, Fernando 1,25 h, Juan 0,75 h y Yeison 0,75 h (5 + 1,25 + 1,25 + 0,75 + 0,75 = 9 h).
+
+**Cifras finales del ciclo 7 y del proyecto (LOGT L19):**
+
+| Medida | Valor |
+|---|---|
+| Plan del ciclo 7 | 64 h, sin cambio (la 1827 no tiene plan) |
+| Real del ciclo 7 | 67,75 h → 76,75 h: 56,75 h en tareas terminadas con plan, 1 h en la 1820 y 19 h sin plan (10 h → 19 h) |
+| Desviación (tareas terminadas con plan) | +7 %, sin cambio (56,75 h frente a 53 h) |
+| Valor ganado del ciclo 7 | 53 h plan de 64 (82,8 %), sin cambio |
+| Por persona (plan en el repositorio → real) | Yimis 11,4 → 13,75 h, Juan 12,15 → 15,5 h, Sergio 6,9 → 13,5 h, Yeison 11,9 → 14,5 h, Fernando 11,65 → 19,5 h; equipo 54 → 76,75 h. Las 10 h de la 1803 a la 1805 quedan fuera |
+| Proyecto | 440 h plan ganadas de 451 (97,6 %); tareas terminadas con plan: plan 440 h, real 491,75 h (+12 %), sin cambio; real total con la 1820 y lo sin plan: 502,75 h → 511,75 h |
+
+**Qué aprendimos.** Lo que se integra después de una etiqueta de cierre, aunque no cambie el flujo, necesita su decisión, su tarea en el LOGT y la misma verificación que la versión etiquetada. La 1827 son 9 h sin plan, el 12 % del real del ciclo 7 (9 de 76,75 h), y Sergio puso 5 de ellas.
+
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
 
-*Las horas plan son las del lanzamiento con la replanificación del 27/11 (`ciclo7_lanzamiento.md`); las reales, las del LOGT (`LOGT_registro_tiempos.md`, versión L15). Los defectos, los del LOGD versión D6.4. La revisión de calidad, los riesgos residuales v1.1, el registro de decisiones v1.1 y la trazabilidad T7 se leyeron en las ramas de Juan y de Yimis.*
+*Las horas plan son las del lanzamiento con la replanificación del 27/11 (`ciclo7_lanzamiento.md`); las reales, las del LOGT (`LOGT_registro_tiempos.md`, versión L15, en las secciones 1 a 11; L18 en las secciones 12 y 13 y L19 en la 14). Los defectos, los del LOGD versión D6.4. La revisión de calidad, los riesgos residuales v1.1, el registro de decisiones v1.1 y la trazabilidad T7 se leyeron en las ramas de Juan y de Yimis.*

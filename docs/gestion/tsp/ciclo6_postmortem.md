@@ -2,6 +2,8 @@
 
 **Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha:** 27/11/2026 · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2
 
+> Nota (29/11/2026): el ciclo 6 cerró el 27/11 con el código congelado ese día. La etiqueta `v0.6-ciclo6` se creó el 28/11 a las 17:14, sobre el merge `896b41a` (PR #106) de `desarrollo` a `main`; donde este documento dice «27/11 (`v0.6-ciclo6`)» se refiere al cierre del ciclo y a la versión congelada, no a la fecha de la etiqueta. Las fechas y las horas del ciclo no cambian.
+
 ## 1. Resumen
 
 El ciclo 6 se replanificó en su lanzamiento del 24/11 (`ciclo6_lanzamiento.md`, sección 2): el plan original del Acta lo ponía del 26/11 al 02/12 (hito H008) y, como el docente adelantó la entrega final al 28/11, quedó del 24/11 al 27/11, con el alcance recortado con MoSCoW. Como acordamos (registro de decisiones, RD-30), este postmortem se escribe el 27/11, con el código ya congelado y en su propio PR. Las dieciocho tareas (1700 a 1717) están terminadas y el código se congeló el 27/11 a media tarde, antes de la noche que fijaba el plan.
@@ -92,7 +94,7 @@ Plan replanificado (lanzamiento del 24/11) y plan original del Acta (ciclo 6 del
 | 1712 (condicionada) | 26/11, si se abría en el punto de decisión del mediodía | Abierta en el punto de decisión (RD-33) y terminada el 26/11 | a tiempo | — |
 | 1713 a 1715 | 27/11 | 27/11 | a tiempo | — |
 | Código congelado | 27/11 en la noche | 27/11 a media tarde | unas horas antes | 5 días antes (02/12) |
-| 1716, 1717 y cierre (H008) | 27/11 | 27/11 (`v0.6-ciclo6`) | a tiempo | 5 días antes (02/12) |
+| 1716, 1717 y cierre (H008) | 27/11 | 27/11 (código congelado; la etiqueta `v0.6-ciclo6` se creó el 28/11, ver la nota al inicio) | a tiempo | 5 días antes (02/12) |
 
 Ninguna tarea se corrió de fecha. Contra el plan original, el ciclo empezó 2 días antes, duró 4 días en vez de 7 y cerró 5 días antes del hito.
 
