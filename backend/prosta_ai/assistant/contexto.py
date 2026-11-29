@@ -61,8 +61,9 @@ def _cortes(almacen: AlmacenamientoPrivado | None, ruta_imagen: str | None) -> i
 def cargar_contexto(
     db: Session, usuario: Usuario, id_trabajo: int, almacen: AlmacenamientoPrivado | None = None
 ) -> ContextoTrabajo | None:
-    """Contexto del trabajo del usuario; None si no existe (la ruta responde 404)."""
-    trabajo = RepositorioTrabajos(db).obtener(id_trabajo)
+    """Contexto del trabajo del usuario; None si no existe o es ajeno (la ruta responde 404)."""
+    # Igual que en 4.7: un trabajo de otro usuario se trata como inexistente
+    trabajo = RepositorioTrabajos(db).obtener_de_usuario(id_trabajo, usuario.id_usuario)
     if trabajo is None:
         return None
     resultado = trabajo.resultado if trabajo.estado == COMPLETADO else None
