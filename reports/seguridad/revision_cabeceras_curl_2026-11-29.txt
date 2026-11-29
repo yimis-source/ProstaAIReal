@@ -1,0 +1,88 @@
+### http://127.0.0.1:7872/
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: text/html; charset=utf-8
+accept-ranges: bytes
+content-length: 394
+
+### http://127.0.0.1:7872/api/salud
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 33
+content-type: application/json
+
+### http://127.0.0.1:7872/docs
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 933
+content-type: text/html; charset=utf-8
+
+### http://127.0.0.1:7872/redoc
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 893
+content-type: text/html; charset=utf-8
+
+### http://127.0.0.1:7872/openapi.json
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 10130
+content-type: application/json
+
+### http://127.0.0.1:7872/api/noexiste
+HTTP/1.1 404 Not Found
+server: uvicorn
+content-length: 36
+content-type: application/json
+
+### -X PUT http://127.0.0.1:7872/api/salud
+HTTP/1.1 404 Not Found
+server: uvicorn
+content-length: 36
+content-type: application/json
+
+### -X TRACE http://127.0.0.1:7872/
+HTTP/1.1 405 Method Not Allowed
+server: uvicorn
+content-length: 35
+content-type: application/json
+
+### http://127.0.0.1:7872/../../etc/passwd
+HTTP/1.1 200 OK
+server: uvicorn
+content-type: text/html; charset=utf-8
+accept-ranges: bytes
+content-length: 394
+
+### -X OPTIONS -H Origin: https://evil.example -H Access-Control-Request-Method: POST -H Access-Control-Request-Headers: authorization http://127.0.0.1:7872/api/estudios
+HTTP/1.1 400 Bad Request
+server: uvicorn
+vary: Origin
+access-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT
+access-control-max-age: 600
+access-control-allow-headers: authorization
+content-length: 22
+content-type: text/plain; charset=utf-8
+
+### -H Origin: https://evil.example http://127.0.0.1:7872/api/salud
+HTTP/1.1 200 OK
+server: uvicorn
+content-length: 33
+content-type: application/json
+
+### -X OPTIONS -H Origin: http://localhost:5173 -H Access-Control-Request-Method: POST http://127.0.0.1:7872/api/estudios
+HTTP/1.1 200 OK
+server: uvicorn
+vary: Origin
+access-control-allow-methods: DELETE, GET, HEAD, OPTIONS, PATCH, POST, PUT
+access-control-max-age: 600
+access-control-allow-origin: http://localhost:5173
+content-length: 2
+content-type: text/plain; charset=utf-8
+
+### cuerpos de error
+curl -X POST -H Content-Type:application/json -d {malo /api/acceso -> {"detalle":"Datos no válidos.","campos":[]} [422]
+curl /api/estudios -> {"detalle":"Sesión no válida o vencida. Ingrese de nuevo."} [401]
+curl -H Authorization:Bearer_xxx /api/estudios -> {"detalle":"Sesión no válida o vencida. Ingrese de nuevo."} [401]
+curl -X PUT /api/salud -> {"detalle":"Recurso no encontrado."} [404]
+token alg=none -> {"detalle":"Sesión no válida o vencida. Ingrese de nuevo."} [401]

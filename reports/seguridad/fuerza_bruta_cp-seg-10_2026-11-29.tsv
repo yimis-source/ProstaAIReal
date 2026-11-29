@@ -1,0 +1,23 @@
+intento	codigo_http	tiempo_s	respuesta
+1	401	0.219466	{"detalle":"Alias o contraseña incorrectos."}
+2	401	0.230716	{"detalle":"Alias o contraseña incorrectos."}
+3	401	0.220992	{"detalle":"Alias o contraseña incorrectos."}
+4	401	0.231751	{"detalle":"Alias o contraseña incorrectos."}
+5	401	0.231878	{"detalle":"Alias o contraseña incorrectos."}
+6	401	0.249106	{"detalle":"Alias o contraseña incorrectos."}
+7	401	0.211768	{"detalle":"Alias o contraseña incorrectos."}
+8	401	0.212325	{"detalle":"Alias o contraseña incorrectos."}
+9	401	0.237268	{"detalle":"Alias o contraseña incorrectos."}
+10	401	0.227502	{"detalle":"Alias o contraseña incorrectos."}
+11	401	0.242737	{"detalle":"Alias o contraseña incorrectos."}
+12	401	0.224814	{"detalle":"Alias o contraseña incorrectos."}
+13	401	0.221180	{"detalle":"Alias o contraseña incorrectos."}
+14	401	0.235534	{"detalle":"Alias o contraseña incorrectos."}
+15	401	0.235151	{"detalle":"Alias o contraseña incorrectos."}
+16	401	0.240560	{"detalle":"Alias o contraseña incorrectos."}
+17	401	0.216094	{"detalle":"Alias o contraseña incorrectos."}
+18	401	0.215917	{"detalle":"Alias o contraseña incorrectos."}
+19	401	0.215932	{"detalle":"Alias o contraseña incorrectos."}
+20	401	0.215901	{"detalle":"Alias o contraseña incorrectos."}
+correcta	200	0.214936	{"token":"<omitido>
+alias_inexistente	422	0.001965	{"detalle":"La confirmación no coincide con la contraseña."}
