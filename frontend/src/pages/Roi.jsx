@@ -1,7 +1,9 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { descargarResultado, obtenerEstudio, obtenerResultado } from '../api/cliente.js';
+import EncabezadoPagina from '../components/EncabezadoPagina.jsx';
 import ErrorApi from '../components/ErrorApi.jsx';
+import Icono from '../components/Iconos.jsx';
 import Mensaje from '../components/Mensaje.jsx';
 import PanelExplicativo from '../components/PanelExplicativo.jsx';
 import Pasos from '../components/Pasos.jsx';
@@ -61,8 +63,13 @@ export default function Roi() {
 
   return (
     <section>
-      <h1>Región de interés (ROI)</h1>
-      <p className="subtitulo">{resultado ? `Estudio ${resultado.codigo}` : 'Resultado del procesamiento'}</p>
+      <EncabezadoPagina
+        titulo="Visualizar y comparar ROI"
+        subtitulo={resultado ? `Estudio ${resultado.codigo} · Muestra de prueba · Serie T2 axial` : 'Resultado del procesamiento'}
+        migas={[['Mis estudios', '/estudios'], ['Visualizar ROI']]}
+      >
+        <Link className="btn btn-secundario" to="/estudios"><Icono nombre="carpeta" tamano={18} />Mis estudios</Link>
+      </EncabezadoPagina>
       <Pasos actual={3} />
       <ErrorApi error={error} />
       {!resultado && !sinResultado && !error && <p className="nota" role="status">Consultando el resultado…</p>}
@@ -79,7 +86,8 @@ export default function Roi() {
             <span className="aviso-icono" aria-hidden="true">i</span>
             <p>{resultado.aviso}</p>
           </div>
-          <div className="roi-vistas" role="group" aria-label="Tipo de vista">
+          <div className="roi-herramientas">
+          <div className="roi-vistas segmentado" role="group" aria-label="Tipo de vista">
             <button type="button" className={`btn${vista3D ? '' : ' btn-primario'}`} aria-pressed={!vista3D} onClick={() => setVista3D(false)}>
               Vista 2D
             </button>
@@ -87,11 +95,12 @@ export default function Roi() {
               Vista 3D
             </button>
           </div>
-          <div className="roi-vistas">
-            <button type="button" className="btn" onClick={descargar} disabled={descargando}>
+          <div className="roi-descarga">
+            <span className="nota">Máscara de la ROI (NIfTI), imagen con el aviso y resumen, en un .zip.</span>
+            <button type="button" className="btn btn-secundario" onClick={descargar} disabled={descargando}>
               {descargando ? 'Preparando la descarga…' : 'Descargar resultado'}
             </button>
-            <span className="nota">Máscara de la ROI (NIfTI), imagen con el aviso y resumen, en un .zip.</span>
+          </div>
           </div>
           <div className="roi">
             {/* Al volver a 2D se desmonta el visor 3D y libera la geometría y el renderizador */}

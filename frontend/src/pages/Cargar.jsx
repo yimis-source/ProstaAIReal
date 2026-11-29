@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { cargarEstudio } from '../api/cliente.js';
 import ErrorApi from '../components/ErrorApi.jsx';
+import Icono from '../components/Iconos.jsx';
 import Pasos from '../components/Pasos.jsx';
 import { esImagen, esNifti, formatoTamano, MAX_ARCHIVO, validarCarga } from '../validacion.js';
 
@@ -26,12 +27,13 @@ function SelectorArchivo({ id, titulo, ayuda, archivo, onCambio, opcional, admit
     <div className="selector">
       <div className={`zona${encima ? ' zona-encima' : ''}`} onDragOver={(e) => { e.preventDefault(); setEncima(true); }}
         onDragLeave={() => setEncima(false)} onDrop={soltar}>
+        <span className="icono-nube" aria-hidden="true"><Icono nombre="subir" tamano={26} /></span>
         <p className="zona-titulo">{titulo}{opcional && <span className="etiqueta">Opcional</span>}</p>
         <p className="nota">{ayuda}</p>
         <input ref={entrada} id={id} type="file" accept={admiteZip ? '.nii,.gz,.zip' : '.nii,.gz'} hidden
           onChange={(e) => { onCambio(e.target.files[0] || null); e.target.value = ''; }} />
-        <button type="button" className="btn" onClick={() => entrada.current.click()}>
-          {archivo ? 'Cambiar archivo' : 'Seleccionar archivo'}
+        <button type="button" className="btn btn-secundario" onClick={() => entrada.current.click()}>
+          <Icono nombre="mas" tamano={16} />{archivo ? 'Cambiar archivo' : 'Seleccionar archivo'}
         </button>
       </div>
       {archivo && (

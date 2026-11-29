@@ -12,3 +12,28 @@
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .historial-eliminar { margin-left: 16px; padding: 0; border: none; background: none; color: #b42318; font: inherit; cursor: pointer; text-decoration: underline; }
 .historial-eliminar:disabled { color: var(--suave); cursor: not-allowed; text-decoration: none; }
+
+/* Rediseño según cu05_estudios.svg: cifras, pestañas, buscador y tabla */
+.resumen-cifras { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin-bottom: 24px; }
+.cifra { display: flex; justify-content: space-between; align-items: flex-start; }
+.cifra-titulo { font-size: 14px; color: var(--suave); }
+.cifra-valor { font-size: 32px; font-weight: 600; color: var(--texto); line-height: 1.2; margin: 4px 0; font-variant-numeric: tabular-nums; }
+.cifra-esqueleto { height: 118px; }
+.pestanas { display: flex; gap: 28px; border-bottom: 1px solid var(--borde); margin-bottom: 18px; overflow-x: auto; }
+.pestana { position: relative; background: none; border: 0; padding: 10px 0; font: inherit; font-size: 15px; color: var(--suave); cursor: pointer; white-space: nowrap; }
+.pestana::after { content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--primario); transform: scaleX(0); transition: transform 280ms cubic-bezier(.2, .7, .2, 1); }
+.pestana:hover { color: var(--texto); }
+.pestana-activa { color: var(--primario); font-weight: 600; }
+.pestana-activa::after { transform: scaleX(1); }
+.historial-filtros { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; flex-wrap: wrap; }
+.buscador { display: flex; align-items: center; gap: 10px; width: min(360px, 100%); height: 44px; padding: 0 14px; background: #fff; border: 1px solid var(--borde); border-radius: 8px; color: var(--suave); transition: border-color 160ms, box-shadow 160ms; }
+.buscador:focus-within { border-color: var(--primario); box-shadow: 0 0 0 3px rgba(30, 58, 138, .12); }
+.buscador input { flex: 1; border: 0; outline: 0; font: inherit; color: var(--texto); background: transparent; }
+.historial-estado-enlace { margin-left: 14px; }
+.tabla .enlace-accion:first-child { margin-left: 0; }
+.historial-sin-resultados { padding: 20px 24px; }
+.historial-pie { display: flex; align-items: center; gap: 6px; margin-top: 14px; }
+.historial-vacio .icono-caja { margin-bottom: 12px; }
+.tabla tbody tr { transition: background-color 160ms; }
+.tabla tbody tr:hover { background: #fbfcfe; }
+@media (max-width: 860px) { .resumen-cifras { grid-template-columns: 1fr; } }
