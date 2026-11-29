@@ -9,6 +9,7 @@ const ENLACES = [
   ['/acceso', 'Acceso'],
   ['/cargar', 'Cargar estudio'],
   ['/estudios', 'Mis estudios'],
+  ['/asistente', 'Asistente'],
 ];
 
 // Marco común: encabezado con navegación, contenido y aviso fijo

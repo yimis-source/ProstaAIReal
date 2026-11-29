@@ -7,6 +7,7 @@ import Cargar from './pages/Cargar.jsx';
 import Estado from './pages/Estado.jsx';
 import MisEstudios from './pages/MisEstudios.jsx';
 import Roi from './pages/Roi.jsx';
+import AsistentePagina from './pages/Asistente.jsx';
 import NoEncontrada from './pages/NoEncontrada.jsx';
 
 // Rutas del ciclo 6: CU00 a CU05. Cargar y los estudios piden sesión.
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="/estudios" element={<MisEstudios />} />
           <Route path="/estudios/:id/estado" element={<Estado />} />
           <Route path="/estudios/:id/roi" element={<Roi />} />
+          <Route path="/asistente" element={<AsistentePagina />} />
         </Route>
         <Route path="*" element={<NoEncontrada />} />
       </Route>
