@@ -1,0 +1,43 @@
+# Contexto de construcción de la demostración (Dockerfile): solo backend/, frontend/ y scripts/
+.git
+.github
+# Datos médicos y pesos: nunca entran en la imagen desde el equipo (los pesos se descargan al construir)
+datos/
+modelos/
+salidas/
+*.nii
+*.nii.gz
+*.mhd
+*.raw
+*.dcm
+*.zip
+*.tar
+*.pt
+*.pth
+*.ckpt
+# Estado local de la aplicación y secretos
+almacenamiento/
+.pgdata/
+.env
+**/.env
+**/.env.*
+*.db
+# Entornos y artefactos locales
+**/.venv
+**/venv
+**/node_modules
+**/dist
+**/.vite
+**/__pycache__
+**/*.py[cod]
+**/.pytest_cache
+**/*.egg-info
+# Lo que la imagen no necesita
+backend/tests/
+tests/
+docs/
+docs-tecnicos/
+documentacion-tecnica/
+entrenamiento/
+gitbook/
+reports/
