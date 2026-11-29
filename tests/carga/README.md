@@ -71,3 +71,13 @@ web (ver `documentacion-tecnica/instalacion.md`).
 `monitor_proc.py <pid de uvicorn> <salida.csv>` lee `/proc` cada 5 s (CPU total, CPU y RSS de uvicorn y CPU de
 Locust) y se detiene con `kill`. Con la CPU total y la de los dos procesos se estima si otra carga del equipo
 interfirió con la medición. Resultados: `reports/rendimiento/carga_estres_2026-11-29_fase_c.md`.
+
+Para el estrés de la fase C, con el entorno del backend (necesitan `httpx`, `nibabel` y `numpy`):
+
+- `estres_subidas.py <url> <carpeta temporal> <carpeta de almacenamiento> <pid de uvicorn> <salida.json>`
+  (CP-EST-02): genera un NIfTI de ruido de 60 MB y un `.nii.gz` de 1 MB que se descomprime a 219 MB, hace 10 subidas
+  simultáneas de cada uno con un sondeo de `GET /api/estudios` cada 0,25 s, compara el almacenamiento y `/tmp` antes
+  y después y anota la memoria de uvicorn. Borra los archivos al terminar.
+- `sonda_estres.py <url> <segundos> <salida.csv>` (CP-EST-03): cada segundo pide `GET /api/estudios` con sesión y
+  `GET /api/salud`, y anota código, tiempo y un trozo del cuerpo, para ver qué recibe el usuario mientras
+  PostgreSQL está detenido (`pg_ctl stop -m fast`) y cuándo se recupera.
