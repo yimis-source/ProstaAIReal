@@ -1,4 +1,5 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import Asistente from './Asistente.jsx';
 import Aviso from './Aviso.jsx';
 import EstadoApi from './EstadoApi.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
@@ -37,6 +38,8 @@ export default function Layout() {
       <main id="principal">
         <Outlet />
       </main>
+      {/* CU06: asistente de orientación, solo con sesión */}
+      {alias && <Asistente />}
       <footer className="pie">
         <Aviso />
       </footer>
