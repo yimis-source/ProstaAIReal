@@ -63,10 +63,10 @@ def test_sin_referencia_deja_metricas_vacias(tmp_path, nifti_path, config_prep):
     assert "evaluación" in res.durations
 
 
-def test_dicom_aun_no_disponible(tmp_path, nifti_path, config_prep):
+def test_dicom_que_no_es_zip_se_rechaza(tmp_path, nifti_path, config_prep):
     with pytest.raises(StageError) as e:
         pipeline(config_prep).run(PipelineInput([nifti_path], "DICOM", [], tmp_path / "o"), PipelineProgress())
-    assert e.value.stage == "control de calidad" and "ciclo 6" in e.value.message
+    assert e.value.stage == "control de calidad" and ".zip" in e.value.message
 
 
 def test_fallo_en_control_de_calidad(tmp_path, affine_demo, config_prep):
