@@ -87,8 +87,9 @@ def malla_de_mascara(mascara: np.ndarray, afin: np.ndarray, max_triangulos: int 
             break
         factor += 1
     # Esquina entera k de la rejilla = índice k * factor - 0.5 de la original
+    # y la afín completa (escala por el espaciado y traslación) la lleva a mm
     indices = esquinas * factor - 0.5
-    vertices = indices + afin[:3, 3]
+    vertices = indices @ afin[:3, :3].T + afin[:3, 3]
     return Malla(vertices.astype(np.float64), caras.astype(np.int64), tuple(float(z) * factor for z in zooms))
 
 
