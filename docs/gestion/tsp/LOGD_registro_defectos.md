@@ -1,6 +1,6 @@
 # Registro de defectos (LOGD) · Prosta-AI
 
-**Versión:** D7.3 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
+**Versión:** D7.4 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
 
 Se agrega D-008 (ciclo 4). El 23/11/2026 se agregan al resumen los defectos del ciclo 5 (D-009 y D-010). El 13/11/2026 (PR #50) se corrigió D-006 en el diseño; quedó abierto hasta implementarlo en la interfaz del ciclo 6.
 
@@ -9,6 +9,8 @@ El 24/11/2026 se agregan los defectos del ciclo 6 (D-011 a D-019) y la fase COMP
 El 29/11/2026 se agregan D-034 a D-054, todos del ciclo 7: D-034 a D-040 son de la ampliación de la noche del 28/11 y la madrugada del 29/11 (RD-36, tareas 1822 a 1826), y D-041 a D-054 son de la fase B del Plan de Pruebas v1.0, decididos por Yimis en la 1818. Se agrega la fase PS. Quedan abiertos 8 defectos (D-047 a D-054) que Yimis aceptó en la 1818 como riesgos residuales (RT-14 a RT-18 de `docs/gestion/cierre/riesgos_residuales.md`, v1.3). La columna «Descripción» da entre paréntesis el ID que cada defecto tiene en su informe de la fase B.
 
 También el 29/11/2026, después del cierre del ciclo 7, se agregan D-055 a D-061, de la fase C del Plan de Pruebas v1.2 (RD-40): repetición sobre la versión final, CP-REG-02, Edge, WebKit, PostgreSQL 16 y la evaluación heurística de RU-01. Se corrigen 6 el mismo día (con la versión 0.7.1) y D-057 queda abierto, aceptado por Yimis como riesgo residual en RT-17 (RD-41). En la columna «Tarea», C2, C3 y C4 son las tareas de la fase C del plan.
+
+En la versión D7.4 (29/11/2026) D-062 pasa de la tarea 1818 a la 1827 (trabajo sin plan después del LOGT L18, RD-43) y su columna de commit queda en `aadd413`; además, el texto del rendimiento de revisión del ciclo 7 se corrige a 6 % (2 de 31), como en la tabla. Siguen 62 defectos.
 
 ## Leyenda
 
@@ -108,7 +110,7 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | D-059 | 29/11 | C7 | 1817 | 50 | DIS | PS | — (dentro de D-058) | (HE-03) Con el estudio completado, el indicador de pasos seguía en «Procesar» y «Ver resultado» era un botón secundario bajo el pliegue. Ahora marca «Visualizar» y «Ver resultado» es el botón principal. | Sergio y Juan (heurística, 1817) | Sergio | `857b6d4` |
 | D-060 | 29/11 | C7 | 1817 | 10 | IMP | PS | — (dentro de D-058) | (HE-05) «Mis estudios» vacío decía «Solo archivos NIfTI», pero la carga también acepta DICOM en `.zip`. | Sergio y Juan (heurística, 1817) | Sergio | `857b6d4` |
 | D-061 | 29/11 | C7 | C3 | 60 | IMP | PS | 0,2 h | Sin los NIfTI convertidos de PROMISE12, `scripts/verificar_fuga.py` informaba «0 casos compartidos» como si hubiera comparado. Ahora escribe «No se comparó» con las cantidades (CP-REG-02). | Fernando (CP-REG-02, C3, `reports/pruebas/regresion_2026-11-29_fase_c.md`) | Fernando | `2281492` |
-| D-062 | 29/11 | C7 | 1818 | 50 | IMP | PS | 0,1 h | Con el acceso fuera del marco, el indicador de la API pedía `/api/salud` justo al entrar; si la página se recargaba en ese instante, WebKit registraba la petición cancelada como error de consola («due to access control checks») y el recorrido fallaba en «Sin errores en la consola». La consulta ahora sale un momento después de montar y se cancela si se sale antes. | Yimis (humo de cierre sobre `desarrollo`, WebKit 27.2) | Yimis | rama `lider/yimis-buenaventura` |
+| D-062 | 29/11 | C7 | 1827 | 50 | IMP | PS | 0,1 h | Con el acceso fuera del marco, el indicador de la API pedía `/api/salud` justo al entrar; si la página se recargaba en ese instante, WebKit registraba la petición cancelada como error de consola («due to access control checks») y el recorrido fallaba en «Sin errores en la consola». La consulta ahora sale un momento después de montar y se cancela si se sale antes. | Yimis (humo de cierre sobre `desarrollo`, WebKit 27.2) | Yimis | `aadd413` |
 
 ## Resumen por ciclo
 
@@ -158,8 +160,8 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 
 Rendimiento de revisión = defectos encontrados en revisión (REV) / defectos totales del ciclo. D-006 cuenta como encontrado en REV (revisión del PR #17); se corrigió en el diseño (PR #50) y en la implementación (1710), y quedó cerrado el 27/11/2026 tras verificarlo en la 1714. Su tiempo de corrección va dentro de esas tareas, así que no suma al tiempo de C2.
 
-En el ciclo 7, el rendimiento de revisión baja a 7 % porque casi todos los defectos de la ampliación se encontraron en las pruebas unitarias de la propia tarea (6) o en la fase B (6 corregidos y 8 abiertos). El tiempo de C7 suma solo los defectos corregidos con tiempo propio; D-044 y D-045 van dentro de D-043. Los 8 abiertos (D-047 a D-054) no suman tiempo: Yimis decidió en la 1818 corregir solo lo crítico, lo alto o lo que impide la demostración (RD-37), y los demás quedan como riesgos residuales.
+En el ciclo 7, el rendimiento de revisión baja a 6 % (2 de 31) porque casi todos los defectos de la ampliación se encontraron en las pruebas unitarias de la propia tarea (6) o en la fase B (6 corregidos y 8 abiertos). El tiempo de C7 suma solo los defectos corregidos con tiempo propio; D-044 y D-045 van dentro de D-043. Los 8 abiertos (D-047 a D-054) no suman tiempo: Yimis decidió en la 1818 corregir solo lo crítico, lo alto o lo que impide la demostración (RD-37), y los demás quedan como riesgos residuales.
 
 En la fase C (D-055 a D-061) todos los defectos salieron de las pruebas del sistema: 2 están en herramientas de prueba (el generador de `.zip` y `verificar_fuga.py`), 4 en la interfaz y 1 es la memoria retenida de uvicorn. El tiempo suma D-055, D-056, D-058 y D-061 (0,9 h); D-059 y D-060 van dentro de D-058, y D-057 queda abierto (RT-17, RD-41).
 
-D-062 se encontró en el humo de cierre de la versión 0.7.1 sobre `desarrollo`, después de integrar el rediseño de la interfaz; se corrigió antes de la etiqueta `v0.7.1`.
+D-062 se encontró en el humo de cierre de la versión 0.7.1 sobre `desarrollo`, después de integrar el rediseño de la interfaz; se corrigió antes de la etiqueta `v0.7.1` (`aadd413`, tarea 1827, RD-43).
