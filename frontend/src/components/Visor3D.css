@@ -1,0 +1,31 @@
+/* Visor 3D de la ROI (CU04). Solo lo propio de la vista 3D; la barra y los controles
+   reutilizan las clases del visor 2D de styles.css. */
+.visor3d .visor-barra { justify-content: flex-start; }
+.visor3d .visor-barra input[type="range"] { width: 120px; }
+.visor3d-chip { height: 32px; padding: 0 12px; font-size: 13px; }
+.visor3d-estado { font-size: 13px; color: var(--suave); min-width: 52px; }
+
+.visor-lienzo.visor-3d { position: relative; }
+.visor3d-lienzo { position: absolute; inset: 0; }
+.visor3d-lienzo canvas { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; }
+.visor3d-lienzo canvas:active { cursor: grabbing; }
+
+.visor3d-leyenda {
+  position: absolute; left: 12px; bottom: 12px; right: 12px; z-index: 1;
+  display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  width: fit-content; max-width: calc(100% - 24px);
+  padding: 6px 10px; border-radius: 8px;
+  background: rgba(15, 23, 42, .72); color: #e2e8f0;
+  font-size: 12px; font-variant-numeric: tabular-nums; pointer-events: none;
+}
+.visor3d-muestra { width: 10px; height: 10px; border-radius: 3px; background: #2dd4bf; margin-right: 4px; box-shadow: 0 0 0 1px rgba(255, 255, 255, .35); }
+.visor3d-aviso-corte {
+  position: absolute; top: 12px; left: 12px; z-index: 1; margin: 0;
+  padding: 4px 8px; border-radius: 6px; background: rgba(15, 23, 42, .72); color: #fde68a; font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .visor3d .control-grupo + .control-grupo { border-left: 0; padding-left: 0; }
+  .visor3d .visor-barra input[type="range"] { width: 100%; min-width: 100px; flex: 1; }
+  .visor3d .control-grupo { flex-wrap: wrap; }
+}

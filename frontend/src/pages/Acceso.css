@@ -1,0 +1,241 @@
+/* CU01 · Acceso a pantalla completa (cu01_acceso.svg, cu01_acceso_1.svg, cu01_acceso_2.svg).
+   Este archivo puede cargarse antes que styles.css, por eso cada regla parte de .acceso-pantalla.
+   Animaciones cortas (150 a 600 ms), solo opacidad y transform; se apagan con prefers-reduced-motion. */
+
+@keyframes acceso-deslizar-izq { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+@keyframes acceso-subir { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@keyframes acceso-entrar-campo { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: none; } }
+@keyframes acceso-rebote {
+  0% { opacity: 0; transform: translateY(-6px) scale(.92); }
+  60% { opacity: 1; transform: translateY(0) scale(1.03); }
+  100% { opacity: 1; transform: none; }
+}
+@keyframes acceso-respirar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+@keyframes acceso-girar { to { transform: rotate(360deg); } }
+@keyframes acceso-etiqueta { from { opacity: 0; transform: translateY(6px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes acceso-temblor {
+  0%, 100% { transform: none; }
+  20% { transform: translateX(-6px); }
+  40% { transform: translateX(5px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+@keyframes acceso-dibujar { to { stroke-dashoffset: 0; } }
+@keyframes acceso-escalar { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes acceso-aparecer { from { opacity: 0; } to { opacity: 1; } }
+
+/* Marco: panel azul (648 de 1440 px) y panel claro con el formulario */
+.acceso-pantalla {
+  display: grid; grid-template-columns: minmax(0, 45fr) minmax(0, 55fr);
+  min-height: 100vh; min-height: 100dvh; background: var(--fondo);
+}
+
+/* ---------- Panel azul ---------- */
+.acceso-pantalla .acceso-panel {
+  background: var(--primario); color: #dbe4ff; padding: 56px; display: flex; flex-direction: column;
+  min-height: 100%; box-sizing: border-box; overflow: hidden;
+  animation: acceso-deslizar-izq 520ms var(--curva, ease-out) both;
+}
+.acceso-pantalla .acceso-panel > * { animation: acceso-subir 480ms var(--curva, ease-out) both; }
+.acceso-pantalla .acceso-panel > :nth-child(2) { animation-delay: 80ms; }
+.acceso-pantalla .acceso-panel > :nth-child(3) { animation-delay: 140ms; }
+.acceso-pantalla .acceso-panel > :nth-child(4) { animation-delay: 200ms; }
+.acceso-pantalla .acceso-panel > :nth-child(5) { animation-delay: 260ms; }
+.acceso-pantalla .acceso-panel > :nth-child(6) { animation-delay: 320ms; }
+.acceso-pantalla .acceso-panel > :nth-child(7) { animation-delay: 360ms; }
+
+.acceso-pantalla .acceso-panel .logo-icono { width: 34px; height: 34px; border-radius: 8px; background: rgba(255, 255, 255, .094); }
+.acceso-pantalla .acceso-antetitulo {
+  margin: 46px 0 0; font-size: 12px; font-weight: 500; letter-spacing: .01em; text-transform: uppercase; color: #c7d5ff;
+}
+.acceso-pantalla .acceso-titular {
+  margin: 18px 0 0; color: #fff; font-size: 52px; line-height: 1.04; font-weight: 600; letter-spacing: -.01em; max-width: 500px;
+}
+.acceso-pantalla .acceso-texto { margin: 28px 0 0; font-size: 17px; line-height: 1.55; color: #dbe4ff; max-width: 470px; }
+
+.acceso-pantalla .acceso-ilustracion {
+  margin-top: 50px; width: 100%; max-width: 536px; aspect-ratio: 536 / 292; box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, .19); border-radius: 12px; background: rgba(255, 255, 255, .031);
+}
+.acceso-pantalla .acceso-ilustracion svg { display: block; }
+.acceso-pantalla .acceso-anillo-exterior {
+  transform-box: view-box; transform-origin: 268px 146px; animation: acceso-girar 60s linear infinite;
+}
+.acceso-pantalla .acceso-roi {
+  transform-box: fill-box; transform-origin: center; animation: acceso-respirar 4.2s ease-in-out 600ms infinite;
+}
+.acceso-pantalla .acceso-roi-etiqueta {
+  transform-box: fill-box; transform-origin: left bottom; animation: acceso-etiqueta 420ms var(--curva, ease-out) 700ms both;
+}
+
+.acceso-pantalla .acceso-etapas {
+  list-style: none; margin: 44px 0 0; padding: 0; max-width: 536px; display: flex; justify-content: space-between;
+  gap: 12px; color: #fff; font-size: 13px;
+}
+.acceso-pantalla .acceso-etapas span { color: #dbe4ff; margin-right: 4px; }
+.acceso-pantalla .acceso-pie { margin: 56px 0 0; font-size: 12px; color: #c7d5ff; }
+
+/* ---------- Panel claro con el formulario ---------- */
+.acceso-pantalla .acceso-derecha {
+  /* Como en el diseño, el bloque arranca a ~22 % del alto y no salta al cambiar de paso */
+  display: flex; align-items: flex-start; justify-content: center; box-sizing: border-box; min-width: 0;
+  padding: clamp(56px, 22vh, 240px) 100px 56px;
+}
+.acceso-pantalla .acceso-form {
+  width: 100%; max-width: 592px; display: flex; flex-direction: column; gap: 0;
+  padding: 0; border: 0; background: none; box-shadow: none;
+}
+.acceso-pantalla .acceso-form > * { animation: acceso-subir 460ms var(--curva, ease-out) both; }
+.acceso-pantalla .acceso-form > :nth-child(2) { animation-delay: 120ms; }
+.acceso-pantalla .acceso-form > :nth-child(3) { animation-delay: 170ms; }
+.acceso-pantalla .acceso-form > :nth-child(4) { animation-delay: 220ms; }
+.acceso-pantalla .acceso-form > :nth-child(5) { animation-delay: 270ms; }
+.acceso-pantalla .acceso-form > :nth-child(6) { animation-delay: 320ms; }
+.acceso-pantalla .acceso-form > :nth-child(n+7) { animation-delay: 360ms; }
+
+.acceso-pantalla .acceso-logo-movil { display: none; }
+.acceso-pantalla .acceso-titulo {
+  margin: 0; font-size: 40px; line-height: 1.15; font-weight: 400; color: var(--texto); letter-spacing: -.005em;
+}
+.acceso-pantalla .acceso-subtitulo { margin: 18px 0 0; font-size: 15px; color: var(--suave); }
+.acceso-pantalla .acceso-form > .mensaje { margin: 20px 0 0; }
+
+/* Campos */
+.acceso-pantalla .acceso-campo { display: flex; flex-direction: column; gap: 10px; margin-top: 28px; }
+.acceso-pantalla .acceso-paso-nuevo .acceso-campo { margin-top: 20px; }
+.acceso-pantalla .acceso-campo label { font-size: 14px; font-weight: 600; color: var(--texto); }
+.acceso-pantalla .acceso-etiqueta-fila { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.acceso-pantalla .acceso-cambiar {
+  background: none; border: 0; padding: 0; font: inherit; font-size: 13px; font-weight: 600; color: var(--primario);
+  cursor: pointer; animation: acceso-aparecer 300ms both;
+}
+.acceso-pantalla .acceso-cambiar:hover { text-decoration: underline; }
+
+.acceso-pantalla .acceso-caja {
+  position: relative; display: flex; align-items: center; height: 50px; box-sizing: border-box;
+  border: 1px solid var(--borde); border-radius: 8px; background: #fff;
+  transition: border-color 160ms, box-shadow 160ms;
+}
+.acceso-pantalla .acceso-caja:focus-within { border-color: var(--primario); box-shadow: 0 0 0 3px rgba(30, 58, 138, .12); }
+.acceso-pantalla .acceso-caja-error { border-color: var(--rojo); }
+.acceso-pantalla .acceso-caja-error:focus-within { border-color: var(--rojo); box-shadow: 0 0 0 3px rgba(180, 35, 24, .12); }
+.acceso-pantalla .acceso-temblor { animation: acceso-temblor 380ms ease-in-out; }
+.acceso-pantalla .acceso-caja-icono { display: grid; place-items: center; padding: 0 0 0 16px; color: var(--suave); }
+.acceso-pantalla .acceso-caja input {
+  flex: 1; min-width: 0; height: 100%; border: 0; background: transparent; padding: 0 14px 0 14px;
+  font: inherit; font-size: 15px; color: var(--texto); outline: none;
+}
+.acceso-pantalla .acceso-caja input::placeholder { color: var(--tenue); opacity: 1; }
+.acceso-pantalla .acceso-caja input[readonly] { color: var(--suave); }
+.acceso-pantalla .acceso-caja:has(input[readonly]) { background: #fbfcfe; }
+.acceso-pantalla .acceso-ojo {
+  display: grid; place-items: center; align-self: stretch; padding: 0 16px; border: 0; border-radius: 0 8px 8px 0;
+  background: none; color: var(--suave); cursor: pointer; transition: color 160ms;
+}
+.acceso-pantalla .acceso-ojo:hover { color: var(--primario); }
+.acceso-pantalla .acceso-ojo .icono { transition: transform 160ms; }
+.acceso-pantalla .acceso-ojo:active .icono { transform: scale(.88); }
+
+/* Paso de contraseña: los campos nuevos entran deslizando */
+.acceso-pantalla .acceso-paso-nuevo > * { animation: acceso-entrar-campo 360ms var(--curva, ease-out) both; }
+.acceso-pantalla .acceso-paso-nuevo > :nth-child(2) { animation-delay: 80ms; }
+.acceso-pantalla .acceso-paso-nuevo > :nth-child(3) { animation-delay: 160ms; }
+
+/* Primer acceso: aviso con rebote */
+.acceso-pantalla .acceso-paso-nuevo > .acceso-alias-nuevo { animation: acceso-rebote 460ms var(--curva, ease-out) both; }
+.acceso-pantalla .acceso-alias-nuevo {
+  display: flex; align-items: center; gap: 10px; margin-top: 20px; padding: 10px 14px; border-radius: 8px;
+  background: var(--teal-claro); border: 1px solid #b7e6dd; color: var(--teal); font-size: 14px;
+}
+.acceso-pantalla .acceso-alias-nuevo-icono {
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: #fff; flex-shrink: 0;
+  animation: acceso-escalar 360ms var(--curva, ease-out) 200ms both;
+}
+
+/* Indicador de fuerza: tres tramos que crecen (corta, aceptable, buena) */
+.acceso-pantalla .acceso-fuerza { display: flex; align-items: center; gap: 12px; margin-top: 2px; }
+.acceso-pantalla .acceso-fuerza-barra { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; width: 132px; flex-shrink: 0; }
+.acceso-pantalla .acceso-fuerza-barra span { position: relative; height: 4px; border-radius: 2px; background: var(--borde); overflow: hidden; }
+.acceso-pantalla .acceso-fuerza-barra span::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; background: var(--color-fuerza, var(--rojo));
+  transform: scaleX(0); transform-origin: left; transition: transform 280ms var(--curva, ease-out), background-color 280ms;
+}
+.acceso-pantalla .acceso-fuerza-1 { --color-fuerza: var(--rojo); }
+.acceso-pantalla .acceso-fuerza-2 { --color-fuerza: #d97706; }
+.acceso-pantalla .acceso-fuerza-3 { --color-fuerza: var(--teal-punto); }
+.acceso-pantalla .acceso-fuerza-1 span:nth-child(1)::after,
+.acceso-pantalla .acceso-fuerza-2 span:nth-child(-n+2)::after,
+.acceso-pantalla .acceso-fuerza-3 span::after { transform: scaleX(1); }
+.acceso-pantalla .acceso-fuerza-2 span:nth-child(2)::after,
+.acceso-pantalla .acceso-fuerza-3 span:nth-child(2)::after { transition-delay: 90ms; }
+.acceso-pantalla .acceso-fuerza-3 span:nth-child(3)::after { transition-delay: 180ms; }
+.acceso-pantalla .acceso-fuerza-texto { font-size: 12px; color: var(--suave); }
+.acceso-pantalla .acceso-fuerza-1 .acceso-fuerza-texto { color: var(--rojo); }
+.acceso-pantalla .acceso-fuerza-3 .acceso-fuerza-texto { color: var(--teal); }
+
+/* Marca de verificación junto a la confirmación */
+.acceso-pantalla .acceso-coincide { flex-shrink: 0; fill: none; stroke: var(--teal-punto); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.acceso-pantalla .acceso-coincide circle { animation: acceso-escalar 260ms var(--curva, ease-out) both; transform-box: fill-box; transform-origin: center; }
+.acceso-pantalla .acceso-coincide path { stroke-dasharray: 16; stroke-dashoffset: 16; animation: acceso-dibujar 300ms ease-out 160ms forwards; }
+.acceso-pantalla .acceso-coinciden { margin: 0; font-size: 12px; color: var(--teal); animation: acceso-aparecer 260ms both; }
+
+/* Botón ancho «Acceder →» */
+.acceso-pantalla .acceso-boton {
+  width: 100%; height: 50px; margin-top: 28px; border-radius: 8px; font-size: 15px; font-weight: 600; gap: 12px;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.acceso-pantalla .acceso-boton .icono { margin: 0; transition: transform 160ms var(--curva, ease-out); }
+.acceso-pantalla .acceso-boton:not(:disabled):hover .icono { transform: translateX(3px); }
+.acceso-pantalla .acceso-girando {
+  width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff;
+  animation: acceso-girar 800ms linear infinite;
+}
+.acceso-pantalla .acceso-form > .mensaje + .acceso-boton { margin-top: 16px; }
+.acceso-pantalla .acceso-paso-nuevo + .mensaje, .acceso-pantalla .acceso-campo + .mensaje { margin: 20px 0 0; }
+
+.acceso-pantalla .acceso-nota { display: flex; align-items: center; gap: 12px; margin: 28px 0 0; font-size: 12px; color: var(--suave); }
+.acceso-pantalla .acceso-nota .icono { color: var(--teal); }
+
+/* Bienvenida tras crear la cuenta (≤ 900 ms) */
+.acceso-pantalla .acceso-bienvenida {
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; margin-top: 12vh;
+  animation: acceso-aparecer 200ms both;
+}
+.acceso-pantalla .acceso-bienvenida-check { fill: none; stroke: var(--teal-punto); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 12px; }
+.acceso-pantalla .acceso-bienvenida-check circle {
+  fill: var(--teal-claro); stroke-dasharray: 208; stroke-dashoffset: 208;
+  transform: rotate(-90deg); transform-origin: 36px 36px; animation: acceso-dibujar 380ms ease-out forwards;
+}
+.acceso-pantalla .acceso-bienvenida-check path { stroke-dasharray: 44; stroke-dashoffset: 44; animation: acceso-dibujar 300ms ease-out 300ms forwards; }
+.acceso-pantalla .acceso-bienvenida-titulo {
+  margin: 0; font-size: 13px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--teal);
+  animation: acceso-subir 320ms var(--curva, ease-out) 260ms both;
+}
+.acceso-pantalla .acceso-bienvenida-texto {
+  margin: 0; font-size: 28px; color: var(--texto); animation: acceso-subir 320ms var(--curva, ease-out) 340ms both;
+}
+
+/* ---------- Pantallas medianas y angostas ---------- */
+@media (max-width: 1180px) {
+  .acceso-pantalla .acceso-panel { padding: 48px 40px; }
+  .acceso-pantalla .acceso-titular { font-size: 42px; }
+  .acceso-pantalla .acceso-derecha { padding: clamp(48px, 18vh, 200px) 56px 48px; }
+}
+@media (max-width: 860px) {
+  .acceso-pantalla { grid-template-columns: 1fr; }
+  .acceso-pantalla .acceso-panel { display: none; }
+  .acceso-pantalla .acceso-derecha { align-items: flex-start; padding: 40px 16px; }
+  .acceso-pantalla .acceso-logo-movil { display: block; margin-bottom: 32px; }
+  .acceso-pantalla .acceso-titulo { font-size: 32px; }
+  .acceso-pantalla .acceso-nota { align-items: flex-start; }
+  .acceso-pantalla .acceso-fuerza { flex-wrap: wrap; gap: 6px 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .acceso-pantalla *, .acceso-pantalla *::before, .acceso-pantalla *::after,
+  .acceso-pantalla .acceso-panel, .acceso-pantalla .acceso-bienvenida {
+    animation: none !important; transition: none !important;
+  }
+  .acceso-pantalla .acceso-coincide path, .acceso-pantalla .acceso-bienvenida-check circle,
+  .acceso-pantalla .acceso-bienvenida-check path { stroke-dashoffset: 0; }
+}

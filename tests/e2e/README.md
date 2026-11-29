@@ -33,6 +33,14 @@ npx playwright install chromium firefox webkit
 En Linux que no sea Ubuntu o Debian, Playwright descarga versiones de respaldo; WebKit necesita bibliotecas de
 Ubuntu 24.04 (`libicu74`, `libxml2.so.2`, `libjxl0.8`…) que se instalan con `sudo npx playwright install-deps`.
 Si no se pueden instalar, el script lo informa como «NO SE PUDO LANZAR» y sigue con los demás navegadores.
+Sin `sudo` también se puede: el `MiniBrowser` de la carpeta de WebKit fija su propio `LD_LIBRARY_PATH`, así que se
+hace una copia de `~/.cache/ms-playwright/webkit-<versión>` con enlaces simbólicos (`cp -rs`), se cambia solo el
+script `minibrowser-wpe/MiniBrowser` de la copia para que agregue una carpeta con `libicu74` y `libxml2` 2.9.14
+de Ubuntu 24.04 extraídos de sus `.deb`, y se corre el recorrido con `PROSTA_E2E_WEBKIT=<copia>/pw_run.sh`. Así se
+hizo en la fase C (`reports/compatibilidad/compatibilidad_2026-11-29_fase_c.md`).
+
+**Microsoft Edge** (`msedge`) usa el motor Chromium de Playwright con el Edge instalado en el equipo (canal
+`msedge`). Si Edge no está en su ruta estándar, `PROSTA_E2E_EDGE` apunta a su ejecutable.
 
 ## Uso
 
@@ -54,7 +62,7 @@ node recorrido.mjs \
 |---|---|---|
 | `--url` | `PROSTA_E2E_URL` o `http://localhost:7860` | Dirección de la interfaz |
 | `--imagen`, `--referencia` | (obligatorias) | Rutas a los NIfTI de prueba; nunca se copian al repositorio |
-| `--navegadores` | `chromium` | Lista separada por comas: `chromium`, `firefox`, `webkit` |
+| `--navegadores` | `chromium` | Lista separada por comas: `chromium`, `firefox`, `webkit`, `msedge` |
 | `--resoluciones` | `1366x768` | Lista separada por comas, `ancho x alto` |
 | `--capturas` | `capturas` | Carpeta de las capturas de la pantalla de la ROI (y de la pantalla de una falla) |
 | `--resultado` | (ninguno) | Archivo JSON con cada paso de cada combinación |

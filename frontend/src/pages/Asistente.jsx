@@ -1,18 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { MAX_PREGUNTA } from '../api/asistente.js';
-import { AVISO_EXPERIMENTAL } from '../constantes.js';
+import EncabezadoPagina from '../components/EncabezadoPagina.jsx';
 import ErrorApi from '../components/ErrorApi.jsx';
+import Icono from '../components/Iconos.jsx';
 import MensajeAsistente from '../components/MensajeAsistente.jsx';
 import useAsistente from '../components/useAsistente.js';
 import '../components/Asistente.css';
 import './Asistente.css';
 
 const SALUDO =
-  'Hola. Te oriento sobre el uso de Prosta-AI: cargar un estudio, seguir el procesamiento y revisar la ROI. ' +
-  'Elige una pregunta de la derecha o escribe la tuya.';
+  'Hola. Puedo ayudarte a cargar archivos de prueba, seguir el procesamiento y usar el comparador de ROI. ' +
+  '¿Qué te gustaría explorar?';
 
-// Sugerencias por tema: cada una es la pregunta modelo de un tema de la guía de uso
+// Las tres preguntas del diseño (cu06_asistente.svg); el resto se despliega con «Ver más preguntas»
+const PRINCIPALES = [
+  '¿Qué formatos puedo cargar?',
+  '¿Qué significa cada etapa del procesamiento?',
+  '¿Cómo cambio de corte o ajusto la opacidad?',
+];
+
+// Más sugerencias por tema: cada una es la pregunta modelo de un tema de la guía de uso
 const TEMAS = [
   ['Para empezar', ['¿Qué puede hacer este asistente?', '¿Cómo funciona la aplicación?', '¿Cómo accedo por primera vez?']],
   ['Cargar', ['¿Cómo cargo un estudio?', '¿Qué formatos y tamaños se aceptan?', '¿Para qué sirve la máscara de referencia?']],
@@ -29,11 +37,11 @@ const DEL_TRABAJO = [
   '¿Por qué falló este trabajo?',
 ];
 
-const HACE = [
-  'Explica qué hace cada pantalla y cómo seguir el flujo',
-  'Resuelve dudas de carga, formatos y mensajes de error',
-  'Describe las etapas del procesamiento y los controles del visor',
-  'Explica Dice e IoU como medidas de solapamiento',
+const AYUDA = [
+  'Carga y validación de archivos',
+  'Navegación por el flujo',
+  'Controles del comparador',
+  'Limitaciones de la ROI',
 ];
 const NO_HACE = [
   'No da opiniones médicas: rechaza esas preguntas',
@@ -46,6 +54,25 @@ function idDe(valor) {
   return /^[1-9]\d{0,9}$/.test(valor || '') ? Number(valor) : null;
 }
 
+function Sugerencia({ texto, onClick, disabled }) {
+  return (
+    <button type="button" className="asistente-sugerencia" onClick={onClick} disabled={disabled}>
+      <span>{texto}</span>
+      <Icono nombre="diagonal" tamano={16} />
+    </button>
+  );
+}
+
+// Bloque que se abre y cierra animando altura y opacidad; cerrado queda oculto (visibility) y fuera
+// del orden de tabulación
+function Desplegable({ id, abierto, children }) {
+  return (
+    <div id={id} className={`asistente-desplegable${abierto ? ' abierto' : ''}`}>
+      <div className="asistente-desplegable-interior">{children}</div>
+    </div>
+  );
+}
+
 // CU06 (RF-20 a RF-22): pantalla completa del asistente. Usa la misma lógica que el panel lateral
 // (useAsistente); la conversación dura lo que la sesión en esta pantalla y no se guarda en el servidor.
 export default function Asistente() {
@@ -53,6 +80,8 @@ export default function Asistente() {
   const crudo = params.get('trabajo');
   const idTrabajo = idDe(crudo);
   const [texto, setTexto] = useState('');
+  const [masPreguntas, setMasPreguntas] = useState(false);
+  const [verLimites, setVerLimites] = useState(false);
   const listaRef = useRef(null);
   const { historial, sugerencias, enviando, error, enviar, reiniciar } = useAsistente(
     () => ({ pantalla: 'asistente', idTrabajo }),
@@ -74,68 +103,80 @@ export default function Asistente() {
 
   return (
     <section className="asistente-pagina">
-      <div className="asistente-pagina-cabeza">
-        <div>
-          <h1>Asistente</h1>
-          <p className="subtitulo">Orientación opcional para usar Prosta-AI y comprender su flujo de trabajo.</p>
-        </div>
-        <button type="button" className="btn" onClick={reiniciar} disabled={enviando || historial.length === 0}>
+      <EncabezadoPagina
+        titulo="Asistente IA"
+        subtitulo="Orientación opcional para usar Prosta-AI y comprender su flujo de trabajo."
+      >
+        <button type="button" className="btn btn-secundario asistente-nueva" onClick={reiniciar}
+          disabled={enviando || historial.length === 0}>
+          <Icono nombre="editar" tamano={18} />
           Nueva conversación
         </button>
-      </div>
+      </EncabezadoPagina>
 
-      <div className="aviso" role="note">
-        <span className="aviso-icono" aria-hidden="true">i</span>
-        <p>
-          Responde sobre controles, archivos y etapas de la aplicación; no responde preguntas de salud.{' '}
-          {AVISO_EXPERIMENTAL}
-        </p>
+      <div className="asistente-banda" role="note">
+        <Icono nombre="info" tamano={18} />
+        <strong>No ofrece interpretación clínica</strong>
+        <span className="asistente-banda-separador" aria-hidden="true" />
+        <span>Responde sobre controles, archivos y etapas de la aplicación.</span>
       </div>
 
       <div className="asistente-pagina-cuerpo">
-        <div className="tarjeta asistente-chat">
+        <div className="asistente-chat">
           <div className="asistente-chat-cabeza">
-            <div>
+            <span className="asistente-chat-icono" aria-hidden="true"><Icono nombre="conversa" tamano={18} /></span>
+            <div className="asistente-chat-titulo">
               <strong>Asistente de uso</strong>
-              <p className="nota">
-                {idTrabajo ? `Con el contexto del trabajo ${idTrabajo}` : 'Ayuda sobre Prosta-AI'}
-              </p>
+              <span>{idTrabajo ? `Con el contexto del trabajo ${idTrabajo}` : 'Ayuda sobre Prosta-AI'}</span>
             </div>
-            <span className="etiqueta etiqueta-info">Experimental</span>
+            <span className="asistente-chip"><span className="asistente-chip-punto" aria-hidden="true" />Experimental</span>
           </div>
           {crudo !== null && !idTrabajo && (
-            <p className="nota asistente-pagina-nota">El trabajo indicado no es válido; respondo sin contexto.</p>
+            <p className="asistente-pie-nota asistente-aviso-trabajo">El trabajo indicado no es válido; respondo sin contexto.</p>
           )}
-          <div className="asistente-historial asistente-chat-lista" ref={listaRef} aria-live="polite">
-            <MensajeAsistente mensaje={{ de: 'asistente', texto: SALUDO, fuente: 'reglas' }} autor />
+          <div className="asistente-chat-lista" ref={listaRef} aria-live="polite">
+            <MensajeAsistente mensaje={{ de: 'asistente', texto: SALUDO, sinFuente: true }} autor />
             {historial.map((m, i) => (
               <MensajeAsistente key={i} mensaje={m} autor />
             ))}
-            {enviando && <p className="nota" role="status">Un momento…</p>}
+            {enviando && (
+              <div className="asistente-fila asistente-fila-asistente">
+                <span className="asistente-fila-autor">Prosta-AI</span>
+                <div className="asistente-escribiendo" role="status">
+                  <span className="asistente-oculto">Un momento…</span>
+                  <i aria-hidden="true" /><i aria-hidden="true" /><i aria-hidden="true" />
+                </div>
+              </div>
+            )}
           </div>
-          <ErrorApi error={error} />
-          <div className="asistente-sugerencias" role="group" aria-label="Preguntas relacionadas">
-            {sugerencias.map((s) => (
-              <button key={s} type="button" onClick={() => enviar(s)} disabled={enviando}>
-                {s}
+          <div className="asistente-chat-pie">
+            <ErrorApi error={error} />
+            {historial.length > 0 && !enviando && sugerencias.length > 0 && (
+              <div className="asistente-relacionadas" role="group" aria-label="Preguntas relacionadas">
+                {sugerencias.map((s) => (
+                  <button key={s} type="button" onClick={() => enviar(s)} disabled={enviando}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+            )}
+            <form className="asistente-caja" onSubmit={enviarTexto}>
+              <label htmlFor="asistente-pagina-pregunta" className="asistente-oculto">Tu pregunta</label>
+              <input
+                id="asistente-pagina-pregunta"
+                value={texto}
+                onChange={(e) => setTexto(e.target.value)}
+                maxLength={MAX_PREGUNTA}
+                placeholder="Pregunta sobre el uso de Prosta-AI…"
+                autoComplete="off"
+              />
+              <button type="submit" className="asistente-enviar" aria-label="Enviar" title="Enviar"
+                disabled={enviando || !texto.trim()}>
+                <Icono nombre="arriba" tamano={18} />
               </button>
-            ))}
+            </form>
+            <p className="asistente-pie-nota">No incluyas datos personales. Las respuestas pueden contener errores.</p>
           </div>
-          <form className="asistente-form" onSubmit={enviarTexto}>
-            <label htmlFor="asistente-pagina-pregunta" className="asistente-oculto">Tu pregunta</label>
-            <input
-              id="asistente-pagina-pregunta"
-              value={texto}
-              onChange={(e) => setTexto(e.target.value)}
-              maxLength={MAX_PREGUNTA}
-              placeholder="Pregunta sobre el uso de Prosta-AI…"
-              autoComplete="off"
-            />
-            <button type="submit" className="btn btn-primario" disabled={enviando || !texto.trim()}>
-              Enviar
-            </button>
-          </form>
-          <p className="nota asistente-pagina-nota">No incluyas datos personales. Las respuestas pueden contener errores.</p>
         </div>
 
         <aside className="asistente-lado">
@@ -144,33 +185,60 @@ export default function Asistente() {
             <div className="asistente-tema">
               <h3>Sobre el trabajo {idTrabajo}</h3>
               {DEL_TRABAJO.map((s) => (
-                <button key={s} type="button" className="asistente-sugerencia" onClick={() => enviar(s)} disabled={enviando}>
-                  {s}
-                </button>
+                <Sugerencia key={s} texto={s} onClick={() => enviar(s)} disabled={enviando} />
               ))}
             </div>
           )}
-          {TEMAS.map(([tema, preguntas]) => (
-            <div key={tema} className="asistente-tema">
-              <h3>{tema}</h3>
-              {preguntas.map((s) => (
-                <button key={s} type="button" className="asistente-sugerencia" onClick={() => enviar(s)} disabled={enviando}>
-                  {s}
-                </button>
-              ))}
-            </div>
-          ))}
-          <div className="tarjeta asistente-alcance">
-            <p className="tarjeta-titulo">Qué hace</p>
-            <ul className="asistente-lista asistente-lista-si">
-              {HACE.map((a) => <li key={a}>{a}</li>)}
-            </ul>
-            <p className="tarjeta-titulo">Qué no hace</p>
-            <ul className="asistente-lista asistente-lista-no">
-              {NO_HACE.map((a) => <li key={a}>{a}</li>)}
-            </ul>
-            <p className="nota">Solo orienta: tú decides qué hacer y todo se puede comprobar en la pantalla.</p>
+          <div className="asistente-tema asistente-principales">
+            {PRINCIPALES.map((s) => (
+              <Sugerencia key={s} texto={s} onClick={() => enviar(s)} disabled={enviando} />
+            ))}
           </div>
+          <button type="button" className="asistente-ver-mas" aria-expanded={masPreguntas}
+            aria-controls="asistente-mas-preguntas" onClick={() => setMasPreguntas((v) => !v)}>
+            {masPreguntas ? 'Ver menos preguntas' : 'Ver más preguntas'}
+            <Icono nombre="abajo" tamano={16} />
+          </button>
+          <Desplegable id="asistente-mas-preguntas" abierto={masPreguntas}>
+            {TEMAS.map(([tema, preguntas]) => (
+              <div key={tema} className="asistente-tema">
+                <h3>{tema}</h3>
+                {preguntas.map((s) => (
+                  <Sugerencia key={s} texto={s} onClick={() => enviar(s)} disabled={enviando} />
+                ))}
+              </div>
+            ))}
+          </Desplegable>
+
+          <div className="asistente-ayuda">
+            <h3>En qué puede ayudarte</h3>
+            <ul className="asistente-checks">
+              {AYUDA.map((a) => (
+                <li key={a}><Icono nombre="check" tamano={16} />{a}</li>
+              ))}
+            </ul>
+            <button type="button" className="asistente-ver-mas asistente-ver-limites" aria-expanded={verLimites}
+              aria-controls="asistente-limites" onClick={() => setVerLimites((v) => !v)}>
+              Qué no hace
+              <Icono nombre="abajo" tamano={16} />
+            </button>
+            <Desplegable id="asistente-limites" abierto={verLimites}>
+              <ul className="asistente-checks asistente-checks-no">
+                {NO_HACE.map((a) => (
+                  <li key={a}><Icono nombre="cruz" tamano={14} />{a}</li>
+                ))}
+              </ul>
+              <p className="asistente-ayuda-nota">
+                También explica Dice e IoU como medidas de solapamiento y los mensajes de error. Solo orienta: tú
+                decides qué hacer y todo se puede comprobar en la pantalla.
+              </p>
+            </Desplegable>
+          </div>
+
+          <p className="asistente-escudo">
+            <Icono nombre="escudoLinea" tamano={18} />
+            <span>Este asistente no evalúa imágenes ni determina el significado clínico de una ROI.</span>
+          </p>
         </aside>
       </div>
     </section>
