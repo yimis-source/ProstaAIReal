@@ -35,7 +35,7 @@ Se mantienen los 29 requisitos Must de la SRS. Uno cambia de contenido: si la ca
 
 | Elemento | Requisitos (prioridad SRS) | Decisión |
 |---|---|---|
-| CU05 · Historial de estudios | RF-19 (Should); el registro de RF-18 sí se hace | Entra solo si el 26/11 a las 12:00 la carga y el procesamiento ya pasan las pruebas de integración |
+| CU05 · Historial de estudios | RF-19 (Should); el registro de RF-18 sí se hace | Entra solo si al mediodía del 26/11 la carga y el procesamiento ya pasan las pruebas de integración |
 | Carga de DICOM en `.zip` | Parte de RF-02 y RF-03 (Must) | Después de CU05 y con la misma condición |
 | Usabilidad completa | RU-01 (Should) | Se reduce a una prueba con 3 usuarios sobre la versión congelada |
 | CU06 · Asistente de IA | RF-20 a RF-22 (Could) | Fuera de esta versión, como ya prevé la SRS para este componente |
@@ -50,7 +50,7 @@ Se mantienen los 29 requisitos Must de la SRS. Uno cambia de contenido: si la ca
 
 ## 6. Plazo para objetar
 
-Le pedimos su aprobación o sus objeciones **antes del miércoles 25/11/2026 a las 12:00**. Mientras tanto avanzamos en lo de la sección 3, que no cambia con ninguna de las dos respuestas. Si objeta algún punto, ajustamos el orden de lo condicionado dentro del mismo plazo del 28/11.
+Le pedimos su aprobación o sus objeciones **antes del mediodía del miércoles 25/11/2026**. Mientras tanto avanzamos en lo de la sección 3, que no cambia con ninguna de las dos respuestas. Si objeta algún punto, ajustamos el orden de lo condicionado dentro del mismo plazo del 28/11.
 
 El análisis completo (requisito por requisito, horas, calidad y riesgos) está en `docs/gestion/replanificacion/impacto_ciclo6.md`.
 

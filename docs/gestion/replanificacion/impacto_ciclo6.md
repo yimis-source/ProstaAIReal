@@ -94,7 +94,7 @@ Efecto en las pantallas diseñadas (`docs/ejecucion/assets/pantallas/`):
 
 ### 2.3 Punto de decisión de lo condicionado
 
-**Jueves 26/11 a las 12:00** (el mismo punto del lanzamiento, sección 3). Se abre CU05 (RF-19, tarea 1712) si la carga (1705, 1707) pasó las pruebas de integración (1708) y el procesamiento (1709) ya corre un caso por la API. DICOM en `.zip` se abre solo si además queda tiempo el 27/11 después de CU04 (1713) y RR-01 (1715). Si no se cumple, lo condicionado sale y se documenta igual que CU06. Decide Yimis con el informe de pruebas de Fernando. El orden no se invierte: CU05 cuesta menos porque los datos ya están en PostgreSQL; DICOM implica leer series y desidentificarlas.
+**Jueves 26/11 al mediodía** (el mismo punto del lanzamiento, sección 3). Se abre CU05 (RF-19, tarea 1712) si la carga (1705, 1707) pasó las pruebas de integración (1708) y el procesamiento (1709) ya corre un caso por la API. DICOM en `.zip` se abre solo si además queda tiempo el 27/11 después de CU04 (1713) y RR-01 (1715). Si no se cumple, lo condicionado sale y se documenta igual que CU06. Decide Yimis con el informe de pruebas de Fernando. El orden no se invierte: CU05 cuesta menos porque los datos ya están en PostgreSQL; DICOM implica leer series y desidentificarlas.
 
 ## 3. Impacto en el tiempo
 
@@ -187,7 +187,7 @@ Los riesgos 3 (datos insuficientes o con licencias restringidas) y 4 (fuga entre
 | 9 | Defectos que llegan a la entrega porque las revisiones de PR se hacen con prisa | Abierto | 4 | 4 | 16 | Juan David Riascos | Reducir | Lista de verificación corta por PR, revisión en menos de 2 h, LOGD revisado cada noche. Congelamiento el 27/11 para tener un día de verificación sin cambios de código |
 | 10 | Documentación final (ciclo 7) que no coincide con la versión congelada, por hacerse en paralelo | Abierto | 4 | 3 | 12 | Sergio Meneses | Reducir | Hasta el 27/11 se escribe lo que no depende del código (lecciones, riesgos, decisiones); el 28/11 se completan instrucciones, evidencias y capturas sobre la versión `v0.6-ciclo6` |
 | 11 | Entorno de PostgreSQL y procesamiento en segundo plano que no funciona igual en todos los equipos | Abierto | 3 | 4 | 12 | Yimis Buenaventura | Reducir | Una guía de instalación y un script que crea las tablas, probados el 24/11 en dos equipos distintos; versiones fijadas en el repositorio |
-| 12 | Que el Propietario objete el recorte cuando ya no hay tiempo para cambiarlo | Abierto | 2 | 5 | 10 | Yimis Buenaventura | Reducir | Informe enviado el 24/11 con plazo de respuesta el 25/11 a las 12:00. Lo que está en «Se hace» no cambia con ninguna respuesta, así que se avanza en eso mientras tanto |
+| 12 | Que el Propietario objete el recorte cuando ya no hay tiempo para cambiarlo | Abierto | 2 | 5 | 10 | Yimis Buenaventura | Reducir | Informe enviado el 24/11 con plazo de respuesta el 25/11 al mediodía. Lo que está en «Se hace» no cambia con ninguna respuesta, así que se avanza en eso mientras tanto |
 | 13 | Que el tiempo de punta a punta en la web (carga y guardado incluidos) pase de 2 minutos | Abierto | 2 | 3 | 6 | Fernando Angulo | Aceptar | La inferencia sola tarda 14,1 s en CPU, lejos del límite. Se mide el 27/11 con los 5 casos (1715); si falla, se documenta la causa (RR-01 es Should) |
 | 14 | Que las horas y los defectos se registren tarde y haya que reconstruirlos | Abierto | 3 | 2 | 6 | Juan David Riascos | Reducir | Cada persona anota sus horas al terminar cada tarea; Juan revisa el LOGD y Fernando el LOGT cada noche del 24/11 al 28/11 |
 
@@ -225,7 +225,7 @@ Los riesgos 3 (datos insuficientes o con licencias restringidas) y 4 (fuga entre
 1. **Aprobar el recorte** con el alcance de la sección 2, con dos ajustes a la propuesta:
    - Agregar **RF-05** (Must) a lo que se hace en CU02. Sin él no se puede sostener el criterio 6 del Acta.
    - Dejar escrito que **RF-03 cambia de contenido**: si DICOM no entra, la versión del 28/11 admite solo NIfTI.
-2. Lo condicionado (RF-19 y DICOM) se decide el **26/11 a las 12:00** con el informe de pruebas, en ese orden. RU-01 se hace reducido el 28/11.
+2. Lo condicionado (RF-19 y DICOM) se decide el **26/11 al mediodía** con el informe de pruebas, en ese orden. RU-01 se hace reducido el 28/11.
 3. CU06 (RF-20 a RF-22) y el visor 3D **salen** de esta versión. Quedan documentados como trabajo futuro en el Entregable 8 y en la matriz.
 4. Como el cambio toca hitos (H008, H009), el contenido del Entregable 6 y el criterio de aceptación 2, **se eleva al Propietario del Proyecto** para su aprobación explícita (Acta 5.2.1; metodología, sección 9, paso 3). Yimis aprueba la replanificación interna y firma el informe como Director.
 5. Si el Propietario aprueba:
@@ -236,6 +236,6 @@ Los riesgos 3 (datos insuficientes o con licencias restringidas) y 4 (fuga entre
 
 *Versión 1.1 (24/11/2026): al revisar el documento contra las pantallas CU00 a CU06 y el Acta se corrigió el efecto en la pantalla de inicio (CU00) y en el menú lateral, y el estado y la estrategia del riesgo 8. Los números de requisitos, prioridades y orígenes no cambiaron.*
 
-*Versión 1.2 (24/11/2026): en la revisión cruzada con el lanzamiento y el contrato de la API se corrigieron las etapas (son cinco, con evaluación), el estado de error (`fallido`), el punto de decisión de lo condicionado (26/11 a las 12:00, como en el lanzamiento), la fecha del postmortem del ciclo 6 (27/11) y de RR-01 (27/11), la comparación con y sin máscara y el responsable del riesgo 11.*
+*Versión 1.2 (24/11/2026): en la revisión cruzada con el lanzamiento y el contrato de la API se corrigieron las etapas (son cinco, con evaluación), el estado de error (`fallido`), el punto de decisión de lo condicionado (26/11 al mediodía, como en el lanzamiento), la fecha del postmortem del ciclo 6 (27/11) y de RR-01 (27/11), la comparación con y sin máscara y el responsable del riesgo 11.*
 
 *Para este análisis no hay horas reales del ciclo 6: las 81 h son las del plan del lanzamiento. Los números de requisitos, prioridades y orígenes son los de la SRS v1.0 y la matriz v1.0.*
