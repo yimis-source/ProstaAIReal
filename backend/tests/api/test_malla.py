@@ -4,9 +4,11 @@ El extractor se prueba con cubos de tamaño conocido; la ruta, con la esfera del
 pipeline falso (vóxeles de 1,5 x 1,5 x 3 mm). Nunca se usan datos reales.
 """
 import gzip
+from io import BytesIO
 
 import nibabel as nib
 import numpy as np
+from PIL import Image
 
 from apoyo_procesamiento import referencia_nifti, volumen_nifti
 from prosta_ai.pipeline.malla import malla_de_mascara
@@ -87,6 +89,14 @@ def test_mascara_grande_se_reduce_bajo_el_limite():
     assert (np.abs(_extension(malla.vertices) - 80) <= 2 * malla.espaciado[0]).all()
 
 
+def test_volumen_lleva_la_forma_y_la_afin_originales_aunque_se_submuestree():
+    m = _cubo(80, forma=(90, 90, 90), inicio=(5, 5, 5))
+    afin = _afin((1.0, 1.0, 2.0), origen=(-3.0, 4.0, 7.5))
+    cuerpo = malla_de_mascara(m, afin, max_triangulos=60_000).como_json()
+    assert cuerpo["volumen"]["forma"] == [90, 90, 90]
+    np.testing.assert_allclose(cuerpo["volumen"]["afin"], afin)
+
+
 def test_mascara_vacia_da_malla_vacia():
     malla = malla_de_mascara(np.zeros((4, 4, 4), dtype=bool), _afin())
     assert len(malla.vertices) == 0 and len(malla.caras) == 0
@@ -114,7 +124,7 @@ def test_malla_de_la_esfera_en_mm(entorno):
     r = _malla(entorno, cab, _trabajo(entorno, cab))
     assert r.status_code == 200, r.text
     cuerpo = r.json()
-    assert set(cuerpo) == {"vertices", "caras", "espaciado", "unidades"}
+    assert set(cuerpo) == {"vertices", "caras", "espaciado", "unidades", "volumen"}
     assert cuerpo["unidades"] == "mm" and cuerpo["espaciado"] == list(ESPACIADO)
     caras = np.asarray(cuerpo["caras"])
     assert caras.shape[1] == 3 and 0 < len(caras) <= 60_000
@@ -124,6 +134,41 @@ def test_malla_de_la_esfera_en_mm(entorno):
     ocupados = np.argwhere(ref)
     esperada = (ocupados.max(axis=0) - ocupados.min(axis=0) + 1) * np.array(ESPACIADO)
     np.testing.assert_allclose(_extension(cuerpo["vertices"]), esperada)
+
+
+def test_volumen_de_la_malla_alinea_los_cortes_png(entorno):
+    """La forma es la del resultado y la afín lleva los píxeles de la ROI del PNG a la malla.
+
+    El PNG del corte k es el corte axial girado (fila 0 arriba): la columna c es el índice x
+    y la fila f el índice y = forma_y - 1 - f. Así lo ubica el visor 3D.
+    """
+    cab = entorno.cabeceras()
+    id_trabajo = _trabajo(entorno, cab)
+    volumen = _malla(entorno, cab, id_trabajo).json()["volumen"]
+    resultado = entorno.client.get(f"/api/trabajos/{id_trabajo}/resultado", headers=cab).json()
+    assert volumen["forma"] == resultado["forma"]
+    afin = np.asarray(volumen["afin"])
+    assert afin.shape == (4, 4)
+    np.testing.assert_allclose(np.sqrt((afin[:3, :3] ** 2).sum(axis=0)), ESPACIADO)
+
+    vertices = np.asarray(_malla(entorno, cab, id_trabajo).json()["vertices"])
+    minimo, maximo = vertices.min(axis=0), vertices.max(axis=0)
+    nx, ny, nz = volumen["forma"]
+    k = nz // 2
+    r = entorno.client.get(f"/api/trabajos/{id_trabajo}/corte/{k}?capa=mascara", headers=cab)
+    png = np.asarray(Image.open(BytesIO(r.content)))
+    assert png.shape[:2] == (ny, nx)  # alto = y, ancho = x
+    filas, columnas = np.nonzero(png[..., 3])
+    assert len(filas) > 0
+    indices = np.stack([columnas, ny - 1 - filas, np.full_like(filas, k), np.ones_like(filas)])
+    mm = (afin @ indices)[:3].T
+    assert ((mm >= minimo) & (mm <= maximo)).all()
+    # Y píxel a píxel: los de la ROI del PNG son justo los vóxeles marcados del corte k
+    ref = nib.as_closest_canonical(nib.Nifti1Image.from_bytes(gzip.decompress(referencia_nifti())))
+    corte_ref = np.asarray(ref.dataobj)[:, :, k] > 0
+    marcados = np.zeros((nx, ny), dtype=bool)
+    marcados[columnas, ny - 1 - filas] = True
+    np.testing.assert_array_equal(marcados, corte_ref)
 
 
 def test_malla_se_cachea_por_trabajo(entorno):
