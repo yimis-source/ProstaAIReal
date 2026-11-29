@@ -20,7 +20,14 @@ const edge = {
     ? { ...opciones, executablePath: process.env.PROSTA_E2E_EDGE }
     : { ...opciones, channel: 'msedge' }),
 };
-const MOTORES = { chromium, firefox, webkit, msedge: edge };
+// WebKit en un Linux que no es Ubuntu: PROSTA_E2E_WEBKIT apunta a un pw_run.sh cuyo MiniBrowser encuentra las
+// bibliotecas de Ubuntu 24.04 que faltan (ver README).
+const webkitLocal = {
+  launch: (opciones = {}) => webkit.launch(process.env.PROSTA_E2E_WEBKIT
+    ? { ...opciones, executablePath: process.env.PROSTA_E2E_WEBKIT }
+    : opciones),
+};
+const MOTORES = { chromium, firefox, webkit: webkitLocal, msedge: edge };
 
 function argumentos(argv) {
   const a = {
