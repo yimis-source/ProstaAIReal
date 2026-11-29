@@ -7,7 +7,7 @@ Define las rutas, los formatos, los estados y los errores de la API web antes de
 | Campo | Detalle |
 |---|---|
 | Paquete EDT | 1.3.3 (construcción: desarrollo web e integración) |
-| Fecha y versión | 24/11/2026; versión de la API 0.6.0 |
+| Fecha y versión | 24/11/2026; versión de la API 0.6.0 (0.7.0 en el ciclo 7) |
 | Autor | Fernando José Angulo Núñez (Tester, Gerente de planeación); tarea 1700 |
 | Formato | Markdown en el repositorio |
 

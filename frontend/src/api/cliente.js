@@ -72,7 +72,7 @@ export async function pedir(ruta, { metodo = 'GET', json, formData, conToken = t
   return respuesta.json().catch(() => null);
 }
 
-// 4.1 GET /api/salud -> {"estado": "ok", "version": "0.6.0"}
+// 4.1 GET /api/salud -> {"estado": "ok", "version": "0.7.0"}
 export const consultarSalud = () => pedir('/salud', { conToken: false });
 
 // 4.2 POST /api/acceso/verificar -> {"existe": bool}

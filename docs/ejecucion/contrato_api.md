@@ -1,6 +1,6 @@
 # Contrato de la API · Prosta-AI (ciclo 6)
 
-**Autor:** Fernando José Angulo Núñez (Tester, Gerente de planeación) · **Fecha:** 24/11/2026 · **Tarea:** 1700 · **Versión de la API:** 0.6.0
+**Autor:** Fernando José Angulo Núñez (Tester, Gerente de planeación) · **Fecha:** 24/11/2026 · **Tarea:** 1700 · **Versión de la API:** 0.7.0 (0.6.0 en el ciclo 6)
 
 Este contrato se define **antes de programar** para que la API (Yeison, Yimis) y la interfaz (Sergio) avancen en paralelo durante el ciclo 6. Está recortado al alcance MoSCoW del lanzamiento (`docs/gestion/tsp/ciclo6_lanzamiento.md`, sección 4): no incluye el asistente de CU06, el borrado de estudios, la exportación ni el visor 3D.
 
@@ -89,7 +89,7 @@ Sin autenticación. Sirve para que la interfaz y las pruebas sepan que la API es
 Respuesta `200`:
 
 ```json
-{"estado": "ok", "version": "0.6.0"}
+{"estado": "ok", "version": "0.7.0"}
 ```
 
 ### 4.2 `POST /api/acceso/verificar` (CU01)
