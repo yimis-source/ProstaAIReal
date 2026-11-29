@@ -1,5 +1,5 @@
 // Cliente HTTP de la API de Prosta-AI (docs/ejecucion/contrato_api.md, secciones 1, 2 y 4)
-// En desarrollo, Vite envía /api a http://localhost:8000 (vite.config.js)
+// En desarrollo, Vite envía /api a VITE_API_URL, por defecto http://localhost:8000 (vite.config.js)
 const BASE = '/api';
 const CLAVE_TOKEN = 'prosta_token';
 const CLAVE_ALIAS = 'prosta_alias';
@@ -72,7 +72,7 @@ export async function pedir(ruta, { metodo = 'GET', json, formData, conToken = t
   return respuesta.json().catch(() => null);
 }
 
-// 4.1 GET /api/salud -> {"estado": "ok", "version": "0.6.0"}
+// 4.1 GET /api/salud -> {"estado": "ok", "version": "0.7.0"}
 export const consultarSalud = () => pedir('/salud', { conToken: false });
 
 // 4.2 POST /api/acceso/verificar -> {"existe": bool}
@@ -119,3 +119,26 @@ export const obtenerCorte = (idTrabajo, indice, capa = 'imagen') =>
     `/trabajos/${encodeURIComponent(idTrabajo)}/corte/${encodeURIComponent(indice)}?capa=${encodeURIComponent(capa)}`,
     { binario: true }
   );
+
+// GET /api/trabajos/{id_trabajo}/malla -> {vertices: [[x, y, z]...], caras: [[i, j, k]...], espaciado,
+// unidades: "mm"}: superficie de la ROI para el visor 3D; 404 si el trabajo no está `completado`
+export const obtenerMalla = (idTrabajo) => pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/malla`);
+
+// 4.12 DELETE /api/estudios/{id_estudio} -> 204 sin cuerpo; 409 si tiene un trabajo pendiente o en proceso
+export const eliminarEstudio = (idEstudio) =>
+  pedir(`/estudios/${encodeURIComponent(idEstudio)}`, { metodo: 'DELETE' });
+
+// 4.13 GET /api/trabajos/{id_trabajo}/exportar -> .zip con la máscara, la imagen de la ROI y resultado.json.
+// La ruta pide token: el .zip se pide con fetch y se descarga con un enlace temporal que luego se libera.
+export async function descargarResultado(idTrabajo, nombre) {
+  const zip = await pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/exportar`, { binario: true });
+  const url = URL.createObjectURL(zip);
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = nombre;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  // Se libera después de que el navegador empiece la descarga
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

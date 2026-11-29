@@ -3,12 +3,12 @@ import { useNavigate } from 'react-router-dom';
 import { cargarEstudio } from '../api/cliente.js';
 import ErrorApi from '../components/ErrorApi.jsx';
 import Pasos from '../components/Pasos.jsx';
-import { esNifti, formatoTamano, MAX_ARCHIVO, validarCarga } from '../validacion.js';
+import { esImagen, esNifti, formatoTamano, MAX_ARCHIVO, validarCarga } from '../validacion.js';
 
 const NOMBRES = { archivos: 'Imagen T2', referencia: 'Máscara de referencia' };
 
-// Selector de un archivo NIfTI con zona para arrastrar
-function SelectorArchivo({ id, titulo, ayuda, archivo, onCambio, opcional }) {
+// Selector de un archivo (NIfTI, o DICOM en .zip si `admiteZip`) con zona para arrastrar
+function SelectorArchivo({ id, titulo, ayuda, archivo, onCambio, opcional, admiteZip }) {
   const entrada = useRef(null);
   const [encima, setEncima] = useState(false);
 
@@ -19,7 +19,8 @@ function SelectorArchivo({ id, titulo, ayuda, archivo, onCambio, opcional }) {
     if (f) onCambio(f);
   }
 
-  const problema = archivo && (!esNifti(archivo.name) ? 'Formato no admitido' : archivo.size > MAX_ARCHIVO ? 'Supera 50 MB' : '');
+  const admitido = admiteZip ? esImagen : esNifti;
+  const problema = archivo && (!admitido(archivo.name) ? 'Formato no admitido' : archivo.size > MAX_ARCHIVO ? 'Supera 50 MB' : '');
 
   return (
     <div className="selector">
@@ -27,7 +28,7 @@ function SelectorArchivo({ id, titulo, ayuda, archivo, onCambio, opcional }) {
         onDragLeave={() => setEncima(false)} onDrop={soltar}>
         <p className="zona-titulo">{titulo}{opcional && <span className="etiqueta">Opcional</span>}</p>
         <p className="nota">{ayuda}</p>
-        <input ref={entrada} id={id} type="file" accept=".nii,.gz" hidden
+        <input ref={entrada} id={id} type="file" accept={admiteZip ? '.nii,.gz,.zip' : '.nii,.gz'} hidden
           onChange={(e) => { onCambio(e.target.files[0] || null); e.target.value = ''; }} />
         <button type="button" className="btn" onClick={() => entrada.current.click()}>
           {archivo ? 'Cambiar archivo' : 'Seleccionar archivo'}
@@ -46,7 +47,7 @@ function SelectorArchivo({ id, titulo, ayuda, archivo, onCambio, opcional }) {
   );
 }
 
-// CU02: carga de un estudio (imagen NIfTI y máscara de referencia opcional)
+// CU02: carga de un estudio (imagen NIfTI o DICOM en .zip y máscara de referencia opcional)
 export default function Cargar() {
   const navegar = useNavigate();
   const [imagen, setImagen] = useState(null);
@@ -75,15 +76,15 @@ export default function Cargar() {
     <section>
       <h1>Cargar estudio</h1>
       <p className="subtitulo">
-        Sube una imagen T2 en formato NIfTI (.nii o .nii.gz). La API le asigna un código anónimo y no guarda el
-        nombre original del archivo.
+        Sube una imagen T2 en NIfTI o DICOM en .zip (.nii, .nii.gz o un .zip con una sola serie axial). La API le asigna un código anónimo y no guarda el
+        nombre original del archivo; de un DICOM guarda solo la imagen, sin sus datos.
       </p>
       <Pasos actual={1} />
 
       <form className="carga" onSubmit={enviar} noValidate>
         <div className="carga-principal">
-          <SelectorArchivo id="imagen" titulo="Imagen T2" archivo={imagen} onCambio={setImagen}
-            ayuda="Un archivo NIfTI (.nii o .nii.gz) de hasta 50 MB." />
+          <SelectorArchivo id="imagen" titulo="Imagen T2" archivo={imagen} onCambio={setImagen} admiteZip
+            ayuda="Un archivo NIfTI o DICOM en .zip (.nii, .nii.gz o .zip) de hasta 50 MB." />
           <SelectorArchivo id="referencia" titulo="Máscara de referencia" opcional archivo={referencia} onCambio={setReferencia}
             ayuda="Si la cargas, al procesar se calculan Dice e IoU contra ella. NIfTI de hasta 50 MB." />
         </div>

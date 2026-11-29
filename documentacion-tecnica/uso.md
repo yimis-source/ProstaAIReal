@@ -82,25 +82,31 @@ cd frontend && npm run dev                                                      
 ```
 
 Sin activar el entorno, `uvicorn` no está en el `PATH`: se usa `backend/.venv/bin/uvicorn` o
-`.venv/bin/python -m uvicorn` desde `backend/`. La API debe quedar en el puerto 8000, que es el que usa el proxy
-de Vite. Con todo en marcha, `http://localhost:5173` abre la interfaz:
+`.venv/bin/python -m uvicorn` desde `backend/`. El proxy de Vite envía `/api` al puerto 8000; si la API va en
+otro, se arranca la interfaz con `VITE_API_URL=http://localhost:<puerto> npm run dev`. Con todo en marcha,
+`http://localhost:5173` abre la interfaz:
 
 | Ruta | Pantalla | Qué hace |
 |---|---|---|
-| `/` | Inicio (CU00) | Presenta el proyecto y el aviso |
+| `/` | Inicio (CU00) | Presenta el proyecto, los pasos y el aviso; con sesión, los últimos estudios y el acceso al asistente |
 | `/acceso` | Acceso (CU01) | Alias; crea la cuenta en el primer acceso o pide la contraseña |
-| `/cargar` | Cargar estudio (CU02) | Imagen NIfTI y máscara de referencia opcional; al cargar va al estado |
+| `/cargar` | Cargar estudio (CU02) | Imagen NIfTI o serie DICOM en `.zip` y máscara de referencia NIfTI opcional; al cargar va al estado |
 | `/estudios/:id/estado` | Estado (CU03) | Botón «Procesar» y avance de las 5 etapas, consultado cada 2 s; «Ver resultado» al completar |
-| `/estudios/:id/roi` | ROI (CU04) | Visor de cortes con la ROI, opacidad y panel «¿Qué estoy viendo?» |
-| `/estudios` | Mis estudios (CU05) | Historial con estado y Dice del último trabajo |
+| `/estudios/:id/roi` | ROI (CU04) | Visor de cortes con la ROI, opacidad, «Vista 3D», «Descargar resultado» y panel «¿Qué estoy viendo?» |
+| `/estudios` | Mis estudios (CU05) | Historial con estado y Dice del último trabajo; «Eliminar» con confirmación |
+| `/asistente` | Asistente (CU06) | Conversación con el asistente de orientación, sugerencias por tema y su alcance |
 
-`/cargar` y `/estudios/...` piden sesión; sin ella llevan a `/acceso` y vuelven a la ruta pedida al ingresar.
-Todas las pantallas muestran el aviso de uso no diagnóstico en el pie.
+`/cargar`, `/estudios/...` y `/asistente` piden sesión; sin ella llevan a `/acceso` y vuelven a la ruta pedida al
+ingresar. Con sesión, el panel flotante del asistente está en todas las pantallas salvo `/asistente`. Todas las
+pantallas muestran el aviso de uso no diagnóstico en el pie.
+
+Para mostrar la aplicación en un solo proceso, sin PostgreSQL ni Vite, está la demostración
+(`scripts/arrancar_demo.sh`, ver [Instalación](instalacion.md) y `docs/despliegue/demo_huggingface.md`).
 
 ## API web
 
 ```bash
-curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.6.0"}
+curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.7.0"}
 ```
 
 Todas las rutas van bajo `/api`; los errores responden `{"detalle": "..."}` (el 422 añade `campos`). Los
@@ -126,6 +132,8 @@ TOKEN=$(curl -s -X POST localhost:8000/api/acceso -H 'Content-Type: application/
 # 2. Cargar el estudio (la referencia es opcional; sin ella Dice e IoU quedan en null)
 curl -s -X POST localhost:8000/api/estudios -H "Authorization: Bearer $TOKEN" \
   -F archivos=@estudio.nii.gz -F referencia=@mascara.nii.gz      # {"id": 1, ..., "estado": "listo para procesar"}
+#    o una serie DICOM axial en un .zip (queda "formato": "DICOM"; se guarda solo el NIfTI convertido)
+curl -s -X POST localhost:8000/api/estudios -H "Authorization: Bearer $TOKEN" -F archivos=@serie.zip
 
 # 3. Procesar: responde 201 de inmediato con el trabajo pendiente y sus 5 etapas
 curl -s -X POST localhost:8000/api/estudios/1/procesar -H "Authorization: Bearer $TOKEN"
@@ -181,6 +189,22 @@ Prueba del 27/11/2026 con `prostate_13` y su máscara: Dice 0,901, 20 cortes, fo
 salen en menos de 10 ms una vez cargado el volumen y, en el corte 12 (el de más máscara), la capa `mascara` tiene
 3395 píxeles visibles sobre la próstata y el resto transparente.
 
+### Vista 3D y descarga del resultado (CU04)
+
+```bash
+# Superficie de la ROI para el visor 3D: vértices en mm (RAS) y caras triangulares
+curl -s localhost:8000/api/trabajos/1/malla -H "Authorization: Bearer $TOKEN"
+# {"vertices":[[...],...],"caras":[[...],...],"espaciado":[0.625,0.625,3.6],"unidades":"mm"}
+
+# Resultado en .zip: mascara_roi.nii.gz, imagen_roi.png (con el aviso) y resultado.json
+curl -s localhost:8000/api/trabajos/1/exportar -H "Authorization: Bearer $TOKEN" -OJ   # EST-0001_trabajo-1.zip
+```
+
+Las dos responden `404` «El trabajo no tiene resultado disponible.» si el trabajo no está `completado`, y
+`404` «Trabajo no encontrado.» si es de otro usuario. `resultado.json` lleva código anónimo, modelo, Dice, IoU y
+tiempos por etapa, nunca el alias ni el nombre del archivo. Con `prostate_13` (29/11/2026) la malla tuvo 9309
+vértices y 18 616 triángulos.
+
 ### Historial (CU05)
 
 ```bash
@@ -190,6 +214,41 @@ curl -s localhost:8000/api/estudios -H "Authorization: Bearer $TOKEN"
 ```
 
 Solo los estudios del usuario del token, del más reciente al más antiguo; `[]` si no tiene ninguno.
+
+```bash
+# Eliminar un estudio con sus archivos, trabajos y resultados
+curl -s -X DELETE localhost:8000/api/estudios/1 -H "Authorization: Bearer $TOKEN" -w "%{http_code}\n"   # 204
+```
+
+`404` si no existe o es de otro usuario; `409` «El estudio se está procesando; espere a que termine.» si tiene un
+trabajo `pendiente` o `en proceso`.
+
+### Asistente de orientación (CU06)
+
+```bash
+curl -s -X POST localhost:8000/api/asistente -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"pregunta":"¿Cómo vuelvo a procesar un estudio?","pantalla":"estado"}'
+# {"respuesta":"Si el último procesamiento quedó fallido, ...","tema":"procesar_de_nuevo",
+#  "sugerencias":[...],"aviso":"...","fuente":"reglas"}
+
+# Con id_trabajo responde con los datos de ese trabajo del usuario
+curl -s -X POST localhost:8000/api/asistente -H "Authorization: Bearer $TOKEN" -H 'Content-Type: application/json' \
+  -d '{"pregunta":"¿Qué Dice obtuve?","pantalla":"roi","id_trabajo":1}'                  # "tema":"ctx_metricas"
+```
+
+Una pregunta de salud, diagnóstico o tratamiento recibe siempre el mismo rechazo con `"tema":"clinico"`. Por
+defecto responde el motor por reglas, sin red (`"fuente":"reglas"`). Para que redacte un modelo local de Ollama:
+
+```bash
+ollama pull llama3.2
+cd backend && PROSTA_ASISTENTE_PROVEEDOR=ollama PROSTA_OLLAMA_MODELO=llama3.2 \
+  .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000
+```
+
+La respuesta trae entonces `"fuente":"llm"`; si el texto del modelo tiene lenguaje clínico se reemplaza por el
+rechazo y, si Ollama no responde en `PROSTA_OLLAMA_TIMEOUT_S`, contesta el motor por reglas. Errores: `401` sin
+token, `404` si `id_trabajo` no es del usuario y `422` con `campos: ["pregunta"]` si la pregunta está vacía o
+pasa de 500 caracteres.
 
 ## RR-01 por la API
 
@@ -205,3 +264,16 @@ escribe `reports/rendimiento/rr01_api_<fecha>.md`. Resultado del 27/11/2026 (CPU
 tarea en segundo plano): procesamiento desde «Procesar» hasta el resultado con media 15,2 s y máximo 17,5 s; de
 punta a punta, contando la carga, media 20,8 s y máximo 24,0 s. RR-01 (≤ 120 s) se cumple en los 5 casos, con
 Dice medio 0,892, igual que la evaluación del modelo.
+
+## Prueba de carga
+
+Con la API en marcha y Locust en `.venv-carga/` (ver `tests/carga/README.md`):
+
+```bash
+.venv-carga/bin/locust -f tests/carga/locustfile.py UsuarioProcesa --headless -u 1 -r 1 \
+  --run-time 3m --host http://localhost:8091 --only-summary
+```
+
+Humo del 29/11/2026 contra la versión integrada del ciclo 7 (CPU AMD Ryzen 5 5600G, SQLite temporal): 6
+procesamientos completados sin fallos en 3 minutos, «procesar→completado» con mediana 18 s y máximo 32 s
+(el primero incluye la carga de los pesos), cortes con mediana de 9 ms.

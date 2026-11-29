@@ -1,28 +1,27 @@
-# Matriz de trazabilidad de implementación (T6 y T7)
+# Matriz de trazabilidad de implementación (T6, T7 y T8)
 
-Relaciona cada requisito de la SRS con su caso de uso, la tarea que lo implementa, la evidencia en el repositorio, la prueba y el estado. La versión T6 es la foto al congelar el código del ciclo 6; la T7, la foto final al cierre del ciclo 7.
+Relaciona cada requisito de la SRS con su caso de uso, la tarea que lo implementa, la evidencia en el repositorio, la prueba y el estado. La versión T6 es la foto al congelar el código del ciclo 6; la T7, la del cierre documental del 28/11, y la T8, la foto final del ciclo 7 ampliado, con cada caso de la fase B de pruebas enlazado a su requisito y a su informe.
 
 ## Ficha
 
 | Campo | Detalle |
 |---|---|
 | Paquete EDT | 1.4.1 (artefacto de trazabilidad de los artefactos de control TSP) |
-| Fecha y versión | Versión T7 del 27/11/2026 (cierre del ciclo 7, tarea 1808), sobre la T6 del mismo día (congelamiento del código, `v0.6-ciclo6`, tarea 1716) |
+| Fecha y versión | Versión T8 del 29/11/2026 (cierre del ciclo 7 ampliado, tarea 1819), sobre la T7 del 28/11 (tarea 1808) y la T6 del 27/11 (congelamiento del código, `v0.6-ciclo6`, tarea 1716) |
 | Responsable | Yimis Buenaventura (Trazabilidad) |
 | Formato | Markdown en el repositorio |
 
 ## Contenido principal
 
-* **Cobertura:** los 39 requisitos de la SRS (T5 traía solo los 16 con evidencia), con la columna de caso de uso y el número de la matriz de requisitos.
-* **Evidencia del ciclo 6:** API en FastAPI, PostgreSQL con migraciones, almacenamiento en disco, procesamiento en segundo plano, interfaz en React (Vite) e historial (CU05).
-* **Resumen por prioridad (T7):** de los 29 Must, 27 implementados y 2 parcialmente (RF-02 y RF-03, sin DICOM); de los 7 Should, 5 implementados, RA-01 cumplido con observaciones y RU-01 no realizada; los 3 Could (CU06) fuera de alcance.
-* **Por caso de uso:** CU01, CU03, CU04 y CU05 completos; CU02 completo con NIfTI y sin DICOM; CU06 fuera.
-* **Cambios de T6 a T7:** RA-01 pasa de «del ciclo 7» a cumplido con observaciones, con el informe de reproducibilidad desde un clon limpio (241 pruebas en verde; transitivas sin fijar y proxy de Vite fijo en el puerto 8000); RU-01 pasa de pendiente a no realizada (riesgo residual RT-08); lo que T6 citaba por rama y commit sin PR ya está en `desarrollo` con los PR #101, #102, #104 y #105.
-* **Alcance excluido y no realizado:** CU06, visor 3D, DICOM y RU-01, cada uno con su decisión, su evidencia y el riesgo residual que deja.
-* **Evidencias de rendimiento y métricas:** RR-01 se cumple por la API (máximo de 24,0 s de punta a punta frente a 120 s) y RF-24 con el Dice de 0,8925 del ciclo 5 (ver [Evaluación del modelo, rendimiento y reproducibilidad](../1.3-ejecucion/evaluacion-y-rendimiento.md)).
-* **Notas:** D-006 queda cerrado; RA-01 probó la misma combinación de ramas que hoy es `desarrollo`.
-* **Versiones anteriores:** la matriz de requisitos de la planeación es la [Matriz de trazabilidad de requisitos](../1.2-planeacion/matriz-de-trazabilidad.md).
+* **Cobertura:** los 39 requisitos de la SRS, con la columna de caso de uso y el número de la matriz de requisitos.
+* **Resumen por prioridad (T8):** los 29 Must implementados (RF-02 y RF-03 ya con DICOM); de los 7 Should, 5 implementados, RA-01 cumplido y RU-01 preparada, con las sesiones pendientes; los 3 Could (CU06) implementados.
+* **Por caso de uso:** CU00 a CU06 completos; el visor 3D se agrega a CU04 aunque la SRS no lo pide.
+* **Evidencia de la ampliación:** DICOM en `.zip` convertido a NIfTI sin metadatos, asistente por reglas con filtro clínico y proveedor LLM local opcional, malla y visor 3D, eliminar y exportar, inicio CU00, demostración en un contenedor y entorno bloqueado. Como al redactar T8 nada de eso está en `desarrollo`, se cita por rama y commit.
+* **Casos de la fase B:** una tabla con cada caso (regresión, rendimiento, carga, estrés, seguridad, compatibilidad, usabilidad y aceptación), sus requisitos, la versión probada, el resultado y el informe; y otra con los defectos de la fase B y su estado (ver [Pruebas de la fase B](../1.3-ejecucion/pruebas-fase-b.md)).
+* **Pendiente:** sesiones de RU-01 con personas, aceptación con el Propietario del Proyecto, Edge y Windows, WebKit y PostgreSQL 16, y crear el Space de la [demostración](../1.3-ejecucion/demostracion.md).
+* **Cambios de T7 a T8:** RF-02 y RF-03 completos, RF-20 a RF-22 implementados, RA-01 cumplido y RU-01 preparada; RR-01 también se cumple con 5 usuarios a la vez; 405 pruebas en lugar de 241.
+* **Versiones anteriores:** T7 traía 27 Must completos y 2 sin DICOM, RA-01 con observaciones, RU-01 no realizada y CU06 fuera. La matriz de requisitos de la planeación es la [Matriz de trazabilidad de requisitos](../1.2-planeacion/matriz-de-trazabilidad.md).
 
 ## Documento original
 
-* [Matriz de trazabilidad de implementación T7 (Markdown)](../carpeta-docs.md) — `docs/gestion/trazabilidad.md`
+* [Matriz de trazabilidad de implementación T8 (Markdown)](../carpeta-docs.md) — `docs/gestion/trazabilidad.md`

@@ -123,6 +123,31 @@ class AlmacenamientoPrivado:
         """Borra todo lo guardado de un estudio (p. ej. si falló el registro)."""
         shutil.rmtree(self.carpeta_estudio(codigo), ignore_errors=True)
 
+    def apartar_estudio(self, codigo: str) -> Path | None:
+        """Mueve la carpeta del estudio (con las salidas de sus trabajos) a tmp/.
+
+        Al eliminar un estudio se aparta antes de confirmar en la base: si la base
+        falla se devuelve con `devolver_estudio`; si confirma se borra con `descartar`.
+        None si el estudio no tenía nada en disco.
+        """
+        carpeta = self.carpeta_estudio(codigo)
+        if not carpeta.exists():
+            return None
+        base = self.raiz / "tmp"
+        base.mkdir(parents=True, exist_ok=True)
+        apartada = Path(tempfile.mkdtemp(prefix=f"borrar-{codigo}-", dir=base)) / codigo
+        carpeta.rename(apartada)
+        return apartada
+
+    def devolver_estudio(self, codigo: str, apartada: Path) -> None:
+        """Deshace `apartar_estudio` (la base no confirmó el borrado)."""
+        apartada.rename(self.carpeta_estudio(codigo))
+        shutil.rmtree(apartada.parent, ignore_errors=True)
+
+    def descartar(self, apartada: Path) -> None:
+        """Borra del disco lo que `apartar_estudio` dejó en tmp/."""
+        shutil.rmtree(apartada.parent, ignore_errors=True)
+
     def borrar_salidas(self, codigo: str, id_trabajo: int) -> None:
         """Borra las salidas de un trabajo (si falló, no quedan a medias)."""
         shutil.rmtree(self.carpeta_trabajo(codigo, id_trabajo), ignore_errors=True)

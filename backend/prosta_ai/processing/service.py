@@ -195,7 +195,8 @@ class ServicioProcesamiento:
                 destino = imagen if rol_de_ruta(archivo.ruta) == "imagen" else referencia
                 destino.append(self._almacen.absoluta(archivo.ruta))
             entrada = PipelineInput(
-                files=imagen, fmt=estudio.formato, reference_files=referencia,
+                # Lo guardado siempre es NIfTI: un DICOM se convierte al cargarlo
+                files=imagen, fmt="NIfTI", reference_files=referencia,
                 output_dir=Path(),
             )
             return estudio.codigo_anonimo, entrada

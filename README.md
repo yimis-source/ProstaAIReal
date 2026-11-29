@@ -13,6 +13,8 @@ Ingeniería de Sistemas, Universidad Santiago de Cali, periodo 2026-2.
   Decreto 1377 de 2013).
 - Modelo de segmentación 3D (U-Net de MONAI con PyTorch), evaluado con Dice e IoU.
 - Aplicación web: React (Vite), FastAPI, PostgreSQL y almacenamiento de archivos en disco.
+- Demostración académica en un contenedor; fuera de alcance la producción con alta disponibilidad, soporte y
+  mantenimiento (Acta 3.1.2).
 - Gestión con PMBOK 6 (plantillas Open PM / PM²); desarrollo con **TSP en 7 ciclos**; requisitos según
   ISO/IEC/IEEE 29148. Detalle en el [Acta de Constitución](<docs/docsf/1.1 Inicio/1.1.1 Acta de inicio - Prosta-AI (corregida).docx>)
   (v1.1 corregida; la [v1.0 en PDF](<docs/docsf/1.1 Inicio/1.1.1 Acta de inicio - Prosta-AI.pdf>)) y en la
@@ -20,10 +22,11 @@ Ingeniería de Sistemas, Universidad Santiago de Cali, periodo 2026-2.
 
 ## Estado
 
-Los ciclos 1 a 6 están cerrados. El ciclo 7 es el de cierre académico (documentación final, lecciones
-aprendidas y acta de aceptación). El 24/11 el Propietario del Proyecto adelantó la entrega final al 28/11 y los
-ciclos 6 y 7 se replanificaron con recorte de alcance; el 27/11 el equipo adelantó también el cierre del ciclo 7
-a ese día.
+Los siete ciclos están cerrados. La versión final es la **0.7.0** (etiqueta `v0.7-ciclo7`, que se pone en el
+merge de cierre `desarrollo → main`). El 24/11 el Propietario del Proyecto adelantó la entrega final al 28/11 y los
+ciclos 6 y 7 se replanificaron con recorte de alcance. La noche del 28/11 el equipo amplió el ciclo 7 (RD-36):
+volvieron DICOM, el asistente CU06 y el visor 3D, se preparó una demostración en un contenedor y se ejecutó la
+fase B del Plan de Pruebas v1.0 sobre la versión final.
 
 | Hito / ciclo | Contenido | Estado |
 |---|---|---|
@@ -35,28 +38,23 @@ a ese día.
 | Ciclo 4 | Generación de la región de interés (ROI) e imagen con aviso no clínico | Cerrado (12/11, `v0.4-ciclo4`; replanificado desde el 20/11) |
 | Ciclo 5 | Evaluación técnica del modelo: métricas, análisis de errores, ajuste fino y límites | Cerrado (23/11, `v0.5-ciclo5`) |
 | Ciclo 6 | Aplicación web integrada (Entregables 6 y 7) | Cerrado (27/11, `v0.6-ciclo6`; replanificado desde el 02/12) |
-| Ciclo 7 | Cierre académico (Entregable 8) | En cierre (27/11; la etiqueta `v0.7-ciclo7` va en el merge de cierre a `main`; replanificado desde el 09/12) |
+| Ciclo 7 | Cierre académico (Entregable 8), ampliado con DICOM, CU06, visor 3D, demostración y fase B de pruebas | Cerrado (29/11, `v0.7-ciclo7`; replanificado desde el 09/12) |
 
 ## Qué hace la aplicación
 
-| Caso de uso | Qué hace | Estado |
-|---|---|---|
-| CU01 · Acceso | Alias y contraseña; el primer acceso pide confirmar la contraseña y solo se guardan el alias y su hash. Sin registro de cuentas ni roles | Implementado |
-| CU02 · Cargar estudio | Carga de NIfTI (`.nii`, `.nii.gz`) con máscara de referencia opcional; valida formato y tamaño (50 MB por archivo, 150 MB por estudio), rechaza archivos dañados y vacía los campos de texto de la cabecera antes de guardar (RF-05) | Implementado, solo NIfTI |
-| CU03 · Procesar | Botón «Procesar»; el trabajo corre en segundo plano por las cinco etapas (control de calidad, preparación, segmentación, ROI y evaluación) y la pantalla de estado muestra cada una y los errores | Implementado |
-| CU04 · Ver la ROI | Visor por cortes con la máscara superpuesta, interruptor «Mostrar ROI», panel «¿Qué estoy viendo?» con Dice e IoU (si hay referencia) y límites, y el aviso de uso no diagnóstico | Implementado |
-| CU05 · Mis estudios | Historial de los estudios del usuario con su estado y su Dice | Implementado (entró en el punto de decisión del 26/11) |
+| Caso de uso | Qué hace |
+|---|---|
+| CU00 · Inicio | Accesos rápidos, los últimos estudios del usuario y la entrada al asistente |
+| CU01 · Acceso | Alias y contraseña; el primer acceso pide confirmar la contraseña y solo se guardan el alias y su hash. Sin registro de cuentas ni roles |
+| CU02 · Cargar estudio | NIfTI (`.nii`, `.nii.gz`) o una serie DICOM axial en `.zip`, con máscara de referencia NIfTI opcional. Valida formato y tamaño (50 MB por archivo, 150 MB por estudio) y rechaza archivos dañados. El DICOM se convierte a NIfTI sin ningún metadato y del NIfTI se vacían los campos de texto de la cabecera (RF-05) |
+| CU03 · Procesar | Botón «Procesar»; el trabajo corre en segundo plano por las cinco etapas (control de calidad, preparación, segmentación, ROI y evaluación) y la pantalla de estado muestra cada una y los errores |
+| CU04 · Ver la ROI | Visor por cortes con la máscara superpuesta e interruptor «Mostrar ROI», vista 3D de la superficie de la ROI, panel «¿Qué estoy viendo?» con Dice e IoU (si hay referencia) y límites, y **descarga del resultado** en `.zip` (máscara de la ROI, imagen con el aviso y resumen) |
+| CU05 · Mis estudios | Historial con el estado y el Dice de cada estudio; **eliminar** un estudio con sus archivos y resultados |
+| CU06 · Asistente | Orientación sobre el uso de la aplicación en un panel en todas las pantallas y en la pantalla «Asistente». Motor por reglas con base de conocimiento fija; responde con los datos del trabajo abierto, rechaza con un texto fijo toda pregunta de salud y no cambia nada. Proveedor LLM local (Ollama) opcional, apagado por defecto |
 
-Quedó fuera de la versión entregada, por la replanificación del 24/11:
-
-- **CU06**, asistente con agentes de IA (RF-20 a RF-22, prioridad Could).
-- **Visor 3D** (no es requisito de la SRS; el visor entregado es por cortes 2D).
-- **Carga de DICOM** en `.zip` (parte de RF-02 y RF-03): estaba condicionada y no entró.
-- **RU-01** (usabilidad con usuarios de prueba) no se realizó; queda como riesgo residual.
-
-Detalle en el [análisis de impacto del recorte](docs/gestion/replanificacion/impacto_ciclo6.md), el
-[informe al Propietario del Proyecto](docs/gestion/replanificacion/informe_docente_ciclo6.md) y la sección
-«Alcance excluido y no realizado» de la [trazabilidad T7](docs/gestion/trazabilidad.md).
+El detalle de cada requisito, con su evidencia y su prueba, está en la [trazabilidad T8](docs/gestion/trazabilidad.md):
+los 29 Must y los 3 Could implementados; de los 7 Should, 5 implementados, RA-01 cumplido y RU-01 preparada, con
+las sesiones pendientes.
 
 ## Resultados
 
@@ -64,30 +62,50 @@ Detalle en el [análisis de impacto del recorte](docs/gestion/replanificacion/im
   con Prostate158; por eso Prostate158 no sirve para evaluarlo. El ajuste fino con Task05 (tarea 1603) dio
   Dice 0,8735 y no se adoptó. Ver [modelo y licencias](docs-tecnicos/modelo-y-licencias.md).
 - **Métricas** en los 5 casos de prueba de MSD Task05 ([informe del ciclo 5](reports/evaluacion/informe_metricas_ciclo5.md)):
-  **Dice 0,8925 ± 0,0340**, IoU 0,8071 ± 0,0534 (meta RF-24: ≥ 0,80). Son 5 casos: las cifras no se pueden
-  generalizar.
+  **Dice 0,8925 ± 0,0340**, IoU 0,8071 ± 0,0534 (meta RF-24: ≥ 0,80). La regresión de la fase B da lo mismo. Son 5
+  casos: las cifras no se pueden generalizar.
 - **RR-01 por la API** ([informe del 27/11](reports/rendimiento/rr01_api_2026-11-27.md)): los 5 casos de prueba
-  enviados por la API web en CPU (AMD Ryzen 5 5600G, sin GPU). Procesamiento: media 15,2 s y máximo 17,5 s; de
-  punta a punta, con la carga: media 20,8 s y máximo 24,0 s, frente a 120 s. **Se cumple.**
-- **RA-01** ([informe del 27/11](reports/reproducibilidad/ra01_2026-11-27.md)): desde un clon limpio, 241 pruebas
-  en verde y `prostate_34` con Dice 0,910 por la API; **se cumple con observaciones** (transitivas sin fijar, proxy
-  de Vite fijo en el puerto 8000).
-- Antes, sin la API: 13–16 s por estudio en CPU con memoria pico ≈ 2 GB
-  ([tarea 1408](reports/rendimiento/rendimiento_1408_2026-11-07.md)); en GPU (Colab, Tesla T4) unos 5 s por estudio
-  ([tarea 1602](reports/rendimiento/rendimiento_1408_gpu_2026-11-13.md)). Las cifras de CPU y GPU no son comparables.
+  por la API web en CPU (AMD Ryzen 5 5600G, sin GPU), con un máximo de 24,0 s de punta a punta frente a 120 s.
+  **Se cumple**, también con 5 usuarios a la vez (fase B).
 - **ROI:** la máscara vuelve a la rejilla de la imagen original (vecino más cercano); en los 5 casos de prueba la
-  forma y la afín coinciden con la imagen ([`reports/roi/`](reports/roi/verificacion_roi_2026-11-11.md)). La imagen
-  exportada lleva impreso el aviso de uso académico y no diagnóstico.
+  forma y la afín coinciden con la imagen ([`reports/roi/`](reports/roi/verificacion_roi_2026-11-11.md)).
+- **RA-01:** la reproducibilidad desde un clon limpio ([informe del 27/11](reports/reproducibilidad/ra01_2026-11-27.md))
+  se cumplía con dos observaciones, el entorno sin bloquear y el proxy de Vite fijo en el puerto 8000. Las dos
+  están corregidas: `backend/uv.lock` versionado, `[build-system]` en `backend/pyproject.toml` y `VITE_API_URL`.
+  En la fase B el entorno se armó desde cero con `uv sync --extra dev --locked` y `npm ci`.
+
+### Fase B de pruebas (29/11)
+
+Sobre la versión final 0.7.0, con PostgreSQL y el modelo real, en un solo equipo con CPU (Arch Linux).
+
+| Tipo | Resultado | Informe |
+|---|---|---|
+| Humo y regresión | Pasan: 405 pruebas sin fallos; recorrido de CU01 a CU06 en el navegador, 16 de 16 pasos en 26 s; Dice sin cambios | [humo](reports/pruebas/humo_2026-11-29.md), [regresión](reports/pruebas/regresion_2026-11-29.md) |
+| Rendimiento complementario | Pasa: p95 de las consultas ≤ 26,3 ms y pico de memoria de 1,51 GB | [rendimiento](reports/rendimiento/rendimiento_complementario_2026-11-29.md) |
+| Carga (Locust) | Pasa tras corregir D-REN-01: p95 de la consulta de estado 23 ms; el trabajo más lento tarda 68,4 s con 5 usuarios; 0 errores 5xx | [carga](reports/rendimiento/carga_2026-11-29.md) |
+| Estrés | Pasa: el límite de 120 s se pasa entre 10 y 15 usuarios que procesan sin pausa; 0 errores 5xx y 73 de 73 trabajos completados. Con PostgreSQL caído el trabajo en curso queda colgado (D-EST-01, riesgo residual) | [estrés](reports/rendimiento/estres_2026-11-29.md) |
+| Compatibilidad | Chromium y Firefox pasan en 1280×720, 1366×768 y 1920×1080; WebKit no se pudo lanzar en Linux; Python 3.11 y 3.12 dan lo mismo; Edge y Windows, pendientes | [compatibilidad](reports/compatibilidad/compatibilidad_2026-11-29.md) |
+| Seguridad | Sin hallazgos críticos ni altos; OWASP ZAP base, pip-audit y npm audit ejecutados; aislamiento entre usuarios y zip slip, bien. Quedan como riesgos residuales los intentos de acceso sin límite, las cabeceras de seguridad y la actualización de starlette y python-multipart (RT-14 y siguientes) | [seguridad](reports/seguridad/seguridad_2026-11-29.md) |
+| Usabilidad (RU-01) | Preparada: guion, cuestionario SUS y plantilla. Las sesiones con personas están pendientes | [usabilidad](reports/usabilidad/usabilidad_2026-11-29.md) |
+
+## Demostración
+
+La aplicación se puede levantar en un solo contenedor (`Dockerfile` en la raíz): la API sirve la interfaz
+compilada, usa SQLite y el asistente por reglas, y no arranca sin una `PROSTA_SECRET_KEY` propia. La guía
+[`docs/despliegue/demo_huggingface.md`](docs/despliegue/demo_huggingface.md) explica cómo publicarla en un Space de
+Hugging Face (SDK Docker, CPU gratuita) y cómo probarla en local sin Docker. Se recomienda un Space **privado**
+mientras el equipo lo revisa. Es una demostración académica: los datos se pierden al reiniciar y solo deben usarse
+casos públicos de prueba.
 
 ## Instalar y arrancar
 
 Resumen; la guía completa está en [`documentacion-tecnica/instalacion.md`](documentacion-tecnica/instalacion.md)
-y el uso en [`documentacion-tecnica/uso.md`](documentacion-tecnica/uso.md). Requiere Python 3.12, Node.js 20 o
-superior y PostgreSQL (`initdb`, `pg_ctl`) en el `PATH`.
+y el uso en [`documentacion-tecnica/uso.md`](documentacion-tecnica/uso.md). Requiere Python 3.12 con
+[uv](https://docs.astral.sh/uv/), Node.js 20 o superior y PostgreSQL (`initdb`, `pg_ctl`) en el `PATH`.
 
 ```bash
 # Desde la raíz del repositorio
-cd backend && uv sync --extra dev && cd ..            # entorno de Python (PyTorch de CPU, uv.lock) y paquete prosta_ai
+(cd backend && uv sync --extra dev)                    # versiones exactas de uv.lock (PyTorch de CPU) y paquete prosta_ai
 backend/.venv/bin/python scripts/descargar_datos.py    # MSD Task05_Prostate (CC BY-SA 4.0) en datos/
 backend/.venv/bin/python scripts/descargar_modelo.py   # modelos/prostate_mri_anatomy (Apache 2.0)
 scripts/postgres_local.sh iniciar                      # clúster local en .pgdata/, puerto 5433
@@ -97,7 +115,7 @@ backend/.venv/bin/python -m pytest -q                  # pruebas
 # Terminal 1: API en http://localhost:8000
 cd backend && .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000
 
-# Terminal 2: interfaz en http://localhost:5173
+# Terminal 2: interfaz en http://localhost:5173 (otra dirección de la API: VITE_API_URL)
 cd frontend && npm ci && npm run dev
 ```
 
@@ -117,24 +135,44 @@ python scripts/generar_roi.py --caso prostate_13   # salidas/: imagen, máscara 
 python scripts/medir_rr01_api.py --url http://localhost:8000 ...   # reports/rendimiento/ (RR-01 por la API)
 ```
 
-Prostate158 y PROMISE12 se descargan a mano (ver `docs/datos/procedimiento_descarga.md`).
+Prostate158 y PROMISE12 se descargan a mano (ver `docs/datos/procedimiento_descarga.md`). Las pruebas de carga
+(`tests/carga/`) y el recorrido en el navegador (`tests/e2e/`) tienen su propio README.
+
+## Pendientes
+
+Lo que queda a cargo del equipo después del cierre:
+
+- **RU-01:** las sesiones de usabilidad con personas reales, con el guion y el cuestionario de `reports/usabilidad/`.
+  Hasta registrarlas, RU-01 no se da por cumplido.
+- **Aceptación** de la versión final con el Propietario del Proyecto (tarea 1820).
+- **Compatibilidad:** Microsoft Edge y Windows 11 con WSL2; WebKit y PostgreSQL 16 en un equipo que los tenga.
+- **Demostración:** crear el Space con la guía de `docs/despliegue/`.
+- **Riesgos residuales** de la fase B: límite de intentos de acceso, cabeceras de seguridad, `/docs` público en la
+  demostración, actualización de starlette y python-multipart, trabajo colgado si se cae PostgreSQL y memoria con
+  muchas subidas grandes a la vez. Las limitaciones vigentes están en
+  [`documentacion-tecnica/limitaciones.md`](documentacion-tecnica/limitaciones.md).
 
 ## Estructura
 
 ```
 backend/               API FastAPI (prosta_ai/api), persistencia (models, repositories, migrations), almacenamiento,
-                       procesamiento en segundo plano (processing) y pipeline de segmentación y ROI (pipeline)
-frontend/              Interfaz en React con Vite: acceso, carga, estado, ROI con visor y panel, historial
+                       procesamiento en segundo plano (processing), pipeline de segmentación, ROI, DICOM y malla 3D
+                       (pipeline) y asistente de orientación (assistant)
+frontend/              Interfaz en React con Vite: inicio, acceso, carga, estado, ROI con visor 2D y 3D y panel,
+                       historial y asistente
 entrenamiento/         División por paciente, evaluación (evaluar.py) y ajuste fino (entrenar.py, cuaderno de Colab)
-scripts/               Descarga, inventario, anonimización, control de calidad, conversión, fuga, ROI, rendimiento
-                       y PostgreSQL local
-tests/                 Pruebas de los scripts (las del backend están en backend/tests/)
-reports/               datos/, calidad/, division/, evaluacion/, rendimiento/, reproducibilidad/ (RA-01) y roi/: resultados
-                       de los scripts y de las pruebas
+scripts/               Descarga, inventario, anonimización, control de calidad, conversión, fuga, ROI, rendimiento,
+                       PostgreSQL local y arranque de la demostración (arrancar_demo.sh)
+tests/                 Pruebas de los scripts, carga con Locust (carga/) y recorrido en el navegador con Playwright
+                       (e2e/); las del backend están en backend/tests/
+reports/               datos/, calidad/, division/, evaluacion/, rendimiento/, reproducibilidad/ (RA-01), roi/ y los
+                       informes de la fase B: pruebas/, compatibilidad/, seguridad/ y usabilidad/
+Dockerfile             Contenedor de la demostración (interfaz compilada, API y SQLite)
 docs/gestion/          Metodología TSP, trazabilidad, registros TSP (tsp/), replanificación y cierre
 docs/ejecucion/        Requisitos, arquitectura, módulos, modelo de datos y contrato de la API
 docs/datos/            Criterios, fichas de licencia, revisiones en 3D Slicer, informe de datos, protocolo de evaluación
 docs/diseno/           Visor y texto explicativo de la ROI
+docs/despliegue/       Guía de la demostración en Hugging Face Spaces
 docs/docsf/            Documentos originales entregados (PM², Open PM, TSP), por grupo de procesos
 docs-tecnicos/         Modelo preentrenado y licencias
 documentacion-tecnica/ Documentación técnica (instalación, arquitectura, código, flujo, uso, decisiones, límites)
@@ -166,16 +204,16 @@ postmortem en [`docs/gestion/tsp/`](docs/gestion/tsp/).
 | 4 | [ciclo4_lanzamiento.md](docs/gestion/tsp/ciclo4_lanzamiento.md) | [ciclo4_postmortem.md](docs/gestion/tsp/ciclo4_postmortem.md) |
 | 5 | [ciclo5_lanzamiento.md](docs/gestion/tsp/ciclo5_lanzamiento.md) | [ciclo5_postmortem.md](docs/gestion/tsp/ciclo5_postmortem.md) |
 | 6 | [ciclo6_lanzamiento.md](docs/gestion/tsp/ciclo6_lanzamiento.md) (replanificación del 24/11) | [ciclo6_postmortem.md](docs/gestion/tsp/ciclo6_postmortem.md): 88 h reales frente a 81 h plan (+9 %), valor ganado 100 %, 21 defectos |
-| 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11: cierre el 27/11, 30 h) | Al cerrar el ciclo |
+| 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11; ampliación del 28/11, RD-36: 56 h) | [ciclo7_postmortem.md](docs/gestion/tsp/ciclo7_postmortem.md) (cierre documental del 28/11) |
 
 - Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md).
-- [Trazabilidad T7](docs/gestion/trazabilidad.md), foto final al cierre del ciclo 7: los 39 requisitos de la SRS con su
-  evidencia; de los 29 Must, 27 completos y 2 sin la parte de DICOM; RA-01 cumplido con observaciones y RU-01 no
-  realizada.
+- [Trazabilidad T8](docs/gestion/trazabilidad.md), foto final del ciclo 7 ampliado: los 39 requisitos de la SRS con
+  su evidencia y cada caso de la fase B con su requisito y su informe; 37 implementados, RA-01 cumplido y RU-01
+  preparada, con las sesiones pendientes.
 - Replanificación de los ciclos 6 y 7: [análisis de impacto](docs/gestion/replanificacion/impacto_ciclo6.md) e
   [informe al Propietario del Proyecto](docs/gestion/replanificacion/informe_docente_ciclo6.md).
 - Cierre: [riesgos residuales](docs/gestion/cierre/riesgos_residuales.md) y
-  [registro de decisiones](docs/gestion/cierre/registro_decisiones.md). El acta de aceptación, el Informe de Fin de
+  [registro de decisiones](docs/gestion/cierre/registro_decisiones.md) (la ampliación es RD-36). El acta de aceptación, el Informe de Fin de
   Proyecto y las lecciones aprendidas son entregables del curso que se preparan fuera del repositorio.
 - Contrato de la API: [`docs/ejecucion/contrato_api.md`](docs/ejecucion/contrato_api.md).
 

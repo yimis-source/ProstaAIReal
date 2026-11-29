@@ -16,6 +16,9 @@ from prosta_ai.models import Archivo, Estudio, Usuario
 
 from apoyo_integracion import CONTRASENA, TEXTO_CABECERA, leer_nifti, leer_nifti_bytes, nifti
 
+# Mensaje de DicomInvalido para un .zip que no se puede abrir
+MSG_ZIP_DANADO = "El archivo no es un .zip válido o está dañado."
+
 # Nombres de archivo ficticios que no deben quedar en ningún lado (RB-02)
 NOMBRE_IMAGEN = "Nombre_Ficticio_Apellido_19700101.nii.gz"
 NOMBRE_REFERENCIA = "Mascara_Ficticia_Apellido.nii.gz"
@@ -142,12 +145,13 @@ def test_carga_con_referencia(entorno):
 @pytest.mark.parametrize(
     ("archivos", "mensaje"),
     [
-        ({"nombre": "estudio.zip", "contenido": b"PK\x03\x04no es nifti"}, MSG_FORMATO),
+        ({"nombre": "estudio.zip", "contenido": b"PK\x03\x04no es un zip"}, MSG_ZIP_DANADO),
+        ({"nombre": "corte.dcm", "contenido": b"no es nifti"}, MSG_FORMATO),
         ({"nombre": "estudio.nii.gz", "contenido": b"\x1f\x8b danado"}, MSG_DANADO),
         ({"nombre": "estudio.nii", "contenido": nifti(comprimido=False)[:200]}, MSG_DANADO),
         ({"referencia": b"no es un nifti"}, MSG_DANADO),
     ],
-    ids=["zip", "gzip-danado", "nii-truncado", "referencia-danada"],
+    ids=["zip-danado", "dcm-suelto", "gzip-danado", "nii-truncado", "referencia-danada"],
 )
 def test_rechazo_no_registra_nada(entorno, archivos, mensaje):
     cab = entorno.cabeceras("tester03")

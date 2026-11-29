@@ -19,6 +19,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+# Entorno aparte de Locust para la prueba de carga (tests/carga/README.md)
+.venv-carga/
 venv/
 *.egg-info/
 .pytest_cache/
@@ -41,3 +43,5 @@ venv/
 node_modules/
 dist/
 .vite/
+# Recorrido de compatibilidad con Playwright (tests/e2e, tarea 1813)
+tests/e2e/node_modules/
