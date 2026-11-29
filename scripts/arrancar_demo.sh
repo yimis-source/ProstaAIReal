@@ -8,6 +8,12 @@ RAIZ="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 PYTHON="${PYTHON:-python}"
 CLAVE_DESARROLLO="cambiar-esta-clave-en-desarrollo"
 
+# El script entra en backend/ antes de llamar a alembic y uvicorn: las rutas relativas se fijan antes
+absoluta() {
+  if [[ "$1" == /* ]]; then printf '%s\n' "$1"; else printf '%s\n' "$PWD/$1"; fi
+}
+if [[ "$PYTHON" == */* ]]; then PYTHON="$(absoluta "$PYTHON")"; fi
+
 clave="${PROSTA_SECRET_KEY:-}"
 if [[ -z "$clave" || "$clave" == "$CLAVE_DESARROLLO" ]]; then
   echo "Falta PROSTA_SECRET_KEY (secreto del Space) o es la clave de desarrollo; no se arranca." >&2
@@ -19,11 +25,12 @@ if (( ${#clave} < 32 )); then
 fi
 
 DATOS="${PROSTA_DEMO_DATOS:-${TMPDIR:-/tmp}/prosta-demo}"
+DATOS="$(absoluta "$DATOS")"
 mkdir -p "$DATOS"
 export PROSTA_DATABASE_URL="${PROSTA_DATABASE_URL:-sqlite:///$DATOS/prosta_demo.db}"
-export PROSTA_STORAGE_DIR="${PROSTA_STORAGE_DIR:-$DATOS/almacenamiento}"
-export PROSTA_MODELO_DIR="${PROSTA_MODELO_DIR:-$RAIZ/modelos}"
-export PROSTA_FRONTEND_DIR="${PROSTA_FRONTEND_DIR:-$RAIZ/frontend/dist}"
+export PROSTA_STORAGE_DIR="$(absoluta "${PROSTA_STORAGE_DIR:-$DATOS/almacenamiento}")"
+export PROSTA_MODELO_DIR="$(absoluta "${PROSTA_MODELO_DIR:-$RAIZ/modelos}")"
+export PROSTA_FRONTEND_DIR="$(absoluta "${PROSTA_FRONTEND_DIR:-$RAIZ/frontend/dist}")"
 export PROSTA_ASISTENTE_PROVEEDOR="${PROSTA_ASISTENTE_PROVEEDOR:-reglas}"
 PUERTO="${PROSTA_DEMO_PUERTO:-7860}"
 
