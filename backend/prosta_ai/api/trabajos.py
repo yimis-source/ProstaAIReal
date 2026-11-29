@@ -170,9 +170,8 @@ def exportar(
     usuario: Usuario = Depends(usuario_actual),
 ) -> Response:
     """Resultado en .zip: máscara de la ROI en NIfTI, imagen de la ROI con el aviso y resumen."""
-    trabajo = RepositorioTrabajos(db).obtener(id_trabajo)
-    if trabajo is None:
-        raise HTTPException(404, MSG_NO_ENCONTRADO)
+    # Solo del usuario: uno ajeno da 404 como los demás recursos del trabajo
+    trabajo = _trabajo_o_404(db, id_trabajo, usuario)
     res = RepositorioResultados(db).del_trabajo(trabajo.id_trabajo)
     if trabajo.estado != COMPLETADO or res is None or not res.ruta_mascara or not res.ruta_roi:
         raise HTTPException(404, MSG_SIN_RESULTADO)
