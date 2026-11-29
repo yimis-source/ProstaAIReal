@@ -108,8 +108,8 @@ Plan de Pruebas v1.0, fase B, sobre la versión de la ampliación. Cada informe 
 | H2 | Humo sobre `e93c02b`: «Acceso» en el menú con la sesión iniciada | Baja | Cerrado | `bcaa058` (`analista/juan-riascos`); verificado en CP-REG-04 |
 | D-01 a D-03 | CP-COM-01: el botón del asistente tapaba «Cargar estudio» y «Tiempo total» a 1280×720; contenido pegado a la izquierda a 1920×1080 | Media y Baja | Cerrados | `9ce5d41` (`disenador/sergio-meneses`); recorrido a 1280×720 sin elementos tapados en CP-REG-04 |
 | D-REN-01 | CP-CAR-01/02: la carga de un estudio bloqueaba la API unos 5 s | Media | Cerrado | Aprobado en la 1818; la carga corre en un hilo (`64cac1c`, `desarrollador/yeison-bolanos`) con `test_carga_no_bloquea.py`; CP-CAR-01 y CP-CAR-02 repetidos y pasan |
-| D-EST-01 | CP-EST-03: trabajo en curso colgado si se cae PostgreSQL | Media | Riesgo residual | Decisión de la 1818; se registra en los riesgos residuales v1.2 |
-| D-EST-02 | CP-EST-02: memoria con 10 subidas grandes simultáneas (sube unos 1,6 GB y se retiene varios minutos) | Baja | Riesgo residual | Decisión de la 1818; se registra en los riesgos residuales v1.2 |
+| D-EST-01 | CP-EST-03: trabajo en curso colgado si se cae PostgreSQL | Media | Riesgo residual | Decisión de la 1818; registrado en los riesgos residuales v1.3 |
+| D-EST-02 | CP-EST-02: memoria con 10 subidas grandes simultáneas (sube unos 1,6 GB y se retiene varios minutos) | Baja | Riesgo residual | Decisión de la 1818; registrado en los riesgos residuales v1.3 |
 | D-SEG-01 a D-SEG-04 | Seguridad: intentos de acceso sin límite, cabeceras de seguridad, `/docs` público en la demostración, avisos de DoS de starlette y python-multipart | Media y Baja | Riesgos residuales | Decisión de la 1818; RT-14 y siguientes se registran en los riesgos residuales v1.2 (al redactar T8 solo constan en el informe de seguridad y en los informes de regresión) |
 | D-SEG-05, D-SEG-06 | Seguridad: 404 en lugar de 405 en métodos no permitidos; enumeración de alias | Baja | Aceptados y documentados (propuesta del informe) | Sin cambio de código |
 
