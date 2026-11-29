@@ -11,6 +11,7 @@
 .asistente-msg-asistente { align-self: flex-start; max-width: 95%; background: var(--fondo); border: 1px solid var(--borde); }
 .asistente-msg-clinico { border-color: #f5c2bd; background: var(--rojo-claro); color: var(--rojo); }
 .asistente-fuente { display: block; margin-top: 6px; font-size: 11px; color: var(--tenue); }
+.asistente-autor { display: block; margin-bottom: 4px; font-size: 11px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--primario); }
 .asistente-sugerencias { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 18px 10px; }
 .asistente-sugerencias button { border: 1px solid var(--borde); background: #fff; color: var(--primario); border-radius: 14px; padding: 4px 10px; font: inherit; font-size: 12px; cursor: pointer; }
 .asistente-form { display: flex; gap: 8px; padding: 12px 18px 16px; border-top: 1px solid var(--borde); }

@@ -5,11 +5,13 @@ import EstadoApi from './EstadoApi.jsx';
 import Logo from './Logo.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 
+// «Acceso» solo sin sesión: con la sesión iniciada no hay nada que hacer ahí
 const ENLACES = [
   ['/', 'Inicio'],
-  ['/acceso', 'Acceso'],
+  ['/acceso', 'Acceso', { soloSinSesion: true }],
   ['/cargar', 'Cargar estudio'],
   ['/estudios', 'Mis estudios'],
+  ['/asistente', 'Asistente'],
 ];
 
 // Marco común: encabezado con navegación, contenido y aviso fijo
@@ -21,7 +23,7 @@ export default function Layout() {
         <NavLink to="/" className="logo-enlace" aria-label="Prosta-AI, ir al inicio"><Logo /></NavLink>
         <nav aria-label="Principal">
           <ul className="menu">
-            {ENLACES.map(([ruta, texto]) => (
+            {ENLACES.filter(([, , opciones]) => !(alias && opciones?.soloSinSesion)).map(([ruta, texto]) => (
               <li key={ruta}>
                 <NavLink to={ruta} end={ruta === '/' || ruta === '/estudios'}>{texto}</NavLink>
               </li>

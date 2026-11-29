@@ -1,10 +1,12 @@
 # Registro de defectos (LOGD) · Prosta-AI
 
-**Versión:** D6.4 · **Fecha:** 27/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
+**Versión:** D7.1 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
 
 Se agrega D-008 (ciclo 4). El 23/11/2026 se agregan al resumen los defectos del ciclo 5 (D-009 y D-010). El 13/11/2026 (PR #50) se corrigió D-006 en el diseño; quedó abierto hasta implementarlo en la interfaz del ciclo 6.
 
 El 24/11/2026 se agregan los defectos del ciclo 6 (D-011 a D-019) y la fase COMP (compilación del frontend). El 25/11/2026 se agregan D-020 a D-022. El 26/11/2026 se agregan D-023 a D-029 (D-024 es del ciclo 7). El 27/11/2026 se agregan D-030 a D-032, se cierra D-006 (verificado en la 1714) y se cierra el resumen del ciclo 6. En la noche del 27/11/2026 se agrega D-033 (ciclo 7), encontrado en la revisión de calidad de la documentación final (1806, `docs/gestion/cierre/revision_calidad_documentacion.md`).
+
+El 29/11/2026 se agregan D-034 a D-054, todos del ciclo 7: D-034 a D-040 son de la ampliación de la noche del 28/11 y la madrugada del 29/11 (RD-36, tareas 1822 a 1826), y D-041 a D-054 son de la fase B del Plan de Pruebas v1.0, decididos por Yimis en la 1818. Se agrega la fase PS. Quedan abiertos 8 defectos (D-047 a D-054) que Yimis aceptó en la 1818 como riesgos residuales (RT-14 a RT-18 de `docs/gestion/cierre/riesgos_residuales.md`, v1.3). La columna «Descripción» da entre paréntesis el ID que cada defecto tiene en su informe de la fase B.
 
 ## Leyenda
 
@@ -35,8 +37,9 @@ El 24/11/2026 se agregan los defectos del ciclo 6 (D-011 a D-019) y la fase COMP
 | PU | Prueba unitaria |
 | INT | Integración |
 | COMP | Compilación / construcción (`npm run build`) |
+| PS | Prueba del sistema (fase B del Plan de Pruebas v1.0: humo, regresión, compatibilidad, rendimiento, carga, estrés y seguridad sobre la versión integrada) |
 
-El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar el de encontrarlo. «—» solo significa que sigue abierto; «— (dentro de …)», que se corrigió dentro de las horas de otra tarea.
+El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar el de encontrarlo. «—» solo significa que sigue abierto (en ese caso la fase removido también es «—» y el commit dice el riesgo residual que lo cubre); «— (dentro de …)», que se corrigió dentro de las horas de otra tarea.
 
 ## Registro
 
@@ -75,6 +78,27 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | D-031 | 27/11 | C6 | 1713 | 80 | IMP | PU | 0,2 h | El visor de CU04 creaba una URL con `URL.createObjectURL` por cada PNG de corte y nunca la liberaba; tras 6 cambios de corte quedaban 12 URLs vivas en vez de 2. Prueba del visor en jsdom. | Sergio (prueba del visor en jsdom) | Sergio | `e146119` |
 | D-032 | 27/11 | C6 | 1715 | 50 | IMP | PU | 0,2 h | El script de RR-01 leía Dice e IoU de `GET /api/trabajos/{id}/resultado`, que todavía no estaba integrado en `desarrollo` (es de la 1713): respondía 404 y el script fallaba con `TypeError`. Ahora, si la ruta no existe, los toma del detalle del estudio comprobando el trabajo. | Fernando (pruebas del script) | Fernando | `10b1645` |
 | D-033 | 27/11 | C7 | 1801 | 10 | DIS | REV | 0,1 h | En `registro_decisiones.md`, la evidencia de RD-06 citaba `fuentes/1.3.2.4b_justificacion_arquitectura_software.md`, una ruta que no existe desde la raíz; el archivo está en `docs/ejecucion/fuentes/`. | Juan (revisión de calidad de la documentación, 1806) | Juan | Commit de la revisión de calidad (1806) |
+| D-034 | 28/11 | C7 | 1824 | 80 | IMP | PU | 0,2 h | `malla_de_mascara()` sumaba a los índices de vóxel solo el origen de la afín (`afin[:3, 3]`): los vértices de la malla del visor 3D no quedaban en mm, porque no se aplicaban el espaciado ni la orientación. Ahora se aplica la afín completa. Lo detectó `backend/tests/api/test_malla.py` (`test_vertices_en_mm_segun_el_espaciado`). | Sergio (prueba `test_malla.py`) | Sergio | `6ce418b` |
+| D-035 | 28/11 | C7 | 1822 | 80 | IMP | PU | 0,2 h | `leer_zip_dicom()` ordenaba los cortes de la serie por el nombre del archivo y no por su posición en el espacio: un .zip con los nombres en otro orden daba un volumen con los cortes revueltos. Ahora GDCM los ordena por `ImagePositionPatient`. | Yimis (prueba `test_ordena_los_cortes_por_posicion`) | Yimis | `a98c9a1` |
+| D-036 | 29/11 | C7 | 1823 | 80 | IMP | PU | 0,2 h | El contexto del asistente (CU06) tomaba el trabajo por su número sin mirar el dueño: con el id de un trabajo ajeno, `POST /api/asistente` respondía 200 con datos de ese trabajo en vez de 404. | Juan (prueba `test_trabajo_ajeno_da_404`) | Juan | `15f68ee` |
+| D-037 | 29/11 | C7 | 1822 | 80 | IMP | PU | 0,2 h | En la carga de DICOM, el límite de 150 MB del estudio (RF-03) sumaba el NIfTI convertido y no el .zip que se subió. Ahora cuenta los bytes subidos (`tamano_subido`). | Yeison (prueba `test_limite_del_estudio_cuenta_el_zip_y_no_el_nifti_convertido`) | Yeison | `4102a4e` |
+| D-038 | 29/11 | C7 | 1822 | 100 | IMP | PU | 0,4 h | Las pruebas de DICOM dejaban el locale del proceso en «C», porque GDCM lo cambia al escribir los tags de las series sintéticas; las pruebas que corrían después leían archivos en ASCII y fallaban. Ahora las pruebas restauran el locale (`_conservar_locale`). | Yeison (al correr la suite con sus pruebas de DICOM) | Yimis | `092010a` |
+| D-039 | 29/11 | C7 | 1825 | 100 | IMP | EJE | 0,2 h | `scripts/arrancar_demo.sh` entraba en `backend/` antes de resolver las rutas: con rutas relativas (datos, pesos, interfaz compilada) la demo no las encontraba y fallaba al arrancar. Ahora las fija como absolutas antes de entrar. | Yimis (al arrancar la demo con rutas relativas) | Yimis | `45c1def` |
+| D-040 | 29/11 | C7 | 1826 | 80 | IMP | PU | 0,1 h | `GET /api/trabajos/{id}/exportar` buscaba el trabajo con `RepositorioTrabajos.obtener`, que no filtra por dueño: cualquier usuario con sesión descargaba el .zip del resultado de otro (fuga de resultados entre usuarios). Ahora usa `_trabajo_o_404`, como resultado, corte y malla. | Yeison (prueba `test_exportar_ajeno_o_inexistente_da_404`) | Yeison | `7894675` |
+| D-041 | 29/11 | C7 | 1818 | 40 | IMP | PS | 0,1 h | (H1 del humo) La API (`/api/salud`) y la interfaz decían `0.6.0` en la versión del ciclo 7. Ahora dicen `0.7.0`; verificado en CP-REG-04 sobre `fc70c4d`. | Fernando (humo CP-REG-04, 1810, `reports/pruebas/humo_2026-11-29.md`) | Yeison | `2a6d220` |
+| D-042 | 29/11 | C7 | 1818 | 80 | IMP | PS | 0,1 h | (H2 del humo) Con la sesión iniciada, el menú seguía mostrando «Acceso». Ahora el enlace solo aparece sin sesión; verificado en CP-REG-04. | Fernando (humo CP-REG-04, 1810) | Juan | `bcaa058` |
+| D-043 | 29/11 | C7 | 1818 | 50 | IMP | PS | 0,2 h | (D-01 de compatibilidad, media) A 1280×720, en Chromium y Firefox, el botón flotante del asistente tapaba la mitad inferior de «Cargar estudio»: al pulsar el centro se abría el asistente. Verificado en la regresión con el recorrido a 1280×720 sin elementos tapados. | Sergio (CP-COM-01, 1813, `reports/compatibilidad/compatibilidad_2026-11-29.md`) | Sergio | `9ce5d41` |
+| D-044 | 29/11 | C7 | 1818 | 50 | IMP | PS | — (dentro de la corrección de D-043) | (D-02 de compatibilidad, baja) A 1280×720 el mismo botón flotante tapaba el valor de «Tiempo total» en el panel «¿Qué estoy viendo?» de la ROI. | Sergio (CP-COM-01, 1813) | Sergio | `9ce5d41` |
+| D-045 | 29/11 | C7 | 1818 | 50 | IMP | PS | — (dentro de la corrección de D-043) | (D-03 de compatibilidad, baja) A 1920×1080 el contenido (`main`, `max-width: 1280px`) quedaba pegado a la izquierda y no centrado. | Sergio (CP-COM-01, 1813) | Sergio | `9ce5d41` |
+| D-046 | 29/11 | C7 | 1818 | 90 | IMP | PS | 0,5 h | (D-REN-01, media) Mientras la API recibía la carga de un estudio, dejaba de responder a todas las demás peticiones unos 5,5 s (un sondeo de `/api/salud` esperó 5522 ms), porque la limpieza, la compresión y el guardado corrían en el bucle de eventos. CP-CAR-01 y CP-CAR-02 no pasaban (p95 de la consulta de estado de 5,8 s y 6,1 s, criterio ≤ 1 s). Ahora la carga corre en un hilo (prueba `test_carga_no_bloquea.py`). Verificado en la segunda corrida sobre `c51cfc6`: p95 de 23 ms en ambos casos y espera máxima de `/api/salud` de 1,7 ms. | Fernando (CP-CAR-01 y CP-CAR-02, 1815, `reports/rendimiento/carga_2026-11-29.md`) | Yeison | `64cac1c` |
+| D-047 | 29/11 | C7 | 1818 | 80 | DIS | — | — | (D-SEG-01, media) Sin límite de intentos de acceso: 20 ingresos fallidos seguidos sin bloqueo ni retardo (CP-SEG-10 no aprobado). | Juan (CP-SEG-10, 1812, `reports/seguridad/seguridad_2026-11-29.md`) | — | Abierto: riesgo residual RT-14, aceptado por Yimis en la 1818 |
+| D-048 | 29/11 | C7 | 1818 | 30 | IMP | — | — | (D-SEG-04, media) starlette 0.41.3 y python-multipart 0.0.20 tienen avisos de DoS que se alcanzan desde la API (`FileResponse` con `Range`, formularios y multipart sin límites; CP-SEG-09). | Juan (CP-SEG-09, 1812, pip-audit) | — | Abierto: riesgo residual RT-15, aceptado por Yimis en la 1818 |
+| D-049 | 29/11 | C7 | 1818 | 90 | IMP | — | — | (D-SEG-02, baja) La interfaz y la API no envían `Content-Security-Policy`, `X-Frame-Options`/`frame-ancestors`, `X-Content-Type-Options: nosniff` ni `Referrer-Policy` (ZAP, CP-SEG-08). | Juan (CP-SEG-08, 1812, OWASP ZAP) | — | Abierto: riesgo residual RT-18, aceptado por Yimis en la 1818 |
+| D-050 | 29/11 | C7 | 1818 | 90 | IMP | — | — | (D-SEG-03, baja) `/docs`, `/redoc` y `/openapi.json` quedan públicos en la demo, y `/docs` carga Swagger UI desde un CDN. | Juan (CP-SEG-08, 1812) | — | Abierto: riesgo residual RT-18, aceptado por Yimis en la 1818 |
+| D-051 | 29/11 | C7 | 1818 | 80 | IMP | — | — | (D-SEG-05, baja) Un método no permitido sobre una ruta de la API (`PUT /api/salud`) da 404 en vez de 405 cuando la interfaz está montada en `/`. Es cosmético. | Juan (CP-SEG-08, 1812) | — | Abierto: riesgo residual RT-18, aceptado por Yimis en la 1818 |
+| D-052 | 29/11 | C7 | 1818 | 80 | DIS | — | — | (D-SEG-06, baja) Se pueden enumerar alias con `/api/acceso/verificar` y con la respuesta distinta de `/api/acceso` para un alias que no existe. Es así por diseño de CU01 (primer acceso con confirmación). | Juan (CP-SEG-10, 1812) | — | Abierto: riesgo residual RT-14, aceptado por Yimis en la 1818 |
+| D-053 | 29/11 | C7 | 1818 | 80 | IMP | — | — | (D-EST-01, media) Si PostgreSQL se cae mientras un trabajo está en curso, el trabajo queda `en proceso` hasta reiniciar la API: `_fallar` también falla con `OperationalError`, no se marca como fallido y el estudio no se puede volver a procesar (CP-EST-03, trabajo 227). | Fernando (CP-EST-03, 1816, `reports/rendimiento/estres_2026-11-29.md`) | — | Abierto: riesgo residual RT-16, aceptado por Yimis en la 1818 |
+| D-054 | 29/11 | C7 | 1818 | 90 | IMP | — | — | (D-EST-02, baja) 10 subidas grandes rechazadas a la vez suben la memoria de uvicorn en unos 1,6 GB (a 2,9 GB), que se retienen varios minutos (CP-EST-02). Todas se rechazan bien. | Fernando (CP-EST-02, 1816) | — | Abierto: riesgo residual RT-17, aceptado por Yimis en la 1818 |
 
 ## Resumen por ciclo
 
@@ -87,21 +111,24 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | C4 | 1 | IMP 1 | PU 1 | 50: 1 | 0,5 h | 0 de 1 (0 %) |
 | C5 | 2 | IMP 2 | PU 1, EJE 1 | 80: 2 | 0,2 h (D-010 dentro de 1602) | 0 de 2 (0 %) |
 | C6 | 21 | IMP 16, DIS 3, REQ 2 | PU 11, REV 6, INT 2, EJE 1, COMP 1 | 80: 9, 50: 4, 10: 3, 20: 1, 40: 1, 60: 1, 70: 1, 100: 1 | 5,9 h | 6 de 21 (29 %) |
-| C7 (al 27/11) | 2 | DIS 2 | REV 2 | 10: 2 | 0,2 h | 2 de 2 (100 %) |
-| **Acumulado** | 33 | | | | 11,8 h | 12 de 33 (36 %) |
+| C7 (al 29/11, con la ampliación y la fase B) | 23 | IMP 19, DIS 4 | PU 6, PS 6, REV 2, EJE 1; 8 abiertos | 80: 10, 90: 4, 50: 3, 10: 2, 100: 2, 30: 1, 40: 1 | 2,6 h | 2 de 23 (9 %) |
+| **Acumulado** | 54 | | | | 14,2 h | 12 de 54 (22 %) |
 
 **Defectos por fase (acumulado):**
 
 | Fase | Inyectados | Removidos |
 |---|---:|---:|
 | REQ | 3 | 0 |
-| DIS | 7 | 0 |
-| IMP | 23 | 0 |
+| DIS | 9 | 0 |
+| IMP | 42 | 0 |
 | REV | 0 | 12 |
-| EJE | 0 | 2 |
-| PU | 0 | 16 |
+| EJE | 0 | 3 |
+| PU | 0 | 22 |
 | COMP | 0 | 1 |
 | INT | 0 | 2 |
+| PS | 0 | 6 |
+| Sin remover (abiertos) | — | 8 |
+| **Total** | **54** | **54** |
 
 **Defectos por tipo (acumulado):**
 
@@ -109,12 +136,16 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 |---|---:|
 | 10 Documentación | 7 |
 | 20 Sintaxis | 1 |
-| 40 Asignación | 1 |
-| 50 Interfaz | 6 |
+| 30 Construcción / paquetes | 1 |
+| 40 Asignación | 2 |
+| 50 Interfaz | 9 |
 | 60 Chequeo | 2 |
 | 70 Datos | 1 |
-| 80 Función | 14 |
-| 100 Entorno | 1 |
+| 80 Función | 24 |
+| 90 Sistema | 4 |
+| 100 Entorno | 3 |
+| **Total** | **54** |
 
 Rendimiento de revisión = defectos encontrados en revisión (REV) / defectos totales del ciclo. D-006 cuenta como encontrado en REV (revisión del PR #17); se corrigió en el diseño (PR #50) y en la implementación (1710), y quedó cerrado el 27/11/2026 tras verificarlo en la 1714. Su tiempo de corrección va dentro de esas tareas, así que no suma al tiempo de C2.
 
+En el ciclo 7, el rendimiento de revisión baja a 9 % porque casi todos los defectos de la ampliación se encontraron en las pruebas unitarias de la propia tarea (6) o en la fase B (6 corregidos y 8 abiertos). El tiempo de C7 suma solo los defectos corregidos con tiempo propio; D-044 y D-045 van dentro de D-043. Los 8 abiertos (D-047 a D-054) no suman tiempo: Yimis decidió en la 1818 corregir solo lo crítico, lo alto o lo que impide la demostración (RD-37), y los demás quedan como riesgos residuales.

@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { obtenerEstudio } from '../api/cliente.js';
-import { MAX_PREGUNTA, preguntarAsistente } from '../api/asistente.js';
+import { MAX_PREGUNTA } from '../api/asistente.js';
 import { AVISO_EXPERIMENTAL } from '../constantes.js';
 import ErrorApi from './ErrorApi.jsx';
+import MensajeAsistente from './MensajeAsistente.jsx';
+import useAsistente from './useAsistente.js';
 import './Asistente.css';
-
-const SUGERENCIAS_INICIALES = ['¿Qué hago aquí?', '¿Cómo funciona la aplicación?', '¿Qué significan Dice e IoU?'];
 
 // Pantalla actual según la ruta (contrato 4.11) y, en estado y ROI, el id del estudio
 function pantallaDe(ruta) {
@@ -30,39 +30,22 @@ async function ultimoTrabajo(idEstudio) {
 
 // CU06 (RF-20 a RF-22): panel lateral «¿Necesitas ayuda?». Solo orienta: no cambia datos y todo lo
 // que responde queda en el historial para que el usuario lo revise. El aviso está siempre visible.
+// En /asistente no se muestra: esa pantalla ya es la conversación completa.
 export default function Asistente() {
   const { pathname } = useLocation();
   const [abierto, setAbierto] = useState(false);
-  const [historial, setHistorial] = useState([]);
-  const [sugerencias, setSugerencias] = useState(SUGERENCIAS_INICIALES);
   const [texto, setTexto] = useState('');
-  const [enviando, setEnviando] = useState(false);
-  const [error, setError] = useState(null);
   const finRef = useRef(null);
+  const { historial, sugerencias, enviando, error, enviar } = useAsistente(async () => {
+    const { pantalla, idEstudio } = pantallaDe(pathname);
+    return { pantalla, idTrabajo: await ultimoTrabajo(idEstudio) };
+  });
 
   useEffect(() => {
     finRef.current?.scrollIntoView?.({ block: 'end' });
   }, [historial, abierto]);
 
-  async function enviar(pregunta) {
-    const limpia = pregunta.trim();
-    if (!limpia || enviando) return;
-    setEnviando(true);
-    setError(null);
-    setTexto('');
-    setHistorial((h) => [...h, { de: 'usuario', texto: limpia }]);
-    try {
-      const { pantalla, idEstudio } = pantallaDe(pathname);
-      const idTrabajo = await ultimoTrabajo(idEstudio);
-      const r = await preguntarAsistente(limpia, { pantalla, idTrabajo });
-      setHistorial((h) => [...h, { de: 'asistente', texto: r.respuesta, tema: r.tema, fuente: r.fuente }]);
-      if (r.sugerencias?.length) setSugerencias(r.sugerencias);
-    } catch (e) {
-      setError(e);
-    } finally {
-      setEnviando(false);
-    }
-  }
+  if (pathname === '/asistente') return null;
 
   if (!abierto) {
     return (
@@ -91,19 +74,7 @@ export default function Asistente() {
           <p className="nota">Pregúntame cómo usar esta pantalla, cómo cargar o procesar un estudio, o qué significan Dice e IoU.</p>
         )}
         {historial.map((m, i) => (
-          <div
-            key={i}
-            className={`asistente-msg asistente-msg-${m.de}${m.tema === 'clinico' ? ' asistente-msg-clinico' : ''}`}
-          >
-            {m.texto}
-            {m.de === 'asistente' && (
-              <span className="asistente-fuente">
-                {m.fuente === 'llm'
-                  ? 'Redactada por un modelo local a partir de la guía de uso: revísala en la pantalla.'
-                  : 'Respuesta de la guía de uso de Prosta-AI.'}
-              </span>
-            )}
-          </div>
+          <MensajeAsistente key={i} mensaje={m} />
         ))}
         {enviando && <p className="nota" role="status">Un momento…</p>}
         <div ref={finRef} />
@@ -120,6 +91,8 @@ export default function Asistente() {
         className="asistente-form"
         onSubmit={(e) => {
           e.preventDefault();
+          if (enviando || !texto.trim()) return;
+          setTexto('');
           enviar(texto);
         }}
       >

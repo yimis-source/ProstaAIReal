@@ -328,6 +328,24 @@ TEMAS: tuple[Tema, ...] = (
         ),
         relacionados=("metricas", "roi_que_es"),
     ),
+    Tema(
+        id="asistente",
+        sugerencia="¿Qué puede hacer este asistente?",
+        frases=("que puede hacer este asistente", "que puede hacer el asistente", "que hace el asistente",
+                "que no hace el asistente", "que no puede hacer el asistente", "alcance del asistente",
+                "limites del asistente", "el asistente toma decisiones", "el asistente cambia mis datos",
+                "de donde salen las respuestas del asistente", "puedo confiar en el asistente"),
+        respuesta=(
+            "Este asistente orienta sobre el uso de Prosta-AI: qué hace cada pantalla, cómo cargar y "
+            "procesar un estudio, cómo leer las etapas y qué significan Dice e IoU como medidas de "
+            "solapamiento. Si abres la conversación desde un trabajo, usa su estado y sus métricas.\n"
+            "Lo que no hace: no responde preguntas clínicas (las rechaza), no opina sobre las imágenes "
+            "ni sobre la ROI, no toma decisiones por ti y no cambia ni borra tus datos.\n"
+            "Sus respuestas salen de una guía escrita por el equipo (o de un modelo local que parte de "
+            "ella) y pueden tener errores: compruébalas en la pantalla."
+        ),
+        relacionados=("flujo", "limitaciones", "privacidad"),
+    ),
 )
 
 POR_ID: dict[str, Tema] = {t.id: t for t in TEMAS}
@@ -340,6 +358,7 @@ PANTALLAS: dict[str, tuple[str, str]] = {
     "estudios": ("Mis estudios", "mis_estudios"),
     "estado": ("Estado del procesamiento", "procesar"),
     "roi": ("Región de interés (ROI)", "ver_roi"),
+    "asistente": ("Asistente", "asistente"),
 }
 
 SUGERENCIAS_BASE = ("flujo", "cargar", "metricas")

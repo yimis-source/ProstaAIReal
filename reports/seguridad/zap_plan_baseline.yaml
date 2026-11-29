@@ -1,0 +1,33 @@
+env:
+  contexts:
+    - name: prosta-demo
+      urls: ["http://127.0.0.1:7872"]
+      includePaths: ["http://127.0.0.1:7872.*"]
+  parameters:
+    failOnError: false
+    progressToStdout: true
+jobs:
+  - type: openapi
+    parameters:
+      apiUrl: http://127.0.0.1:7872/openapi.json
+      targetUrl: http://127.0.0.1:7872
+      context: prosta-demo
+  - type: spider
+    parameters:
+      context: prosta-demo
+      url: http://127.0.0.1:7872/
+      maxDuration: 2
+  - type: passiveScan-wait
+    parameters:
+      maxDuration: 3
+  - type: report
+    parameters:
+      template: traditional-md
+      reportDir: <carpeta_salida>
+      reportFile: zap_baseline_2026-11-29.md
+      reportTitle: "Prosta-AI demo - ZAP baseline (pasivo)"
+  - type: report
+    parameters:
+      template: traditional-json
+      reportDir: <carpeta_salida>
+      reportFile: zap_baseline_2026-11-29.json

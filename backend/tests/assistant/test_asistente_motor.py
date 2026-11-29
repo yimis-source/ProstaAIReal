@@ -34,6 +34,10 @@ ETAPAS_OK = (("control de calidad", "completado"), ("preparación", "completado"
     ("no hay conexión con la API", "mensajes_api"),
     ("¿quién puede ver mis estudios?", "privacidad"),
     ("¿puedo confiar en la ROI?", "limitaciones"),
+    ("¿Qué puede hacer este asistente?", "asistente"),
+    ("¿qué no hace el asistente?", "asistente"),
+    ("¿el asistente toma decisiones por mí?", "asistente"),
+    ("¿qué puedes hacer?", "saludo"),
 ])
 def test_temas_principales(pregunta, tema):
     r = responder(pregunta)
