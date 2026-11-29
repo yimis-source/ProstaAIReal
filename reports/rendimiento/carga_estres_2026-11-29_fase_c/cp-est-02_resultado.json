@@ -1,0 +1,54 @@
+{
+ "tamanos": {
+  "grande_mb": 60.0,
+  "bomba_gz_mb": 0.95,
+  "bomba_descomprimida_mb": 219
+ },
+ "rss_antes_mb": 1327,
+ "inventario_antes": [
+  515,
+  792
+ ],
+ "tmp_antes": 57,
+ "60MB": {
+  "respuestas": [
+   "422 El archivo supera el máximo de 50 MB."
+  ],
+  "n": 10,
+  "segundos": 0.55,
+  "sondeo": {
+   "n": 7,
+   "ok": 7,
+   "p50_ms": 3.6,
+   "p95_ms": 12.3,
+   "max_ms": 18.2
+  },
+  "rss_despues_mb": 1347
+ },
+ "descomprime_219MB": {
+  "respuestas": [
+   "422 El archivo descomprimido es demasiado grande."
+  ],
+  "n": 10,
+  "segundos": 1.07,
+  "sondeo": {
+   "n": 5,
+   "ok": 5,
+   "p50_ms": 5.8,
+   "p95_ms": 6.4,
+   "max_ms": 813.0
+  },
+  "rss_despues_mb": 2881
+ },
+ "inventario_despues": [
+  515,
+  792
+ ],
+ "tmp_despues": 57,
+ "historial_cuenta": 0,
+ "salud": {
+  "estado": "ok",
+  "version": "0.7.0"
+ },
+ "rss_1min_despues_mb": 2881
+}
