@@ -1,6 +1,6 @@
 # Registro de defectos (LOGD) · Prosta-AI
 
-**Versión:** D7.2 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
+**Versión:** D7.3 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
 
 Se agrega D-008 (ciclo 4). El 23/11/2026 se agregan al resumen los defectos del ciclo 5 (D-009 y D-010). El 13/11/2026 (PR #50) se corrigió D-006 en el diseño; quedó abierto hasta implementarlo en la interfaz del ciclo 6.
 
@@ -108,6 +108,7 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | D-059 | 29/11 | C7 | 1817 | 50 | DIS | PS | — (dentro de D-058) | (HE-03) Con el estudio completado, el indicador de pasos seguía en «Procesar» y «Ver resultado» era un botón secundario bajo el pliegue. Ahora marca «Visualizar» y «Ver resultado» es el botón principal. | Sergio y Juan (heurística, 1817) | Sergio | `857b6d4` |
 | D-060 | 29/11 | C7 | 1817 | 10 | IMP | PS | — (dentro de D-058) | (HE-05) «Mis estudios» vacío decía «Solo archivos NIfTI», pero la carga también acepta DICOM en `.zip`. | Sergio y Juan (heurística, 1817) | Sergio | `857b6d4` |
 | D-061 | 29/11 | C7 | C3 | 60 | IMP | PS | 0,2 h | Sin los NIfTI convertidos de PROMISE12, `scripts/verificar_fuga.py` informaba «0 casos compartidos» como si hubiera comparado. Ahora escribe «No se comparó» con las cantidades (CP-REG-02). | Fernando (CP-REG-02, C3, `reports/pruebas/regresion_2026-11-29_fase_c.md`) | Fernando | `2281492` |
+| D-062 | 29/11 | C7 | 1818 | 50 | IMP | PS | 0,1 h | Con el acceso fuera del marco, el indicador de la API pedía `/api/salud` justo al entrar; si la página se recargaba en ese instante, WebKit registraba la petición cancelada como error de consola («due to access control checks») y el recorrido fallaba en «Sin errores en la consola». La consulta ahora sale un momento después de montar y se cancela si se sale antes. | Yimis (humo de cierre sobre `desarrollo`, WebKit 27.2) | Yimis | rama `lider/yimis-buenaventura` |
 
 ## Resumen por ciclo
 
@@ -120,8 +121,8 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | C4 | 1 | IMP 1 | PU 1 | 50: 1 | 0,5 h | 0 de 1 (0 %) |
 | C5 | 2 | IMP 2 | PU 1, EJE 1 | 80: 2 | 0,2 h (D-010 dentro de 1602) | 0 de 2 (0 %) |
 | C6 | 21 | IMP 16, DIS 3, REQ 2 | PU 11, REV 6, INT 2, EJE 1, COMP 1 | 80: 9, 50: 4, 10: 3, 20: 1, 40: 1, 60: 1, 70: 1, 100: 1 | 5,9 h | 6 de 21 (29 %) |
-| C7 (al 29/11, con la ampliación y las fases B y C) | 30 | IMP 24, DIS 6 | PS 12, PU 6, REV 2, EJE 1; 9 abiertos | 80: 10, 50: 6, 90: 5, 10: 3, 60: 2, 100: 2, 30: 1, 40: 1 | 3,5 h | 2 de 30 (7 %) |
-| **Acumulado** | 61 | | | | 15,1 h | 12 de 61 (20 %) |
+| C7 (al 29/11, con la ampliación y las fases B y C) | 31 | IMP 25, DIS 6 | PS 13, PU 6, REV 2, EJE 1; 9 abiertos | 80: 10, 50: 7, 90: 5, 10: 3, 60: 2, 100: 2, 30: 1, 40: 1 | 3,6 h | 2 de 31 (6 %) |
+| **Acumulado** | 62 | | | | 15,2 h | 12 de 62 (19 %) |
 
 **Defectos por fase (acumulado):**
 
@@ -129,15 +130,15 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 |---|---:|---:|
 | REQ | 3 | 0 |
 | DIS | 11 | 0 |
-| IMP | 47 | 0 |
+| IMP | 48 | 0 |
 | REV | 0 | 12 |
 | EJE | 0 | 3 |
 | PU | 0 | 22 |
 | COMP | 0 | 1 |
 | INT | 0 | 2 |
-| PS | 0 | 12 |
+| PS | 0 | 13 |
 | Sin remover (abiertos) | — | 9 |
-| **Total** | **61** | **61** |
+| **Total** | **62** | **62** |
 
 **Defectos por tipo (acumulado):**
 
@@ -147,16 +148,18 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | 20 Sintaxis | 1 |
 | 30 Construcción / paquetes | 1 |
 | 40 Asignación | 2 |
-| 50 Interfaz | 12 |
+| 50 Interfaz | 13 |
 | 60 Chequeo | 4 |
 | 70 Datos | 1 |
 | 80 Función | 24 |
 | 90 Sistema | 5 |
 | 100 Entorno | 3 |
-| **Total** | **61** |
+| **Total** | **62** |
 
 Rendimiento de revisión = defectos encontrados en revisión (REV) / defectos totales del ciclo. D-006 cuenta como encontrado en REV (revisión del PR #17); se corrigió en el diseño (PR #50) y en la implementación (1710), y quedó cerrado el 27/11/2026 tras verificarlo en la 1714. Su tiempo de corrección va dentro de esas tareas, así que no suma al tiempo de C2.
 
 En el ciclo 7, el rendimiento de revisión baja a 7 % porque casi todos los defectos de la ampliación se encontraron en las pruebas unitarias de la propia tarea (6) o en la fase B (6 corregidos y 8 abiertos). El tiempo de C7 suma solo los defectos corregidos con tiempo propio; D-044 y D-045 van dentro de D-043. Los 8 abiertos (D-047 a D-054) no suman tiempo: Yimis decidió en la 1818 corregir solo lo crítico, lo alto o lo que impide la demostración (RD-37), y los demás quedan como riesgos residuales.
 
 En la fase C (D-055 a D-061) todos los defectos salieron de las pruebas del sistema: 2 están en herramientas de prueba (el generador de `.zip` y `verificar_fuga.py`), 4 en la interfaz y 1 es la memoria retenida de uvicorn. El tiempo suma D-055, D-056, D-058 y D-061 (0,9 h); D-059 y D-060 van dentro de D-058, y D-057 queda abierto (RT-17, RD-41).
+
+D-062 se encontró en el humo de cierre de la versión 0.7.1 sobre `desarrollo`, después de integrar el rediseño de la interfaz; se corrigió antes de la etiqueta `v0.7.1`.

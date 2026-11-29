@@ -7,11 +7,16 @@ export default function EstadoApi() {
 
   useEffect(() => {
     let activo = true;
-    consultarSalud()
-      .then((d) => activo && setEstado({ tipo: 'ok', texto: `API disponible · v${d.version}` }))
-      .catch((e) => activo && setEstado({ tipo: 'error', texto: `API sin respuesta: ${e.message}` }));
+    // La consulta no es urgente: sale un momento después de montar. Si la página se recarga o se sale de ella
+    // antes, no se envía, y WebKit no registra la petición cancelada como error de consola (D-062).
+    const espera = setTimeout(() => {
+      consultarSalud()
+        .then((d) => activo && setEstado({ tipo: 'ok', texto: `API disponible · v${d.version}` }))
+        .catch((e) => activo && setEstado({ tipo: 'error', texto: `API sin respuesta: ${e.message}` }));
+    }, 600);
     return () => {
       activo = false;
+      clearTimeout(espera);
     };
   }, []);
 
