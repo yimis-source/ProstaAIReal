@@ -71,7 +71,8 @@ La respuesta del Propietario al informe del 24/11 (`docs/gestion/replanificacion
 |---|---:|
 | Requisitos, datos y modelo (ciclos 1 a 5) | 19 (RD-01 a RD-19) |
 | Replanificación y aplicación web (ciclos 6 y 7) | 20 (RD-20 a RD-39) |
-| **Total** | **39** |
+| Fase C del Plan de Pruebas (29/11, después del cierre) | 3 (RD-40 a RD-42) |
+| **Total** | **42** |
 
 Versión 1.1 (27/11/2026): se agregan la decisión sobre DICOM (RD-34) y la replanificación del ciclo 7 (RD-35), se completa la ruta de la fuente de RD-06 y las horas del punto de decisión se escriben sin hora exacta (revisión de calidad de la documentación, `revision_calidad_documentacion.md`).
 
