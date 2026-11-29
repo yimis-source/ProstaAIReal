@@ -1,12 +1,14 @@
 # Registro de defectos (LOGD) · Prosta-AI
 
-**Versión:** D7.1 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
+**Versión:** D7.3 · **Fecha:** 29/11/2026 · **Autor:** Juan David Riascos Erazo (Gerente de calidad y proceso) · TSP adaptado (ver `docs/gestion/metodologia_tsp.md`)
 
 Se agrega D-008 (ciclo 4). El 23/11/2026 se agregan al resumen los defectos del ciclo 5 (D-009 y D-010). El 13/11/2026 (PR #50) se corrigió D-006 en el diseño; quedó abierto hasta implementarlo en la interfaz del ciclo 6.
 
 El 24/11/2026 se agregan los defectos del ciclo 6 (D-011 a D-019) y la fase COMP (compilación del frontend). El 25/11/2026 se agregan D-020 a D-022. El 26/11/2026 se agregan D-023 a D-029 (D-024 es del ciclo 7). El 27/11/2026 se agregan D-030 a D-032, se cierra D-006 (verificado en la 1714) y se cierra el resumen del ciclo 6. En la noche del 27/11/2026 se agrega D-033 (ciclo 7), encontrado en la revisión de calidad de la documentación final (1806, `docs/gestion/cierre/revision_calidad_documentacion.md`).
 
 El 29/11/2026 se agregan D-034 a D-054, todos del ciclo 7: D-034 a D-040 son de la ampliación de la noche del 28/11 y la madrugada del 29/11 (RD-36, tareas 1822 a 1826), y D-041 a D-054 son de la fase B del Plan de Pruebas v1.0, decididos por Yimis en la 1818. Se agrega la fase PS. Quedan abiertos 8 defectos (D-047 a D-054) que Yimis aceptó en la 1818 como riesgos residuales (RT-14 a RT-18 de `docs/gestion/cierre/riesgos_residuales.md`, v1.3). La columna «Descripción» da entre paréntesis el ID que cada defecto tiene en su informe de la fase B.
+
+También el 29/11/2026, después del cierre del ciclo 7, se agregan D-055 a D-061, de la fase C del Plan de Pruebas v1.2 (RD-40): repetición sobre la versión final, CP-REG-02, Edge, WebKit, PostgreSQL 16 y la evaluación heurística de RU-01. Se corrigen 6 el mismo día (con la versión 0.7.1) y D-057 queda abierto, aceptado por Yimis como riesgo residual en RT-17 (RD-41). En la columna «Tarea», C2, C3 y C4 son las tareas de la fase C del plan.
 
 ## Leyenda
 
@@ -37,7 +39,7 @@ El 29/11/2026 se agregan D-034 a D-054, todos del ciclo 7: D-034 a D-040 son de 
 | PU | Prueba unitaria |
 | INT | Integración |
 | COMP | Compilación / construcción (`npm run build`) |
-| PS | Prueba del sistema (fase B del Plan de Pruebas v1.0: humo, regresión, compatibilidad, rendimiento, carga, estrés y seguridad sobre la versión integrada) |
+| PS | Prueba del sistema (fases B y C del Plan de Pruebas: humo, regresión, compatibilidad, rendimiento, carga, estrés, seguridad y evaluación heurística sobre la versión integrada) |
 
 El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar el de encontrarlo. «—» solo significa que sigue abierto (en ese caso la fase removido también es «—» y el commit dice el riesgo residual que lo cubre); «— (dentro de …)», que se corrigió dentro de las horas de otra tarea.
 
@@ -99,6 +101,14 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | D-052 | 29/11 | C7 | 1818 | 80 | DIS | — | — | (D-SEG-06, baja) Se pueden enumerar alias con `/api/acceso/verificar` y con la respuesta distinta de `/api/acceso` para un alias que no existe. Es así por diseño de CU01 (primer acceso con confirmación). | Juan (CP-SEG-10, 1812) | — | Abierto: riesgo residual RT-14, aceptado por Yimis en la 1818 |
 | D-053 | 29/11 | C7 | 1818 | 80 | IMP | — | — | (D-EST-01, media) Si PostgreSQL se cae mientras un trabajo está en curso, el trabajo queda `en proceso` hasta reiniciar la API: `_fallar` también falla con `OperationalError`, no se marca como fallido y el estudio no se puede volver a procesar (CP-EST-03, trabajo 227). | Fernando (CP-EST-03, 1816, `reports/rendimiento/estres_2026-11-29.md`) | — | Abierto: riesgo residual RT-16, aceptado por Yimis en la 1818 |
 | D-054 | 29/11 | C7 | 1818 | 90 | IMP | — | — | (D-EST-02, baja) 10 subidas grandes rechazadas a la vez suben la memoria de uvicorn en unos 1,6 GB (a 2,9 GB), que se retienen varios minutos (CP-EST-02). Todas se rechazan bien. | Fernando (CP-EST-02, 1816) | — | Abierto: riesgo residual RT-17, aceptado por Yimis en la 1818 |
+| D-055 | 29/11 | C7 | C2 | 60 | IMP | PS | 0,2 h | El generador de `.zip` de prueba (`reports/seguridad/generar_zips_dicom_prueba.py`) no creaba rutas absolutas: `ZipFile.write` quita la «/» inicial y el «.zip absoluto» salía con rutas relativas seguras, así que la API lo aceptaba con razón. Con `ZipInfo` y la ruta `/tmp/…` de verdad, la API responde 422 (CP-SEG-06). | Juan (CP-SEG-06, C2, `reports/seguridad/seguridad_2026-11-29_fase_c.md`) | Juan | `529a6a7` |
+| D-056 | 29/11 | C7 | C4 | 50 | IMP | PS | 0,2 h | La aplicación no tenía ícono: Edge pide `/favicon.ico`, la API responde 404 y la consola registra el error (CP-COM-02 fallaba en «Sin errores en la consola»). Se agregó `favicon.svg` con su `<link rel="icon">`; verificado en los 4 navegadores. | Sergio (CP-COM-02, C4, `reports/compatibilidad/compatibilidad_2026-11-29_fase_c.md`) | Sergio | `130ff67` |
+| D-057 | 29/11 | C7 | C3 | 90 | IMP | — | — | (baja) Después de la carga de estrés, uvicorn retiene unos 320 a 385 MB que no devuelve en reposo: 1363 a 1425 MB frente a la línea base de 1040 MB (CP-EST-04 no cumple el ±10 % de memoria). Lejos del límite de 4 GB; la API sigue respondiendo y el humo pasa. | Fernando (CP-EST-04, C3, `reports/rendimiento/carga_estres_2026-11-29_fase_c.md`) | — | Abierto: riesgo residual RT-17 (ampliado), aceptado por Yimis (RD-41) |
+| D-058 | 29/11 | C7 | 1817 | 50 | DIS | PS | 0,3 h | (HE-01 y HE-02 de la heurística) A 1366×768 el botón flotante «¿Necesitas ayuda?» tapaba contenido: «Cargar estudio» antes de desplazar la página y texto del panel de la ROI. El recorrido automático no lo veía porque baja hasta el final antes de pulsar. Ahora el botón va en la franja del aviso fijo, a su derecha. | Sergio y Juan (evaluación heurística, 1817, `reports/usabilidad/evaluacion_heuristica_2026-11-29.md`) | Sergio | `857b6d4` |
+| D-059 | 29/11 | C7 | 1817 | 50 | DIS | PS | — (dentro de D-058) | (HE-03) Con el estudio completado, el indicador de pasos seguía en «Procesar» y «Ver resultado» era un botón secundario bajo el pliegue. Ahora marca «Visualizar» y «Ver resultado» es el botón principal. | Sergio y Juan (heurística, 1817) | Sergio | `857b6d4` |
+| D-060 | 29/11 | C7 | 1817 | 10 | IMP | PS | — (dentro de D-058) | (HE-05) «Mis estudios» vacío decía «Solo archivos NIfTI», pero la carga también acepta DICOM en `.zip`. | Sergio y Juan (heurística, 1817) | Sergio | `857b6d4` |
+| D-061 | 29/11 | C7 | C3 | 60 | IMP | PS | 0,2 h | Sin los NIfTI convertidos de PROMISE12, `scripts/verificar_fuga.py` informaba «0 casos compartidos» como si hubiera comparado. Ahora escribe «No se comparó» con las cantidades (CP-REG-02). | Fernando (CP-REG-02, C3, `reports/pruebas/regresion_2026-11-29_fase_c.md`) | Fernando | `2281492` |
+| D-062 | 29/11 | C7 | 1818 | 50 | IMP | PS | 0,1 h | Con el acceso fuera del marco, el indicador de la API pedía `/api/salud` justo al entrar; si la página se recargaba en ese instante, WebKit registraba la petición cancelada como error de consola («due to access control checks») y el recorrido fallaba en «Sin errores en la consola». La consulta ahora sale un momento después de montar y se cancela si se sale antes. | Yimis (humo de cierre sobre `desarrollo`, WebKit 27.2) | Yimis | rama `lider/yimis-buenaventura` |
 
 ## Resumen por ciclo
 
@@ -111,41 +121,45 @@ El tiempo de corrección es el tiempo que costó arreglarlo (horas), sin contar 
 | C4 | 1 | IMP 1 | PU 1 | 50: 1 | 0,5 h | 0 de 1 (0 %) |
 | C5 | 2 | IMP 2 | PU 1, EJE 1 | 80: 2 | 0,2 h (D-010 dentro de 1602) | 0 de 2 (0 %) |
 | C6 | 21 | IMP 16, DIS 3, REQ 2 | PU 11, REV 6, INT 2, EJE 1, COMP 1 | 80: 9, 50: 4, 10: 3, 20: 1, 40: 1, 60: 1, 70: 1, 100: 1 | 5,9 h | 6 de 21 (29 %) |
-| C7 (al 29/11, con la ampliación y la fase B) | 23 | IMP 19, DIS 4 | PU 6, PS 6, REV 2, EJE 1; 8 abiertos | 80: 10, 90: 4, 50: 3, 10: 2, 100: 2, 30: 1, 40: 1 | 2,6 h | 2 de 23 (9 %) |
-| **Acumulado** | 54 | | | | 14,2 h | 12 de 54 (22 %) |
+| C7 (al 29/11, con la ampliación y las fases B y C) | 31 | IMP 25, DIS 6 | PS 13, PU 6, REV 2, EJE 1; 9 abiertos | 80: 10, 50: 7, 90: 5, 10: 3, 60: 2, 100: 2, 30: 1, 40: 1 | 3,6 h | 2 de 31 (6 %) |
+| **Acumulado** | 62 | | | | 15,2 h | 12 de 62 (19 %) |
 
 **Defectos por fase (acumulado):**
 
 | Fase | Inyectados | Removidos |
 |---|---:|---:|
 | REQ | 3 | 0 |
-| DIS | 9 | 0 |
-| IMP | 42 | 0 |
+| DIS | 11 | 0 |
+| IMP | 48 | 0 |
 | REV | 0 | 12 |
 | EJE | 0 | 3 |
 | PU | 0 | 22 |
 | COMP | 0 | 1 |
 | INT | 0 | 2 |
-| PS | 0 | 6 |
-| Sin remover (abiertos) | — | 8 |
-| **Total** | **54** | **54** |
+| PS | 0 | 13 |
+| Sin remover (abiertos) | — | 9 |
+| **Total** | **62** | **62** |
 
 **Defectos por tipo (acumulado):**
 
 | Tipo | Cantidad |
 |---|---:|
-| 10 Documentación | 7 |
+| 10 Documentación | 8 |
 | 20 Sintaxis | 1 |
 | 30 Construcción / paquetes | 1 |
 | 40 Asignación | 2 |
-| 50 Interfaz | 9 |
-| 60 Chequeo | 2 |
+| 50 Interfaz | 13 |
+| 60 Chequeo | 4 |
 | 70 Datos | 1 |
 | 80 Función | 24 |
-| 90 Sistema | 4 |
+| 90 Sistema | 5 |
 | 100 Entorno | 3 |
-| **Total** | **54** |
+| **Total** | **62** |
 
 Rendimiento de revisión = defectos encontrados en revisión (REV) / defectos totales del ciclo. D-006 cuenta como encontrado en REV (revisión del PR #17); se corrigió en el diseño (PR #50) y en la implementación (1710), y quedó cerrado el 27/11/2026 tras verificarlo en la 1714. Su tiempo de corrección va dentro de esas tareas, así que no suma al tiempo de C2.
 
-En el ciclo 7, el rendimiento de revisión baja a 9 % porque casi todos los defectos de la ampliación se encontraron en las pruebas unitarias de la propia tarea (6) o en la fase B (6 corregidos y 8 abiertos). El tiempo de C7 suma solo los defectos corregidos con tiempo propio; D-044 y D-045 van dentro de D-043. Los 8 abiertos (D-047 a D-054) no suman tiempo: Yimis decidió en la 1818 corregir solo lo crítico, lo alto o lo que impide la demostración (RD-37), y los demás quedan como riesgos residuales.
+En el ciclo 7, el rendimiento de revisión baja a 7 % porque casi todos los defectos de la ampliación se encontraron en las pruebas unitarias de la propia tarea (6) o en la fase B (6 corregidos y 8 abiertos). El tiempo de C7 suma solo los defectos corregidos con tiempo propio; D-044 y D-045 van dentro de D-043. Los 8 abiertos (D-047 a D-054) no suman tiempo: Yimis decidió en la 1818 corregir solo lo crítico, lo alto o lo que impide la demostración (RD-37), y los demás quedan como riesgos residuales.
+
+En la fase C (D-055 a D-061) todos los defectos salieron de las pruebas del sistema: 2 están en herramientas de prueba (el generador de `.zip` y `verificar_fuga.py`), 4 en la interfaz y 1 es la memoria retenida de uvicorn. El tiempo suma D-055, D-056, D-058 y D-061 (0,9 h); D-059 y D-060 van dentro de D-058, y D-057 queda abierto (RT-17, RD-41).
+
+D-062 se encontró en el humo de cierre de la versión 0.7.1 sobre `desarrollo`, después de integrar el rediseño de la interfaz; se corrigió antes de la etiqueta `v0.7.1`.

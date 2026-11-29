@@ -48,11 +48,16 @@ def _dice(a: np.ndarray, b: np.ndarray) -> float:
     return 1.0 if total == 0 else float(2 * (a & b).sum() / total)
 
 
-def buscar_compartidos(convertidos: Path) -> list[dict]:
+def _t2(convertidos: Path) -> tuple[list[Path], list[Path]]:
     msd = sorted((convertidos / "msd_task05").glob("*_t2.nii.gz"))
     promise = []
     for sub in ("promise12_entrenamiento", "promise12_prueba"):
         promise += sorted((convertidos / sub).glob("*_t2.nii.gz"))
+    return msd, promise
+
+
+def buscar_compartidos(convertidos: Path) -> list[dict]:
+    msd, promise = _t2(convertidos)
     formas = {p: nib.load(str(p)).shape[:3] for p in msd + promise}
     pares = []
     for a in msd:
@@ -87,7 +92,10 @@ def main() -> None:
     conj = {k: set(doc["conjuntos"][k]) for k in CONJUNTOS}
     inter = {f"{a} ∩ {b}": sorted(conj[a] & conj[b])
              for i, a in enumerate(CONJUNTOS) for b in CONJUNTOS[i + 1:]}
-    pares = buscar_compartidos(args.convertidos)
+    # Sin los NIfTI convertidos no hay nada que comparar: se dice así y no «0 compartidos» (D-061)
+    n_msd, n_promise = (len(x) for x in _t2(args.convertidos))
+    comparado = n_msd > 0 and n_promise > 0
+    pares = buscar_compartidos(args.convertidos) if comparado else []
     en = {c: k for k in CONJUNTOS for c in conj[k]}
 
     lineas = [
@@ -117,12 +125,17 @@ def main() -> None:
         "| Caso MSD | Conjunto en la división | Caso PROMISE12 | Imagen | Dice entre máscaras |",
         "|---|---|---|---|---:|",
     ]
+    if not comparado:
+        lineas[-3:] = [
+            f"**No se comparó:** en `{args.convertidos}` hay {n_msd} imágenes T2 de MSD Task05 y {n_promise} de PROMISE12. "
+            "Hacen falta las dos, convertidas con `scripts/convertir_nifti.py`.",
+        ]
     for p in pares:
         d = "–" if p["dice_mascaras"] is None else f"{p['dice_mascaras']:.4f}"
         lineas.append(f"| {p['msd']} | {en.get(p['msd'], 'fuera de la división')} | {p['promise12']} | idéntica | {d} |")
     n_prueba = sum(en.get(p["msd"]) == "prueba" for p in pares)
     misma_mascara = [p for p in pares if p["dice_mascaras"] is not None and p["dice_mascaras"] > 0.9999]
-    lineas += [
+    lineas += [] if not comparado else [
         "",
         f"**Resultado:** {len(pares)} casos de MSD Task05 (con máscara) son exactamente el mismo estudio que un caso de "
         f"PROMISE12; {len(misma_mascara)} de ellos con la misma máscara "
@@ -134,7 +147,10 @@ def main() -> None:
     ]
     args.salida.mkdir(parents=True, exist_ok=True)
     (args.salida / "verificacion_division.md").write_text("\n".join(lineas) + "\n", encoding="utf-8")
-    print(f"División OK; {len(pares)} casos compartidos con PROMISE12 ({n_prueba} en prueba).")
+    if comparado:
+        print(f"División OK; {len(pares)} casos compartidos con PROMISE12 ({n_prueba} en prueba).")
+    else:
+        print(f"División OK; NO se comparó con PROMISE12 ({n_msd} T2 de MSD y {n_promise} de PROMISE12 en {args.convertidos}).")
 
 
 if __name__ == "__main__":

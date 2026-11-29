@@ -22,14 +22,24 @@ class Malla:
     vertices: np.ndarray  # float (n, 3), mm
     caras: np.ndarray  # int (m, 3), índices en `vertices`
     espaciado: tuple[float, float, float]  # mm por vóxel de la rejilla usada
+    # Volumen original (sin submuestrear) en el que se calculó la malla: forma (x, y, z) y afín
+    # RAS 4×4 de índices de vóxel a mm. Con ellos el visor 3D ubica los cortes junto a la malla.
+    forma: tuple[int, int, int] | None = None
+    afin: np.ndarray | None = None
 
     def como_json(self) -> dict:
-        return {
+        cuerpo = {
             "vertices": np.round(self.vertices, DECIMALES).tolist(),
             "caras": self.caras.tolist(),
             "espaciado": [round(float(e), 4) for e in self.espaciado],
             "unidades": "mm",
         }
+        if self.forma is not None and self.afin is not None:
+            cuerpo["volumen"] = {
+                "forma": [int(n) for n in self.forma],
+                "afin": np.round(np.asarray(self.afin, dtype=np.float64), 6).tolist(),
+            }
+        return cuerpo
 
 
 def _submuestrear(mascara: np.ndarray, factor: int) -> np.ndarray:
@@ -90,10 +100,14 @@ def malla_de_mascara(mascara: np.ndarray, afin: np.ndarray, max_triangulos: int 
     # y la afín completa (escala por el espaciado y traslación) la lleva a mm
     indices = esquinas * factor - 0.5
     vertices = indices @ afin[:3, :3].T + afin[:3, 3]
-    return Malla(vertices.astype(np.float64), caras.astype(np.int64), tuple(float(z) * factor for z in zooms))
+    return Malla(
+        vertices.astype(np.float64), caras.astype(np.int64), tuple(float(z) * factor for z in zooms),
+        forma=tuple(int(n) for n in mascara.shape), afin=np.asarray(afin, dtype=np.float64),
+    )
 
 
 def malla_de_nifti(ruta_mascara: Path) -> Malla:
+    """Malla de un NIfTI en orientación canónica RAS, la misma de los cortes PNG (visualizacion.py)."""
     img = nib.as_closest_canonical(nib.load(str(ruta_mascara)))
     datos = np.asarray(img.dataobj)
     if datos.ndim == 4:

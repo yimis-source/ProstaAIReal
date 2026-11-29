@@ -79,6 +79,7 @@ Cada etapa tiene estado `pendiente`, `en proceso`, `completado` o `fallido`. Si 
 | `POST /api/asistente` | 200 | CU06 · RF-20, RF-21, RF-22 | Juan (1823) | Juan (1823) |
 | `DELETE /api/estudios/{id_estudio}` | 204 | CU05 · RB-02 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
 | `GET /api/trabajos/{id_trabajo}/exportar` | 200 | CU04 · RF-15, RF-16; RB-01 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
+| `GET /api/trabajos/{id_trabajo}/malla` | 200 | CU04 · RF-13 (vista 3D) | Sergio (1824) | Sergio (1824) |
 
 Fernando prueba todas las rutas en 1708 (carga y acceso) y 1715 (flujo completo con los 5 casos, RR-01).
 
@@ -89,7 +90,7 @@ Sin autenticación. Sirve para que la interfaz y las pruebas sepan que la API es
 Respuesta `200`:
 
 ```json
-{"estado": "ok", "version": "0.7.0"}
+{"estado": "ok", "version": "0.7.1"}
 ```
 
 ### 4.2 `POST /api/acceso/verificar` (CU01)
@@ -378,6 +379,32 @@ Respuesta `200`: `Content-Type: application/zip` y `Content-Disposition: attachm
 - Ni el `.zip` ni el resumen llevan datos del usuario (alias, id) ni el nombre original de los archivos cargados (RB-01, RB-02).
 
 Errores: `404` «Trabajo no encontrado.» (no existe o es de otro usuario); `404` «El trabajo no tiene resultado disponible.» (si no está `completado`).
+
+### 4.14 `GET /api/trabajos/{id_trabajo}/malla` (CU04, vista 3D)
+
+Superficie de la ROI de un trabajo `completado` para el visor 3D (`frontend/src/components/Visor3D.jsx`). Pide token. Se calcula con `backend/prosta_ai/pipeline/malla.py` sobre la máscara en orientación canónica RAS (la misma de los cortes de 4.9) y se guarda en caché por trabajo.
+
+Respuesta `200`:
+
+```json
+{
+  "vertices": [[-12.75, 30.1, 4.5], "…"],
+  "caras": [[0, 1, 2], "…"],
+  "espaciado": [0.625, 0.625, 3.6],
+  "unidades": "mm",
+  "volumen": {
+    "forma": [320, 320, 20],
+    "afin": [[0.625, 0, 0, -99.7], [0, 0.625, 0, -87.2], [0, 0, 3.6, -34.1], [0, 0, 0, 1]]
+  }
+}
+```
+
+- `vertices` en mm (RAS) y `caras` triangulares con índices en `vertices`. Si la malla pasa de 60 000 triángulos, la máscara se submuestrea por bloques y `espaciado` es el de la rejilla submuestreada (mm por vóxel × factor).
+- `volumen` describe el volumen completo en el que se calculó la malla, sin submuestrear: `forma` es (x, y, z) en vóxeles, igual a `forma` de 4.8, y `afin` es la matriz 4×4 RAS que lleva un índice de vóxel `(i, j, k, 1)` a mm. Con ella el visor ubica los cortes de 4.9 en el mismo espacio que la malla.
+- Orientación del PNG de 4.9 respecto de estos índices: el corte `k` tiene `forma[0]` columnas y `forma[1]` filas; la columna `c` es `i = c` y la fila `f` (fila 0 arriba) es `j = forma[1] - 1 - f`.
+- Una máscara sin región marcada da `vertices` y `caras` vacíos.
+
+Errores: `404` «Trabajo no encontrado.» (no existe o es de otro usuario); `404` «El trabajo no tiene resultado disponible.» (si no está `completado`); `404` «El resultado no tiene máscara.».
 
 ## 5. Fuera de este contrato
 

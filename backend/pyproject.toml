@@ -1,6 +1,6 @@
 [project]
 name = "prosta-ai"
-version = "0.7.0"
+version = "0.7.1"
 description = "Prosta-AI: segmentación 3D experimental de próstata en MRI (uso académico, no diagnóstico)"
 requires-python = ">=3.11,<3.13"
 dependencies = [

@@ -56,3 +56,28 @@ procesamiento conviene nombrar `UsuarioProcesa`.
 La API procesa un trabajo a la vez en CPU: con varios usuarios que procesan, «procesar→completado» incluye la
 espera en cola. Un SQLite temporal basta para el humo; para medir carga conviene PostgreSQL, como en la aplicación
 web (ver `documentacion-tecnica/instalacion.md`).
+
+## Fase C (29/11/2026): carga y estrés repetidos sobre la versión final
+
+`escenarios_fase_c.py` hereda las dos clases de `locustfile.py` (sin cambiarlo) y fija la mezcla de cada caso con
+`PROSTA_FASE_C`:
+
+| Valor | Caso | Usuarios |
+|---|---|---|
+| `CAR03` | CP-CAR-03 | 1 `UsuarioProcesa` y 10 `UsuarioNavega` (`-u 11`); los que navegan entran con `PROSTA_CARGA_ALIAS` y `PROSTA_CARGA_CONTRASENA`, una cuenta con 3 estudios completados |
+| `EST01` | CP-EST-01 | Rampa de `UsuarioProcesa`: 5, 10, 15 y 20 usuarios, 3 min por escalón (`LoadTestShape`; no hace falta `-u`) |
+| `EST03` | CP-EST-03 | 3 `UsuarioProcesa` y 3 `UsuarioNavega` (`-u 6`) mientras se detiene PostgreSQL |
+
+`monitor_proc.py <pid de uvicorn> <salida.csv>` lee `/proc` cada 5 s (CPU total, CPU y RSS de uvicorn y CPU de
+Locust) y se detiene con `kill`. Con la CPU total y la de los dos procesos se estima si otra carga del equipo
+interfirió con la medición. Resultados: `reports/rendimiento/carga_estres_2026-11-29_fase_c.md`.
+
+Para el estrés de la fase C, con el entorno del backend (necesitan `httpx`, `nibabel` y `numpy`):
+
+- `estres_subidas.py <url> <carpeta temporal> <carpeta de almacenamiento> <pid de uvicorn> <salida.json>`
+  (CP-EST-02): genera un NIfTI de ruido de 60 MB y un `.nii.gz` de 1 MB que se descomprime a 219 MB, hace 10 subidas
+  simultáneas de cada uno con un sondeo de `GET /api/estudios` cada 0,25 s, compara el almacenamiento y `/tmp` antes
+  y después y anota la memoria de uvicorn. Borra los archivos al terminar.
+- `sonda_estres.py <url> <segundos> <salida.csv>` (CP-EST-03): cada segundo pide `GET /api/estudios` con sesión y
+  `GET /api/salud`, y anota código, tiempo y un trozo del cuerpo, para ver qué recibe el usuario mientras
+  PostgreSQL está detenido (`pg_ctl stop -m fast`) y cuándo se recupera.

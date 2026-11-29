@@ -3,7 +3,7 @@
 // vista 3D, descargar resultado, asistente y «Mis estudios», en cada navegador × resolución pedidos.
 //
 //   node recorrido.mjs --url http://localhost:7860 --imagen <prostate_13.nii.gz> --referencia <etiqueta.nii.gz> \
-//     [--navegadores chromium,firefox,webkit] [--resoluciones 1280x720,1366x768,1920x1080] \
+//     [--navegadores chromium,firefox,webkit,msedge] [--resoluciones 1280x720,1366x768,1920x1080] \
 //     [--capturas ../../reports/compatibilidad/capturas] [--resultado resultado.json]
 //
 // Cada combinación crea su propia cuenta (alias aleatorio) y su propio estudio. Los casos de prueba se pasan
@@ -13,7 +13,21 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { randomBytes } from 'node:crypto';
 
-const MOTORES = { chromium, firefox, webkit };
+// Microsoft Edge usa el motor Chromium de Playwright con el canal «msedge» (Edge instalado en el equipo).
+// Si Edge no está en la ruta estándar, PROSTA_E2E_EDGE apunta a su ejecutable.
+const edge = {
+  launch: (opciones = {}) => chromium.launch(process.env.PROSTA_E2E_EDGE
+    ? { ...opciones, executablePath: process.env.PROSTA_E2E_EDGE }
+    : { ...opciones, channel: 'msedge' }),
+};
+// WebKit en un Linux que no es Ubuntu: PROSTA_E2E_WEBKIT apunta a un pw_run.sh cuyo MiniBrowser encuentra las
+// bibliotecas de Ubuntu 24.04 que faltan (ver README).
+const webkitLocal = {
+  launch: (opciones = {}) => webkit.launch(process.env.PROSTA_E2E_WEBKIT
+    ? { ...opciones, executablePath: process.env.PROSTA_E2E_WEBKIT }
+    : opciones),
+};
+const MOTORES = { chromium, firefox, webkit: webkitLocal, msedge: edge };
 
 function argumentos(argv) {
   const a = {

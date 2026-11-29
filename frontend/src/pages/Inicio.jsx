@@ -85,8 +85,8 @@ export default function Inicio() {
 
   return (
     <>
-      <EncabezadoPagina titulo="Tu espacio de exploración" migas={[['Inicio']]}
-        subtitulo="Del archivo de prueba a la revisión de la ROI, en un mismo entorno.">
+      <EncabezadoPagina titulo="Tu espacio de exploración"
+        subtitulo="Del archivo de prueba a la comparación de ROI, en un mismo entorno.">
         <Link className="btn btn-primario" to={alias ? '/cargar' : '/acceso'}>
           <Icono nombre="mas" tamano={18} /> Cargar un estudio
         </Link>
@@ -104,16 +104,16 @@ export default function Inicio() {
       {!alias && <Bienvenida />}
 
       <div className="tarjetas">
-        <Tarjeta num="01" icono="subir" titulo="Cargar un estudio"
-          texto="Añade un archivo de prueba y comprueba su validación antes de procesar."
+        <Tarjeta num="01" icono="subir" titulo="Cargar estudios"
+          texto="Añade archivos de prueba y comprueba su validación antes de procesar."
           enlace="Cargar archivos" ruta={alias ? '/cargar' : '/acceso'} nota="NIfTI · DICOM en .zip" />
-        <Tarjeta num="02" icono="flujo" titulo="Estado del procesamiento"
-          texto="Procesa el estudio y sigue sus etapas: preparación, segmentación y cálculo de la ROI."
-          enlace="Ir al procesamiento" ruta={enCurso ? `/estudios/${enCurso.id}/estado` : '/estudios'}
-          nota={alias && estudios ? `${listos} ${listos === 1 ? 'estudio listo' : 'estudios listos'} para procesar` : 'Requiere sesión'} />
-        <Tarjeta num="03" icono="marco" titulo="Resultados"
-          texto="Revisa la ROI sobre la imagen original, corte a corte o en 3D."
-          enlace="Ver la ROI" ruta={ultimoRoi ? `/estudios/${ultimoRoi.id}/roi` : '/estudios'}
+        <Tarjeta num="02" icono="flujo" titulo="Procesar un estudio"
+          texto="Revisa las etapas de preparación, análisis de IA y generación de ROI."
+          enlace="Ir a procesamiento" ruta={enCurso ? `/estudios/${enCurso.id}/estado` : '/estudios'}
+          nota={alias && estudios ? `${listos} ${listos === 1 ? 'estudio preparado' : 'estudios preparados'}` : 'Requiere sesión'} />
+        <Tarjeta num="03" icono="marco" titulo="Visualizar ROI"
+          texto="Compara la imagen original y su ROI en visores sincronizados, corte a corte o en 3D."
+          enlace="Abrir comparador" ruta={ultimoRoi ? `/estudios/${ultimoRoi.id}/roi` : '/estudios'}
           nota={ultimoRoi ? `${ultimoRoi.codigo} disponible` : 'Aún sin resultados'} />
       </div>
 
@@ -137,7 +137,7 @@ export default function Inicio() {
               <table className="tabla">
                 <caption className="oculto">Los 5 estudios más recientes</caption>
                 <thead>
-                  <tr><th scope="col">ID anónimo</th><th scope="col">Fecha de carga</th><th scope="col">Estado</th><th scope="col">Acción</th></tr>
+                  <tr><th scope="col">ID anónimo</th><th scope="col">Fecha de carga</th><th scope="col">Estado</th><th scope="col">Dice</th><th scope="col">Acción</th></tr>
                 </thead>
                 <tbody>
                   {recientes.map((e) => (
@@ -145,11 +145,12 @@ export default function Inicio() {
                       <td>
                         <div className="celda-id">
                           <Icono nombre="archivos" tamano={20} />
-                          <div><span className="id">{e.codigo}</span><span className="sub">{e.formato}</span></div>
+                          <div><span className="id">{e.codigo}</span><span className="sub">Muestra de prueba · {e.formato}</span></div>
                         </div>
                       </td>
                       <td>{fechaCorta(e.fecha_carga)}</td>
                       <td><EtiquetaEstado estado={e.estado} /></td>
+                      <td>{e.dice === null || e.dice === undefined ? '—' : e.dice.toFixed(3).replace('.', ',')}</td>
                       <td><Accion estudio={e} /></td>
                     </tr>
                   ))}
@@ -162,7 +163,7 @@ export default function Inicio() {
 
       <p className="ayuda-asistente">
         <Icono nombre="conversa" tamano={18} />
-        ¿Primera vez aquí? El asistente puede orientarte sobre el uso de la aplicación.
+        ¿Primera vez aquí? El Asistente IA puede orientarte sobre el uso de la app.
         <Link to="/asistente" className="enlace-accion">Abrir asistente <Icono nombre="flecha" tamano={14} /></Link>
       </p>
     </>

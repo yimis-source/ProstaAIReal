@@ -1,0 +1,1094 @@
+[
+  {
+    "navegador": "msedge",
+    "resolucion": "1280x720",
+    "version": "158.0.4370.45",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0016"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0016_trabajo-16.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0016"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_msedge_1280x720.png",
+    "segundos": 29
+  },
+  {
+    "navegador": "msedge",
+    "resolucion": "1366x768",
+    "version": "158.0.4370.45",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0017"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0017_trabajo-17.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0017"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_msedge_1366x768.png",
+    "segundos": 29
+  },
+  {
+    "navegador": "msedge",
+    "resolucion": "1920x1080",
+    "version": "158.0.4370.45",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0018"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0018_trabajo-18.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0018"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_msedge_1920x1080.png",
+    "segundos": 29
+  },
+  {
+    "navegador": "webkit",
+    "resolucion": "1280x720",
+    "version": "27.2",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0019"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0019_trabajo-19.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0019"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_webkit_1280x720.png",
+    "segundos": 27
+  },
+  {
+    "navegador": "webkit",
+    "resolucion": "1366x768",
+    "version": "27.2",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0020"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0020_trabajo-20.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0020"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_webkit_1366x768.png",
+    "segundos": 29
+  },
+  {
+    "navegador": "webkit",
+    "resolucion": "1920x1080",
+    "version": "27.2",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0021"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0021_trabajo-21.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0021"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_webkit_1920x1080.png",
+    "segundos": 29
+  },
+  {
+    "navegador": "chromium",
+    "resolucion": "1280x720",
+    "version": "159.0.8154.6",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0022"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0022_trabajo-22.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0022"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_chromium_1280x720.png",
+    "segundos": 27
+  },
+  {
+    "navegador": "chromium",
+    "resolucion": "1366x768",
+    "version": "159.0.8154.6",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0023"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0023_trabajo-23.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0023"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_chromium_1366x768.png",
+    "segundos": 28
+  },
+  {
+    "navegador": "chromium",
+    "resolucion": "1920x1080",
+    "version": "159.0.8154.6",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0024"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0024_trabajo-24.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0024"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_chromium_1920x1080.png",
+    "segundos": 28
+  },
+  {
+    "navegador": "firefox",
+    "resolucion": "1280x720",
+    "version": "159.0",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0025"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0025_trabajo-25.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0025"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_firefox_1280x720.png",
+    "segundos": 30
+  },
+  {
+    "navegador": "firefox",
+    "resolucion": "1366x768",
+    "version": "159.0",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0026"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0026_trabajo-26.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0026"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_firefox_1366x768.png",
+    "segundos": 28
+  },
+  {
+    "navegador": "firefox",
+    "resolucion": "1920x1080",
+    "version": "159.0",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0027"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0027_trabajo-27.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0027"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "capturas/fase_c/roi_firefox_1920x1080.png",
+    "segundos": 30
+  }
+]

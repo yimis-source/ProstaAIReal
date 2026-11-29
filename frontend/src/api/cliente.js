@@ -72,7 +72,7 @@ export async function pedir(ruta, { metodo = 'GET', json, formData, conToken = t
   return respuesta.json().catch(() => null);
 }
 
-// 4.1 GET /api/salud -> {"estado": "ok", "version": "0.7.0"}
+// 4.1 GET /api/salud -> {"estado": "ok", "version": "0.7.1"}
 export const consultarSalud = () => pedir('/salud', { conToken: false });
 
 // 4.2 POST /api/acceso/verificar -> {"existe": bool}
@@ -120,8 +120,9 @@ export const obtenerCorte = (idTrabajo, indice, capa = 'imagen') =>
     { binario: true }
   );
 
-// GET /api/trabajos/{id_trabajo}/malla -> {vertices: [[x, y, z]...], caras: [[i, j, k]...], espaciado,
-// unidades: "mm"}: superficie de la ROI para el visor 3D; 404 si el trabajo no está `completado`
+// 4.14 GET /api/trabajos/{id_trabajo}/malla -> {vertices: [[x, y, z]...], caras: [[i, j, k]...], espaciado,
+// unidades: "mm", volumen: {forma: [x, y, z], afin: 4×4}}: superficie de la ROI para el visor 3D y el
+// volumen en que se calculó (la afín lleva índices de vóxel a mm); 404 si el trabajo no está `completado`
 export const obtenerMalla = (idTrabajo) => pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/malla`);
 
 // 4.12 DELETE /api/estudios/{id_estudio} -> 204 sin cuerpo; 409 si tiene un trabajo pendiente o en proceso

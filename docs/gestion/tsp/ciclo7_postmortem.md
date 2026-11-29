@@ -334,6 +334,14 @@ Con la 1817 y la 1820 terminadas y la entrega de la 1803 a la 1805 registrada, e
 
 *Las horas de la adenda son las del LOGT L17; los defectos, los del LOGD D7.1 (rama `analista/juan-riascos`); las decisiones RD-37 a RD-39 y los riesgos RT-14 a RT-18, los de las versiones 1.3 del registro de decisiones y de los riesgos residuales (misma rama). Los resultados de las pruebas, los de los informes de la fase B citados en cada fila.*
 
+## 13. Adenda: fase C del Plan de Pruebas (29/11, después del cierre)
+
+Los pendientes de la sección 12.8 se resolvieron el mismo 29/11 en la fase C (RD-40), sobre `v0.7-ciclo7`: Edge 158,
+WebKit 27.2 y PostgreSQL 16.16 pasan; la seguridad, la carga y el estrés se repitieron sobre la versión final; CP-REG-02
+pasa con observación; RU-01 se cerró con método alterno (RD-42); Windows 11 con WSL2 no se ejecutó (RD-41). Se
+encontraron D-055 a D-061 (6 corregidos, D-057 aceptado) y la versión pasó a 0.7.1. Solo queda la firma del
+Propietario en el acta. Detalle en `reports/pruebas/informe_fase_c_2026-11-29.md`; horas en el LOGT L18.
+
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
 
 *Las horas plan son las del lanzamiento con la replanificación del 27/11 (`ciclo7_lanzamiento.md`); las reales, las del LOGT (`LOGT_registro_tiempos.md`, versión L15). Los defectos, los del LOGD versión D6.4. La revisión de calidad, los riesgos residuales v1.1, el registro de decisiones v1.1 y la trazabilidad T7 se leyeron en las ramas de Juan y de Yimis.*

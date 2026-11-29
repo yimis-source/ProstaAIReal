@@ -2,11 +2,11 @@
 
 > Corrección del 21/11/2026: se ajustaron las horas reales de Yeison (tareas 1204, 1301, 1305, 1404, 1406, 1412, 1503 y 1504, y sus ayudas) y de Sergio (1502) en los ciclos 1 a 4, con estimaciones retrospectivas. Los postmortems de esos ciclos conservan las cifras registradas al cierre; las vigentes son las de este registro.
 
-**Versión:** L17 · **Fecha:** 29/11/2026 · **Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Formato:** TSP adaptado al curso (ver `docs/gestion/metodologia_tsp.md`)
+**Versión:** L18 · **Fecha:** 29/11/2026 · **Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Formato:** TSP adaptado al curso (ver `docs/gestion/metodologia_tsp.md`)
 
 Convenciones: desviación = (real − plan) / plan. Valor planificado % = horas plan de la tarea / horas plan del ciclo. Valor ganado = suma del valor planificado de las tareas **terminadas**. Las ayudas entre integrantes se registran aparte, con quién ayudó a quién y en qué tarea. Responsables: Yimis (YB), Juan (JR), Sergio (SM), Yeison (YE), Fernando (FA).
 
-Registro del proyecto. Los ciclos 1 a 6 están cerrados y el 7 cierra con su ampliación (L17, 29/11/2026), con dos tareas sin terminar (1817 y 1820). El 6 cerró el 27/11/2026, con el plan replanificado del 24/11/2026 porque el docente adelantó la entrega final al 28/11/2026 (L14). El 7 tuvo su cierre documental el 28/11/2026 (L15), la fecha del lanzamiento del 25/11/2026: la replanificación del 27/11/2026 lo cerraba el 27/11 junto con el ciclo 6 (L13), pero las correcciones de la revisión de calidad, la trazabilidad T7 y los PR finales se integraron el 28/11. La noche del 28/11 el ciclo 7 se amplió (RD-36, L16) con lo aplazado el 24/11 y la fase B del Plan de Pruebas: el plan del ciclo pasa de 30 h a 56 h y el ciclo se cierra con `v0.7-ciclo7` al terminar la ampliación. La versión L17 (29/11) registra las horas reales de la ampliación y de la fase B.
+Registro del proyecto. Los ciclos 1 a 6 están cerrados. El 7 cierra con su ampliación y con la fase C del Plan de Pruebas (L18, 29/11/2026). Solo queda sin terminar la 1820 (aceptación con el Propietario), que espera la firma del Propietario. El 6 cerró el 27/11/2026, con el plan replanificado del 24/11/2026 porque el docente adelantó la entrega final al 28/11/2026 (L14). El 7 tuvo su cierre documental el 28/11/2026 (L15), la fecha del lanzamiento del 25/11/2026: la replanificación del 27/11/2026 lo cerraba el 27/11 junto con el ciclo 6 (L13), pero las correcciones de la revisión de calidad, la trazabilidad T7 y los PR finales se integraron el 28/11. La noche del 28/11 el ciclo 7 se amplió (RD-36, L16) con lo aplazado el 24/11 y la fase B del Plan de Pruebas: el plan del ciclo pasa de 30 h a 56 h y el ciclo se cierra con `v0.7-ciclo7` al terminar la ampliación. La versión L17 (29/11) registra las horas reales de la ampliación y de la fase B. El 29/11, después del cierre con `v0.7-ciclo7` en la mañana, el equipo ejecutó la fase C del Plan de Pruebas (RD-40), que el Plan de Pruebas v1.1 ubicaba desde el 30/11. La versión L18 (29/11) la registra en el ciclo 7: el plan del ciclo pasa de 56 h a 64 h. La 1817 (RU-01) queda terminada con método alterno (RD-42).
 
 ### Inicio (28/09–05/10, hito H001)
 
@@ -313,43 +313,45 @@ Plan del lanzamiento (`ciclo6_lanzamiento.md`, 24/11/2026). Las horas reales las
 | Fernando | 13 | 13,5 | 0 | 13,5 |
 | **Equipo** | 81 | 88 | 0 | 88 |
 
-### Ciclo 7 · Cierre académico (REPLANIFICADO 25/11–27/11, en paralelo con el ciclo 6; lanzamiento 25/11–28/11; plan original 03/12–09/12; ampliado la noche del 28/11 (RD-36))
+### Ciclo 7 · Cierre académico (REPLANIFICADO 25/11–27/11, en paralelo con el ciclo 6; lanzamiento 25/11–28/11; plan original 03/12–09/12; ampliado la noche del 28/11 (RD-36); fase C del Plan de Pruebas el 29/11 (RD-40))
 
-Plan del lanzamiento (`ciclo7_lanzamiento.md`, 25/11/2026), replanificado el 27/11/2026 (sección «Replanificación (27/11)» del lanzamiento): el ciclo se cierra el 27/11 (H009: 28/11 → 27/11), la 1802 pasa de 4 h a 5,5 h y la 1806 de 2 h a 3,5 h. La 1803, la 1804 y la 1805 se preparan fuera del repositorio; aquí solo se registra su estado. Las horas reales las anotó cada integrante al terminar su tarea, separadas de las del ciclo 6, y Fernando las consolidó aquí. El cierre documental del 28/11 está en `ciclo7_postmortem.md`. La noche del 28/11 el ciclo se amplió (RD-36; sección «Ampliación (28/11, noche)» del lanzamiento) con las tareas 1809 a 1825 (26 h de plan): el total pasa a 56 h y el valor planificado de todas las filas se recalcula sobre 56 h.
+Plan del lanzamiento (`ciclo7_lanzamiento.md`, 25/11/2026), replanificado el 27/11/2026 (sección «Replanificación (27/11)» del lanzamiento): el ciclo se cierra el 27/11 (H009: 28/11 → 27/11), la 1802 pasa de 4 h a 5,5 h y la 1806 de 2 h a 3,5 h. La 1803, la 1804 y la 1805 se preparan fuera del repositorio; aquí solo se registra su estado. Las horas reales las anotó cada integrante al terminar su tarea, separadas de las del ciclo 6, y Fernando las consolidó aquí. El cierre documental del 28/11 está en `ciclo7_postmortem.md`. La noche del 28/11 el ciclo se amplió (RD-36; sección «Ampliación (28/11, noche)» del lanzamiento) con las tareas 1809 a 1825 (26 h de plan): el total pasa a 56 h. El 29/11 se agregó la fase C del Plan de Pruebas (RD-40), con las tareas C1 a C4 (8 h de plan) y dos tareas sin plan: el total pasa a 64 h y el valor planificado de todas las filas se recalcula sobre 64 h (L18).
 
 | ID | Tarea | Responsable | Plan h | Real h | Desviación | Valor planificado % | Valor ganado % |
 |---|---|---|---:|---:|---:|---:|---:|
-| 1800 | Lanzamiento del ciclo 7 | Fernando | 2 | 2 | 0 % | 3,6 % | 3,6 % |
-| 1801 | Riesgos residuales y registro de decisiones (incluye la versión 1.1 de los dos documentos, del 27/11) | Juan | 3 | 5 | +67 % | 5,4 % | 5,4 % |
-| 1802 | Documentación técnica: toda documentacion-tecnica/, frontend/README.md y los README de las pruebas (real: toda de Yeison; la parte de Sergio pasó a Yeison el 27/11) | Yeison / Sergio | 5,5 | 6,5 | +18 % | 9,8 % | 9,8 % |
-| 1803 | Acta de aceptación (fuera del repositorio, a cargo de Yimis) | Sergio | 2 | — | — | 3,6 % | — |
-| 1804 | Informe de Fin de Proyecto (OpenPM², fuera del repositorio, a cargo de Yimis) | Sergio / Yimis | 5 | — | — | 8,9 % | — |
-| 1805 | Lecciones aprendidas de los ciclos 6 y 7 en el registro del curso (fuera del repositorio, a cargo de Yimis) | Juan (con todos) | 3 | — | — | 5,4 % | — |
-| 1806 | README de la raíz, GitBook, docs-tecnicos/ y reports/ (real: Yimis 5 h, con las correcciones del entorno y de la revisión de calidad; Juan 1,5 h, revisión de calidad) | Yimis / Juan (revisión final) | 3,5 | 6,5 | +86 % | 6,3 % | 6,3 % |
-| 1807 | Prueba de reproducibilidad desde cero (RA-01) y registro de RU-01 como riesgo residual (real: RA-01, Fernando; RU-01 no realizada) | Fernando / Juan | 3 | 2,5 | -17 % | 5,4 % | 5,4 % |
-| 1808 | Postmortem del ciclo 7, LOGT final y cierre v0.7-ciclo7 (real: Yimis 1 h, trazabilidad T7; Fernando 2 h, postmortem y LOGT) | Fernando / Yimis | 3 | 3 | 0 % | 5,4 % | 5,4 % |
-| 1809 | Replanificación (RD-36) (ampliación) | Yimis | 0,5 | 0,5 | 0 % | 0,9 % | 0,9 % |
-| 1822 | DICOM en .zip (pipeline, desidentificación, API y carga) (ampliación; real: Yimis 2 h, Yeison 1,5 h) | Yimis / Yeison | 4 | 3,5 | -13 % | 7,1 % | 7,1 % |
-| 1823 | Asistente de orientación CU06 (ampliación) | Juan | 3 | 2,5 | -17 % | 5,4 % | 5,4 % |
-| 1824 | Visor 3D de la ROI (ampliación) | Sergio | 2,5 | 2 | -20 % | 4,5 % | 4,5 % |
-| 1825 | Demostración desplegable (Dockerfile y guía) (ampliación) | Yimis | 1,5 | 1,5 | 0 % | 2,7 % | 2,7 % |
+| 1800 | Lanzamiento del ciclo 7 | Fernando | 2 | 2 | 0 % | 3,1 % | 3,1 % |
+| 1801 | Riesgos residuales y registro de decisiones (incluye la versión 1.1 de los dos documentos, del 27/11) | Juan | 3 | 5 | +67 % | 4,7 % | 4,7 % |
+| 1802 | Documentación técnica: toda documentacion-tecnica/, frontend/README.md y los README de las pruebas (real: toda de Yeison; la parte de Sergio pasó a Yeison el 27/11) | Yeison / Sergio | 5,5 | 6,5 | +18 % | 8,6 % | 8,6 % |
+| 1803 | Acta de aceptación (fuera del repositorio, a cargo de Yimis) | Sergio | 2 | — | — | 3,1 % | — |
+| 1804 | Informe de Fin de Proyecto (OpenPM², fuera del repositorio, a cargo de Yimis) | Sergio / Yimis | 5 | — | — | 7,8 % | — |
+| 1805 | Lecciones aprendidas de los ciclos 6 y 7 en el registro del curso (fuera del repositorio, a cargo de Yimis) | Juan (con todos) | 3 | — | — | 4,7 % | — |
+| 1806 | README de la raíz, GitBook, docs-tecnicos/ y reports/ (real: Yimis 5 h, con las correcciones del entorno y de la revisión de calidad; Juan 1,5 h, revisión de calidad) | Yimis / Juan (revisión final) | 3,5 | 6,5 | +86 % | 5,5 % | 5,5 % |
+| 1807 | Prueba de reproducibilidad desde cero (RA-01) y registro de RU-01 como riesgo residual (real: RA-01, Fernando; RU-01 no realizada) | Fernando / Juan | 3 | 2,5 | -17 % | 4,7 % | 4,7 % |
+| 1808 | Postmortem del ciclo 7, LOGT final y cierre v0.7-ciclo7 (real: Yimis 1 h, trazabilidad T7; Fernando 2 h, postmortem y LOGT) | Fernando / Yimis | 3 | 3 | 0 % | 4,7 % | 4,7 % |
+| 1809 | Replanificación (RD-36) (ampliación) | Yimis | 0,5 | 0,5 | 0 % | 0,8 % | 0,8 % |
+| 1822 | DICOM en .zip (pipeline, desidentificación, API y carga) (ampliación; real: Yimis 2 h, Yeison 1,5 h) | Yimis / Yeison | 4 | 3,5 | -13 % | 6,3 % | 6,3 % |
+| 1823 | Asistente de orientación CU06 (ampliación) | Juan | 3 | 2,5 | -17 % | 4,7 % | 4,7 % |
+| 1824 | Visor 3D de la ROI (ampliación) | Sergio | 2,5 | 2 | -20 % | 3,9 % | 3,9 % |
+| 1825 | Demostración desplegable (Dockerfile y guía) (ampliación) | Yimis | 1,5 | 1,5 | 0 % | 2,3 % | 2,3 % |
 | 1826 | Paridad con la versión base: inicio, pantalla del asistente, eliminar y exportar (ampliación; agregada en la noche, sin plan; real: Yeison 1,5 h, Sergio 1,5 h, Juan 1 h) | Yeison / Sergio / Juan | 0 | 4 | — | 0,0 % | 0,0 % |
 | 1802 (ampliación) | Actualización de la documentación técnica con lo de la ampliación (sin plan en la ampliación) | Yeison | 0 | 0,75 | — | 0,0 % | 0,0 % |
-| 1810 | Ambiente desde cero, versiones, humo y regresión final (ampliación) | Fernando | 1,5 | 1,5 | 0 % | 2,7 % | 2,7 % |
-| 1811 | Preparación de herramientas de prueba (ampliación; real: 0,5 h cada uno Fernando, Yeison, Sergio y Juan) | Todos | 2 | 2 | 0 % | 3,6 % | 3,6 % |
-| 1812 | Seguridad (ampliación) | Juan | 1,5 | 1,5 | 0 % | 2,7 % | 2,7 % |
-| 1813 | Compatibilidad (ampliación) | Sergio | 1,5 | 1,5 | 0 % | 2,7 % | 2,7 % |
-| 1814–1816 | Rendimiento, carga y estrés (ampliación; real: Fernando 3,5 h, Yeison 0,5 h) | Fernando / Yeison | 2,5 | 4 | +60 % | 4,5 % | 4,5 % |
-| 1817 | Usabilidad RU-01 (ampliación; real: Sergio 0,5 h, solo la preparación; **no terminada**: las sesiones con participantes están pendientes) | Sergio / Juan | 2 | 0,5 | — | 3,6 % | — |
+| 1810 | Ambiente desde cero, versiones, humo y regresión final (ampliación) | Fernando | 1,5 | 1,5 | 0 % | 2,3 % | 2,3 % |
+| 1811 | Preparación de herramientas de prueba (ampliación; real: 0,5 h cada uno Fernando, Yeison, Sergio y Juan) | Todos | 2 | 2 | 0 % | 3,1 % | 3,1 % |
+| 1812 | Seguridad (ampliación) | Juan | 1,5 | 1,5 | 0 % | 2,3 % | 2,3 % |
+| 1813 | Compatibilidad (ampliación) | Sergio | 1,5 | 1,5 | 0 % | 2,3 % | 2,3 % |
+| 1814–1816 | Rendimiento, carga y estrés (ampliación; real: Fernando 3,5 h, Yeison 0,5 h) | Fernando / Yeison | 2,5 | 4 | +60 % | 3,9 % | 3,9 % |
+| 1817 | Usabilidad RU-01 (ampliación; real: Sergio 1 h, 0,5 h de la preparación ya registrada en L17 y 0,5 h del método alterno; Juan 0,5 h; **terminada con método alterno** el 29/11 (RD-42): prueba interna con Fernando y evaluación heurística) | Sergio / Juan | 2 | 1,5 | -25 % | 3,1 % | 3,1 % |
 | 1818 | Correcciones de la fase B y regresión (ampliación; sin plan; real: Yeison 0,75 h, Juan 0,25 h, Sergio 0,25 h, Fernando 1 h) | Yeison / Juan / Sergio / Fernando | 0 | 2,25 | — | 0,0 % | 0,0 % |
-| 1820 | Aceptación con el Propietario (ampliación; real: Fernando 0,5 h, solo la preparación del acta; **no terminada**: falta la revisión con el docente) | Yimis / Fernando | 1 | 0,5 | — | 1,8 % | — |
-| 1819–1821 | Informe final, T8, riesgos y decisiones v1.2, adenda, LOGT, README y etiqueta (ampliación; real: Fernando 1,5 h, Yimis 1 h, Juan 0,5 h) | Fernando / Yimis / Juan | 2,5 | 3 | +20 % | 4,5 % | 4,5 % |
+| 1820 | Aceptación con el Propietario (ampliación; real: Fernando 0,5 h, preparación del acta; Yimis 0,5 h, ensayo de los 9 casos con el equipo el 29/11; **no terminada**: falta la firma del Propietario) | Yimis / Fernando | 1 | 1 | — | 1,6 % | — |
+| 1819–1821 | Informe final, T8, riesgos y decisiones v1.2, adenda, LOGT, README y etiqueta (ampliación; real: Fernando 1,5 h, Yimis 1 h, Juan 0,5 h) | Fernando / Yimis / Juan | 2,5 | 3 | +20 % | 3,9 % | 3,9 % |
 
-**Suma del plan:** 56 h desde la ampliación del 28/11 (30 h del plan anterior + 26 h de la ampliación: 0,5 + 4 + 3 + 2,5 + 1,5 + 1,5 + 2 + 1,5 + 1,5 + 2,5 + 2 + 1 + 2,5 = 26). Antes 30 h y, en el lanzamiento, 27 h. Sobre 56 h la suma del valor planificado da 100,5 % por el redondeo de cada fila (53,8 % de las tareas anteriores y 46,7 % de la ampliación). Plan anterior a la ampliación (30 h), por persona (las tareas compartidas se reparten así: 1802 2,75 h y 2,75 h, 1804 2,5 h y 2,5 h, 1806 3 h Yimis y 0,5 h Juan, 1807 1,5 h y 1,5 h, 1808 1,5 h y 1,5 h): Juan 8 h (26,7 %), Sergio 7,25 h (24,2 %), Yimis 7 h (23,3 %), Fernando 5 h (16,7 %), Yeison 2,75 h (9,2 %). Las horas de los demás integrantes en la 1805 se registran como ayuda.
+**Suma del plan:** 64 h desde la fase C del 29/11 (L18): 30 h del plan anterior + 26 h de la ampliación (0,5 + 4 + 3 + 2,5 + 1,5 + 1,5 + 2 + 1,5 + 1,5 + 2,5 + 2 + 1 + 2,5 = 26) + 8 h de la fase C (1 + 1,5 + 2,5 + 3 = 8). Antes 56 h desde la ampliación del 28/11, 30 h desde la replanificación del 27/11 y 27 h en el lanzamiento. Sobre 64 h la suma del valor planificado da 99,9 % por el redondeo de cada fila (46,9 % de las tareas anteriores, 40,5 % de la ampliación y 12,5 % de la fase C; sin redondeo, 46,875 % + 40,625 % + 12,5 % = 100 %). Plan anterior a la ampliación (30 h), por persona (las tareas compartidas se reparten así: 1802 2,75 h y 2,75 h, 1804 2,5 h y 2,5 h, 1806 3 h Yimis y 0,5 h Juan, 1807 1,5 h y 1,5 h, 1808 1,5 h y 1,5 h): Juan 8 h (26,7 %), Sergio 7,25 h (24,2 %), Yimis 7 h (23,3 %), Fernando 5 h (16,7 %), Yeison 2,75 h (9,2 %). Las horas de los demás integrantes en la 1805 se registran como ayuda.
 
-**Ampliación del 28/11 (RD-36), plan por persona** (1822 2 h Yimis y 2 h Yeison; 1811 0,4 h cada integrante; 1814–1816 1,25 h Fernando y 1,25 h Yeison; 1817 1 h Sergio y 1 h Juan; 1820 0,5 h Yimis y 0,5 h Fernando; 1819–1821 1 h Fernando, 1 h Yimis y 0,5 h Juan): Juan 6,4 h, Yimis 5,9 h, Sergio 5,4 h, Fernando 4,65 h, Yeison 3,65 h; total 26 h. Plan del ciclo completo (56 h): Juan 14,4 h (25,7 %), Yimis 12,9 h (23,0 %), Sergio 12,65 h (22,6 %), Fernando 9,65 h (17,2 %), Yeison 6,4 h (11,4 %). Las tareas sin plan (1826, la actualización de la 1802 y la 1818) tienen plan 0, así que no suman valor planificado ni tienen desviación; sus horas reales sí cuentan en el total del ciclo.
+**Ampliación del 28/11 (RD-36), plan por persona** (1822 2 h Yimis y 2 h Yeison; 1811 0,4 h cada integrante; 1814–1816 1,25 h Fernando y 1,25 h Yeison; 1817 1 h Sergio y 1 h Juan; 1820 0,5 h Yimis y 0,5 h Fernando; 1819–1821 1 h Fernando, 1 h Yimis y 0,5 h Juan): Juan 6,4 h, Yimis 5,9 h, Sergio 5,4 h, Fernando 4,65 h, Yeison 3,65 h; total 26 h. Plan del ciclo hasta la ampliación (56 h): Juan 14,4 h (25,7 %), Yimis 12,9 h (23,0 %), Sergio 12,65 h (22,6 %), Fernando 9,65 h (17,2 %), Yeison 6,4 h (11,4 %).
 
-**Fechas:** 1800 el 25/11, 1801 el 26/11, de la 1802 a la 1808 el 27/11 y las tareas de la ampliación (1809 a 1826) el 28/11 por la noche en el plan. En lo real, las de código (1809, 1822 a 1826 y la actualización de la 1802) se hicieron el 28/11 por la noche y la fase B (1810 a 1821) en la madrugada del 29/11, después del congelamiento del código. Plan del ciclo 7 por fecha: 25/11 2 h, 26/11 3 h, 27/11 25 h, 28/11 26 h (antes de la ampliación: 27/11 2 h y 28/11 20 h en el lanzamiento; 27/11 25 h en la replanificación).
+**Fase C del 29/11 (RD-40), plan por persona** (el Plan de Pruebas v1.1 no reparte las tareas compartidas, así que se reparten por partes iguales, como en la ampliación: C2 0,75 h Juan y 0,75 h Fernando; C3 1,25 h Fernando y 1,25 h Yeison; C4 1,5 h Sergio y 1,5 h Yeison): Yeison 2,75 h, Fernando 2 h, Sergio 1,5 h, Yimis 1 h, Juan 0,75 h; total 8 h. Plan del ciclo completo (64 h, L18): Juan 15,15 h (23,7 %), Sergio 14,15 h (22,1 %), Yimis 13,9 h (21,7 %), Fernando 11,65 h (18,2 %), Yeison 9,15 h (14,3 %); 15,15 + 14,15 + 13,9 + 11,65 + 9,15 = 64. Las tareas sin plan (1826, la actualización de la 1802, la 1818 y las dos de la fase C) tienen plan 0, así que no suman valor planificado ni tienen desviación; sus horas reales sí cuentan en el total del ciclo.
+
+**Fechas:** 1800 el 25/11, 1801 el 26/11, de la 1802 a la 1808 el 27/11 y las tareas de la ampliación (1809 a 1826) el 28/11 por la noche en el plan. En lo real, las de código (1809, 1822 a 1826 y la actualización de la 1802) se hicieron el 28/11 por la noche y la fase B (1810 a 1821) en la madrugada del 29/11, después del congelamiento del código. La fase C (C1 a C4 y sus dos tareas sin plan) se hizo el 29/11 después del cierre con `v0.7-ciclo7` en la mañana; el Plan de Pruebas v1.1 la ubicaba desde el 30/11. Plan del ciclo 7 por fecha: 25/11 2 h, 26/11 3 h, 27/11 25 h, 28/11 26 h y fase C 8 h (antes de la ampliación: 27/11 2 h y 28/11 20 h en el lanzamiento; 27/11 25 h en la replanificación).
 
 **Carga sumada de los ciclos 6 y 7 (plan):** 25/11 23 h, 26/11 24 h, 27/11 42 h; total 89 h (59 h del ciclo 6 desde el 25/11 más 30 h del ciclo 7). Por persona del 25/11 al 27/11: Sergio 23,25 h, Yimis 20 h, Yeison 19,75 h, Fernando 14 h, Juan 12 h (incluye las 4 h de la 1712). El detalle por fecha está en el lanzamiento, sección 5.
 
@@ -365,60 +367,99 @@ Plan del lanzamiento (`ciclo7_lanzamiento.md`, 25/11/2026), replanificado el 27/
 
 **Avance al 28/11 (noche) y al 29/11 (ampliación y fase B, L17):** terminadas la 1809, la 1822 a la 1825, la 1810 a la 1816 y la 1819–1821; sin terminar la 1817 (RU-01: solo la preparación del guion, el cuestionario SUS y la plantilla; las sesiones con participantes están pendientes) y la 1820 (solo la preparación del acta; la revisión con el docente está pendiente). Se agregaron sin plan la 1826 (paridad con la versión base, 4 h), la actualización de la 1802 con lo de la ampliación (0,75 h) y la 1818 (correcciones aprobadas por Yimis y regresión, 2,25 h). La 1814–1816 es la que más se pasó (+60 %): las pruebas de carga se repitieron después de corregir D-REN-01. La 1824 (-20 %), la 1823 (-17 %) y la 1822 (-13 %) quedaron por debajo del plan.
 
-**Ampliación frente a su plan (26 h):**
+**Ampliación frente a su plan (26 h; L18, con la 1817 terminada y las horas nuevas de la 1820):**
 
 | Grupo | Tareas | Plan h | Real h | Desviación | Valor ganado h |
 |---|---|---:|---:|---:|---:|
-| Terminadas con plan | 1809, 1822 a 1825, 1810 a 1816, 1819–1821 | 23 | 23,5 | +2 % | 23 |
-| Sin terminar | 1817, 1820 | 3 | 1 | — | 0 |
+| Terminadas con plan | 1809, 1822 a 1825, 1810 a 1817, 1819–1821 | 25 | 25 | 0 % | 25 |
+| Sin terminar | 1820 | 1 | 1 | — | 0 |
 | Sin plan | 1826, 1802 (ampliación), 1818 | 0 | 7 | — | 0 |
-| **Total de la ampliación** | | **26** | **31,5** | **+21 %** | **23 (88,5 %)** |
+| **Total de la ampliación** | | **26** | **33** | **+27 %** | **25 (96,2 %)** |
 
-Comprobación del real: 0,5 + 3,5 + 2,5 + 2 + 1,5 + 1,5 + 2 + 1,5 + 1,5 + 4 + 3 = 23,5 h (terminadas); 0,5 + 0,5 = 1 h (sin terminar); 4 + 0,75 + 2,25 = 7 h (sin plan); 23,5 + 1 + 7 = 31,5 h.
+Comprobación del real: 0,5 + 3,5 + 2,5 + 2 + 1,5 + 1,5 + 2 + 1,5 + 1,5 + 4 + 1,5 + 3 = 25 h (terminadas); 1 h (la 1820, sin terminar); 4 + 0,75 + 2,25 = 7 h (sin plan); 25 + 1 + 7 = 33 h. En L17 la ampliación sumaba 31,5 h reales y 23 h de valor ganado (88,5 %): la 1817 suma 1 h y la 1820 0,5 h.
 
-**Suma del ciclo 7 (L17):**
+**Fase C del Plan de Pruebas (29/11, después del cierre; RD-40):**
+
+El 29/11, después de crear `v0.7-ciclo7` en la mañana, el equipo ejecutó la fase C sobre esa misma versión. El Plan de Pruebas v1.1 la estimaba desde el 30/11 y no estaba en este registro. Sus correcciones y la versión 0.7.1 se etiquetan `v0.7.1`. El detalle está en `reports/pruebas/informe_fase_c_2026-11-29.md`. Aquí C1 a C4 son los ID de las tareas de la fase C en el Plan de Pruebas; no son los ciclos 1 a 4 de las tablas de horas por día y de valor ganado.
+
+| ID | Tarea | Responsable | Plan h | Real h | Desviación | Valor planificado % | Valor ganado % |
+|---|---|---|---:|---:|---:|---:|---:|
+| C1 | Integración, plan de pruebas en el repositorio y etiquetas v0.7-ciclo7 y v0.7.1 (fase C) | Yimis | 1 | 0,5 | -50 % | 1,6 % | 1,6 % |
+| C2 | Seguridad repetida sobre la versión final y revisión de datos personales (fase C; real: Juan 1 h, Fernando 0,25 h) | Juan / Fernando | 1,5 | 1,25 | -17 % | 2,3 % | 2,3 % |
+| C3 | Carga y estrés repetidos y CP-REG-02 (fase C; real: Fernando 1,75 h, Yeison 0,75 h) | Fernando / Yeison | 2,5 | 2,5 | 0 % | 3,9 % | 3,9 % |
+| C4 | Compatibilidad: Edge, WebKit, Firefox y PostgreSQL 16 (fase C; real: Sergio 1,25 h, Yeison 0,75 h) | Sergio / Yeison | 3 | 2 | -33 % | 4,7 % | 4,7 % |
+| — | Correcciones de la fase C (D-055, D-056, D-058 a D-061) y versión 0.7.1 (fase C; sin plan; real: Sergio 0,5 h, Fernando 0,25 h, Yeison 0,25 h) | Sergio / Fernando / Yeison | 0 | 1 | — | 0,0 % | 0,0 % |
+| — | Informe de la fase C, Plan de Pruebas v1.2, LOGD, LOGT, riesgos, decisiones y trazabilidad T9 (fase C; sin plan; real: Fernando 1 h, Juan 0,5 h, Yimis 0,5 h) | Fernando / Juan / Yimis | 0 | 2 | — | 0,0 % | 0,0 % |
+
+| Grupo | Tareas | Plan h | Real h | Desviación | Valor ganado h |
+|---|---|---:|---:|---:|---:|
+| Terminadas con plan | C1 a C4 | 8 | 6,25 | -22 % | 8 |
+| Sin plan | correcciones e informe de la fase C | 0 | 3 | — | 0 |
+| **Total de la fase C** | | **8** | **9,25** | **+16 %** | **8 (100,0 %)** |
+
+Comprobación del real: 0,5 + 1,25 + 2,5 + 2 = 6,25 h (terminadas); 1 + 2 = 3 h (sin plan); 6,25 + 3 = 9,25 h. El mismo día cambian dos tareas de la ampliación: la 1817 (RU-01) queda terminada con método alterno (RD-42) y suma 1 h (Sergio 0,5 h y Juan 0,5 h; real 0,5 h → 1,5 h); la 1820 suma 0,5 h de Yimis por el ensayo de los 9 casos de aceptación con el equipo (real 0,5 h → 1 h) y sigue sin terminar, porque falta la firma del Propietario. Con eso, el 29/11 se registran 10,75 h reales más en el ciclo 7 (9,25 + 1 + 0,5).
+
+Las tareas con plan de la fase C quedaron por debajo del plan (-22 %): C1 (-50 %), C4 (-33 %) y C2 (-17 %); C3 quedó en el plan. Las 3 h sin plan (correcciones e informe) llevan el total de la fase a +16 %.
+
+**Fase C, plan y real por persona:**
+
+| Persona | Plan h | Real h | Desviación | Real por tarea |
+|---|---:|---:|---:|---|
+| Yimis | 1 | 1 | 0 % | C1 0,5; informe 0,5 |
+| Juan | 0,75 | 1,5 | +100 % | C2 1; informe 0,5 |
+| Sergio | 1,5 | 1,75 | +17 % | C4 1,25; correcciones 0,5 |
+| Yeison | 2,75 | 1,75 | -36 % | C3 0,75; C4 0,75; correcciones 0,25 |
+| Fernando | 2 | 3,25 | +63 % | C2 0,25; C3 1,75; correcciones 0,25; informe 1 |
+| **Equipo** | **8** | **9,25** | **+16 %** | |
+
+**Suma del ciclo 7 (L18):**
 
 | Grupo | Plan h | Real h | Desviación | Valor ganado h |
 |---|---:|---:|---:|---:|
 | Terminadas con plan, antes de la ampliación (1800, 1801, 1802, 1806, 1807, 1808) | 20 | 25,5 | +28 % | 20 |
-| Terminadas con plan, de la ampliación | 23 | 23,5 | +2 % | 23 |
-| **Terminadas con plan, total** | **43** | **49** | **+14 %** | **43** |
-| Sin terminar (1817, 1820) | 3 | 1 | — | 0 |
-| Sin plan (1826, 1802 de la ampliación, 1818) | 0 | 7 | — | 0 |
+| Terminadas con plan, de la ampliación (con la 1817) | 25 | 25 | 0 % | 25 |
+| Terminadas con plan, de la fase C (C1 a C4) | 8 | 6,25 | -22 % | 8 |
+| **Terminadas con plan, total** | **53** | **56,75** | **+7 %** | **53** |
+| Sin terminar (1820) | 1 | 1 | — | 0 |
+| Sin plan (1826, 1802 de la ampliación, 1818 y las dos de la fase C) | 0 | 10 | — | 0 |
 | Fuera del repositorio (1803, 1804, 1805) | 10 | — | — | 0 |
-| **Ciclo 7** | **56** | **57** | — | **43 (76,8 %)** |
+| **Ciclo 7** | **64** | **67,75** | — | **53 (82,8 %)** |
 
-La desviación del ciclo se mide sobre las tareas terminadas con plan: +14 % (49 h reales frente a 43 h plan). Las 57 h reales frente a las 56 h del plan (+1,8 %) no son comparables, porque 13 h del plan no tienen tarea terminada y 7 h reales no tienen plan. Valor ganado del ciclo 7: 43 h plan de 56 (76,8 %); por el redondeo de cada fila, 35,9 % + 41,3 % = 77,2 %. Faltan 13 h plan (23,2 %): la 1803, la 1804 y la 1805 (10 h), la 1817 (2 h) y la 1820 (1 h).
+Comprobación: plan 53 + 1 + 0 + 10 = 64 h; real 56,75 + 1 + 10 = 67,75 h (L17: 57 h, más 10,75 h del 29/11).
 
-**Ayuda entre integrantes** (horas registradas aparte; no cuentan como horas de la tarea): no se registraron ayudas en el ciclo 7. La parte de Sergio en la 1802 (2,75 h de plan) pasó a Yeison el 27/11: es un cambio de responsable, no una ayuda, y sus horas están en la fila de la 1802. En la ampliación, las horas de las tareas compartidas (1811, 1814–1816, 1818, 1819–1821 y 1826) son de sus responsables y se reparten en cada fila; tampoco son ayudas.
+La desviación del ciclo se mide sobre las tareas terminadas con plan: +7 % (56,75 h reales frente a 53 h plan; 56,75 / 53 = 1,071). Las 67,75 h reales frente a las 64 h del plan (+5,9 %) no son comparables, porque 11 h del plan no tienen tarea terminada y 10 h reales no tienen plan. Valor ganado del ciclo 7: 53 h plan de 64 (82,8 %; 53 / 64 = 0,828); por el redondeo de cada fila, 31,3 % + 38,9 % + 12,5 % = 82,7 %. En L17 era 43 h plan de 56 (76,8 %). Faltan 11 h plan (17,2 %): la 1803, la 1804 y la 1805 (10 h) y la 1820 (1 h).
 
-**Totales por persona** (ciclo 7 completo en el repositorio, L17; el plan de la 1802 se cuenta entero para Yeison desde el 27/11; el plan incluye la 1817 y la 1820, sin terminar, y el real incluye las tareas sin plan):
+**Ayuda entre integrantes** (horas registradas aparte; no cuentan como horas de la tarea): no se registraron ayudas en el ciclo 7. La parte de Sergio en la 1802 (2,75 h de plan) pasó a Yeison el 27/11: es un cambio de responsable, no una ayuda, y sus horas están en la fila de la 1802. En la ampliación, las horas de las tareas compartidas (1811, 1814–1816, 1817, 1818, 1819–1821, 1820 y 1826) son de sus responsables y se reparten en cada fila; tampoco son ayudas. Lo mismo vale para las tareas compartidas de la fase C (C2, C3, C4 y las dos sin plan).
+
+**Totales por persona** (ciclo 7 completo en el repositorio, L18, con la ampliación y la fase C; el plan de la 1802 se cuenta entero para Yeison desde el 27/11; el plan incluye la 1820, sin terminar, y el real incluye las tareas sin plan):
 
 | Persona | Plan h (como responsable) | Real h (como responsable) | Desviación | Ayuda dada h | Total trabajado h | % del real del ciclo |
 |---|---:|---:|---:|---:|---:|---:|
-| Yimis | 10,4 | 11 | +6 % | 0 | 11 | 19,3 % |
-| Juan | 11,4 | 12,75 | +12 % | 0 | 12,75 | 22,4 % |
-| Sergio | 5,4 | 6,25 | +16 % | 0 | 6,25 | 11,0 % |
-| Yeison | 9,15 | 12 | +31 % | 0 | 12 | 21,1 % |
-| Fernando | 9,65 | 15 | +55 % | 0 | 15 | 26,3 % |
-| **Equipo** | **46** | **57** | **+24 %** | **0** | **57** | **100,1 %** |
+| Yimis | 11,4 | 12,5 | +10 % | 0 | 12,5 | 18,5 % |
+| Juan | 12,15 | 14,75 | +21 % | 0 | 14,75 | 21,8 % |
+| Sergio | 6,9 | 8,5 | +23 % | 0 | 8,5 | 12,5 % |
+| Yeison | 11,9 | 13,75 | +16 % | 0 | 13,75 | 20,3 % |
+| Fernando | 11,65 | 18,25 | +57 % | 0 | 18,25 | 26,9 % |
+| **Equipo** | **54** | **67,75** | **+25 %** | **0** | **67,75** | **100,0 %** |
 
-Por el redondeo, los porcentajes suman 100,1 %. Nadie pasa del 30 % de las horas del ciclo. Las 10 h de plan de la 1803 a la 1805 (Sergio 4,5 h, Yimis 2,5 h y Juan 3 h según el lanzamiento) quedan fuera de la tabla; con ellas el plan llega a 56 h.
+Cómo se arma cada fila: antes de la ampliación + ampliación + fase C. Plan: Yimis 4,5 + 5,9 + 1 = 11,4 h; Juan 5 + 6,4 + 0,75 = 12,15 h; Sergio 0 + 5,4 + 1,5 = 6,9 h; Yeison 5,5 + 3,65 + 2,75 = 11,9 h; Fernando 5 + 4,65 + 2 = 11,65 h; equipo 20 + 26 + 8 = 54 h. Real: Yimis 6 + 5,5 + 1 = 12,5 h; Juan 6,5 + 6,75 + 1,5 = 14,75 h; Sergio 0 + 6,75 + 1,75 = 8,5 h; Yeison 6,5 + 5,5 + 1,75 = 13,75 h; Fernando 6,5 + 8,5 + 3,25 = 18,25 h; equipo 25,5 + 33 + 9,25 = 67,75 h. En L17 el equipo sumaba plan 46 h y real 57 h (Yimis 11 h, Juan 12,75 h, Sergio 6,25 h, Yeison 12 h y Fernando 15 h).
+
+Los porcentajes suman 100,0 %. Nadie pasa del 30 % de las horas del ciclo; Fernando es quien más tiene (26,9 %). La desviación de esta tabla (+25 %) mezcla tareas terminadas, la 1820 sin terminar y las tareas sin plan; la del ciclo se mide sobre las terminadas con plan (+7 %). Las 10 h de plan de la 1803 a la 1805 (Sergio 4,5 h, Yimis 2,5 h y Juan 3 h según el lanzamiento) quedan fuera de la tabla; con ellas el plan llega a 64 h.
 
 Antes de la ampliación (L15): plan Yimis 4,5 h, Juan 5 h, Sergio 0 h, Yeison 5,5 h y Fernando 5 h (20 h); real Yimis 6 h, Juan 6,5 h, Sergio 0 h, Yeison 6,5 h y Fernando 6,5 h (25,5 h). Plan: Yimis 1806 3 h y 1808 1,5 h; Juan 1801 3 h, 1806 0,5 h y 1807 1,5 h; Yeison 1802 5,5 h; Fernando 1800 2 h, 1807 1,5 h y 1808 1,5 h. Real: Yimis 1806 5 h y 1808 1 h; Juan 1801 5 h y 1806 1,5 h; Yeison 1802 6,5 h; Fernando 1800 2 h, 1807 2,5 h y 1808 2 h.
 
-Ampliación, por persona:
+Ampliación, por persona (L18, con la 1817 terminada y las horas nuevas de la 1820):
 
 | Persona | Plan h | Real h | Desviación | Real por tarea |
 |---|---:|---:|---:|---|
-| Yimis | 5,9 | 5 | -15 % | 1809 0,5; 1822 2; 1825 1,5; 1819–1821 1 |
-| Juan | 6,4 | 6,25 | -2 % | 1823 2,5; 1826 1; 1811 0,5; 1812 1,5; 1818 0,25; 1819–1821 0,5 |
-| Sergio | 5,4 | 6,25 | +16 % | 1824 2; 1826 1,5; 1811 0,5; 1813 1,5; 1817 0,5; 1818 0,25 |
+| Yimis | 5,9 | 5,5 | -7 % | 1809 0,5; 1822 2; 1825 1,5; 1820 0,5; 1819–1821 1 |
+| Juan | 6,4 | 6,75 | +5 % | 1823 2,5; 1826 1; 1811 0,5; 1812 1,5; 1817 0,5; 1818 0,25; 1819–1821 0,5 |
+| Sergio | 5,4 | 6,75 | +25 % | 1824 2; 1826 1,5; 1811 0,5; 1813 1,5; 1817 1; 1818 0,25 |
 | Yeison | 3,65 | 5,5 | +51 % | 1822 1,5; 1826 1,5; 1802 0,75; 1811 0,5; 1814–1816 0,5; 1818 0,75 |
 | Fernando | 4,65 | 8,5 | +83 % | 1810 1,5; 1811 0,5; 1814–1816 3,5; 1818 1; 1820 0,5; 1819–1821 1,5 |
-| **Equipo** | **26** | **31,5** | **+21 %** | |
+| **Equipo** | **26** | **33** | **+27 %** | |
 
-El plan por persona de la ampliación es el del lanzamiento (1811 0,4 h cada integrante; Yimis tenía 0,4 h en la 1811 y no registró horas en ella, y tampoco en la 1820, cuya preparación hizo Fernando). Fernando es quien más se pasó (+83 %) por la repetición de la carga tras D-REN-01 y la regresión; Yeison (+51 %) por la 1826 y la 1818, que no tenían plan.
+El plan por persona de la ampliación es el del lanzamiento (1811 0,4 h cada integrante; Yimis tenía 0,4 h en la 1811 y no registró horas en ella). En la 1820, Fernando hizo la preparación del acta y Yimis el ensayo de los 9 casos con el equipo. Fernando es quien más se pasó (+83 %) por la repetición de la carga tras D-REN-01 y la regresión; Yeison (+51 %) por la 1826 y la 1818, que no tenían plan. En L17 la ampliación sumaba 31,5 h reales (Yimis 5 h, Juan 6,25 h y Sergio 6,25 h).
 
 ### Horas por día por persona
 
@@ -426,14 +467,14 @@ Método: (horas propias + ayudas dadas) / días calendario en que la persona tuv
 
 | Persona | C1 h/día | C2 h/día | C3 h/día | C4 h/día | C5 h/día | C6 h/día | C7 h/día |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Yimis | 2,2 | 1,2 | 2,8 | 2,0 | 5,5 | 5,2 | 3,7 |
-| Juan | 3,9 | 1,4 | 3,4 | 9,0 | 2,9 | 3,5 | 3,2 |
-| Sergio | 3,2 | 1,7 | 2,4 | 3,1 | 1,4 | 5,8 | 3,1 |
-| Yeison | 2,9 | 2,8 | 5,0 | 4,3 | 2,2 | 5,9 | 4,0 |
-| Fernando | 2,8 | 3,3 | 3,5 | 3,2 | 3,0 | 4,5 | 3,8 |
-| **Promedio del equipo** | 3,0 | 2,1 | 3,4 | 4,3 | 3,0 | 5,0 | 3,5 |
+| Yimis | 2,2 | 1,2 | 2,8 | 2,0 | 5,5 | 5,2 | 4,2 |
+| Juan | 3,9 | 1,4 | 3,4 | 9,0 | 2,9 | 3,5 | 3,7 |
+| Sergio | 3,2 | 1,7 | 2,4 | 3,1 | 1,4 | 5,8 | 4,3 |
+| Yeison | 2,9 | 2,8 | 5,0 | 4,3 | 2,2 | 5,9 | 4,6 |
+| Fernando | 2,8 | 3,3 | 3,5 | 3,2 | 3,0 | 4,5 | 4,6 |
+| **Promedio del equipo** | 3,0 | 2,1 | 3,4 | 4,3 | 3,0 | 5,0 | 4,3 |
 
-Promedio de las personas con tarea: ciclos 1–2 ≈ 2,6 h/día; ciclos 3–4 ≈ 3,9 h/día. El valor de Juan en el ciclo 4 (9 h en un solo día, 11/11) es un pico por 1507 + 1508 el mismo día; sin él el promedio de los ciclos 3–4 baja a 3,3 h/día. En el ciclo 5 el promedio baja a 3,0 h/día porque el ciclo duró 10 días; el valor de Yimis (5,5 h en un día) corresponde a la 1607, hecha completa el 23/11. En el ciclo 6 (24/11 a 27/11, sin ayudas registradas) el promedio sube a 5,0 h/día, el más alto del proyecto: Yimis 21 h en 4 días, Juan 7 h en 2 (24/11 y 26/11), Sergio 23 h en 4, Yeison 23,5 h en 4 y Fernando 13,5 h en 3 (24/11, 25/11 y 27/11). El lanzamiento preveía ≈ 5,3 h/día para Yeison y Sergio; quedaron en 5,9 y 5,8. En el ciclo 7 (25/11 a 29/11, sin ayudas registradas, solo tareas en el repositorio, con la ampliación) el promedio es 3,5 h/día (promedio de los valores sin redondear; antes de la ampliación era 2,9 h/día sin Sergio). Las tareas de código de la ampliación se cuentan el 28/11 y la fase B el 29/11: Yimis 11 h en 3 días (27/11, 28/11 y 29/11), Juan 12,75 h en 4 (26/11 a 29/11), Sergio 6,25 h en 2 (28/11 y 29/11), Yeison 12 h en 3 (27/11 a 29/11) y Fernando 15 h en 4 (25/11, 27/11, 28/11 y 29/11). Las horas del 25/11 al 27/11 se suman a las del ciclo 6 en las mismas fechas.
+Promedio de las personas con tarea: ciclos 1–2 ≈ 2,6 h/día; ciclos 3–4 ≈ 3,9 h/día. El valor de Juan en el ciclo 4 (9 h en un solo día, 11/11) es un pico por 1507 + 1508 el mismo día; sin él el promedio de los ciclos 3–4 baja a 3,3 h/día. En el ciclo 5 el promedio baja a 3,0 h/día porque el ciclo duró 10 días; el valor de Yimis (5,5 h en un día) corresponde a la 1607, hecha completa el 23/11. En el ciclo 6 (24/11 a 27/11, sin ayudas registradas) el promedio sube a 5,0 h/día, el más alto del proyecto: Yimis 21 h en 4 días, Juan 7 h en 2 (24/11 y 26/11), Sergio 23 h en 4, Yeison 23,5 h en 4 y Fernando 13,5 h en 3 (24/11, 25/11 y 27/11). El lanzamiento preveía ≈ 5,3 h/día para Yeison y Sergio; quedaron en 5,9 y 5,8. En el ciclo 7 (25/11 a 29/11, sin ayudas registradas, solo tareas en el repositorio, con la ampliación y la fase C) el promedio es 4,3 h/día (4,25 h/día, promedio de los valores sin redondear; en L17, sin la fase C, era 3,5 h/día; antes de la ampliación, 2,9 h/día sin Sergio). Las tareas de código de la ampliación se cuentan el 28/11, y la fase B, la fase C y las horas nuevas de la 1817 y la 1820 el 29/11, así que no suman días: Yimis 12,5 h en 3 días (27/11, 28/11 y 29/11), Juan 14,75 h en 4 (26/11 a 29/11), Sergio 8,5 h en 2 (28/11 y 29/11), Yeison 13,75 h en 3 (27/11 a 29/11) y Fernando 18,25 h en 4 (25/11, 27/11, 28/11 y 29/11). Las horas del 25/11 al 27/11 se suman a las del ciclo 6 en las mismas fechas.
 
 ### Valor ganado acumulado
 
@@ -447,6 +488,12 @@ Promedio de las personas con tarea: ciclos 1–2 ≈ 2,6 h/día; ciclos 3–4 �
 | C4 | 42 | 42 | 100,0 % | 265 |
 | C5 | 41 | 41 | 100,0 % | 306 |
 | C6 | 81 | 81 | 100,0 % | 387 |
-| C7 | 56 | 43 | 76,8 % | 443 |
+| C7 | 64 | 53 | 82,8 % | 451 |
 
-Valor ganado del proyecto al cierre del ciclo 7 (L17): 430 h plan de 443 (97,1 %; en L16, 407 h de 443, 91,9 %; antes de la ampliación, 407 h de 417, 97,6 %). Faltan 13 h plan: la 1803, la 1804 y la 1805, fuera del repositorio (10 h), la 1817 (RU-01, 2 h) y la 1820 (aceptación con el Propietario, 1 h). Horas del proyecto en el repositorio (tareas terminadas, del Inicio al ciclo 7): plan 430 h, real 484 h, desviación +13 % (16 + 28 + 47 + 56 + 76 + 42 + 41 + 81 + 43 h plan; 19 + 31 + 54 + 65,5 + 88 + 45 + 44,5 + 88 + 49 h reales). Con la 1 h de las tareas sin terminar y las 7 h de las tareas sin plan del ciclo 7, el proyecto registra 492 h reales.
+Valor ganado del proyecto al cierre del ciclo 7 con la fase C (L18): 440 h plan de 451 (97,6 %; 440 / 451 = 0,9756). Cálculo: 387 h plan de los tramos Inicio a C6, todas terminadas, más 53 h plan terminadas del ciclo 7 = 440 h; plan total 387 + 64 = 451 h. En L17 era 430 h de 443 (97,1 %); en L16, 407 h de 443 (91,9 %); antes de la ampliación, 407 h de 417 (97,6 %). Faltan 11 h plan (2,4 %): la 1803, la 1804 y la 1805, fuera del repositorio (10 h), y la 1820 (aceptación con el Propietario, 1 h, espera la firma del Propietario).
+
+Horas del proyecto en el repositorio (tareas terminadas con plan, del Inicio al ciclo 7): plan 440 h, real 491,75 h, desviación +12 % (491,75 / 440 = 1,118). Plan: 16 + 28 + 47 + 56 + 76 + 42 + 41 + 81 + 53 = 440 h. Real: 19 + 31 + 54 + 65,5 + 88 + 45 + 44,5 + 88 + 56,75 = 491,75 h. Con la 1 h de la 1820, sin terminar, y las 10 h de las tareas sin plan del ciclo 7, el proyecto registra 502,75 h reales (491,75 + 1 + 10; en L17, 492 h). Las ayudas entre integrantes van aparte y no entran en estas sumas.
+
+### Notas de versión
+
+- **L18 (29/11/2026, Fernando):** registra la fase C del Plan de Pruebas (RD-40), ejecutada el 29/11 después del cierre con `v0.7-ciclo7` en la mañana. Agrega en el ciclo 7 el bloque «Fase C del Plan de Pruebas (29/11, después del cierre; RD-40)»: C1 a C4 (plan 8 h, real 6,25 h) y dos tareas sin plan (correcciones y versión 0.7.1, 1 h; informe y documentos, 2 h). La 1817 (RU-01) queda terminada con método alterno (RD-42; real 0,5 h → 1,5 h). La 1820 suma 0,5 h de Yimis (real 0,5 h → 1 h) y sigue sin terminar hasta la firma del Propietario. El plan del ciclo 7 pasa de 56 h a 64 h y el valor planificado de todas sus filas se recalcula sobre 64 h. Ciclo 7: real 57 h → 67,75 h; valor ganado 43 h → 53 h (76,8 % → 82,8 %). Proyecto: plan 443 h → 451 h; valor ganado 430 h → 440 h (97,1 % → 97,6 %); real 492 h → 502,75 h.

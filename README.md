@@ -22,11 +22,12 @@ Ingeniería de Sistemas, Universidad Santiago de Cali, periodo 2026-2.
 
 ## Estado
 
-Los siete ciclos están cerrados. La versión final es la **0.7.0** (etiqueta `v0.7-ciclo7`, que se pone en el
-merge de cierre `desarrollo → main`). El 24/11 el Propietario del Proyecto adelantó la entrega final al 28/11 y los
-ciclos 6 y 7 se replanificaron con recorte de alcance. La noche del 28/11 el equipo amplió el ciclo 7 (RD-36):
-volvieron DICOM, el asistente CU06 y el visor 3D, se preparó una demostración en un contenedor y se ejecutó la
-fase B del Plan de Pruebas v1.0 sobre la versión final.
+Los siete ciclos están cerrados. La versión final es la **0.7.1** (etiqueta `v0.7.1`). El ciclo 7 se cerró con
+la 0.7.0 (etiqueta `v0.7-ciclo7`, en el merge de cierre `desarrollo → main`). El 24/11 el Propietario del Proyecto
+adelantó la entrega final al 28/11 y los ciclos 6 y 7 se replanificaron con recorte de alcance. La noche del 28/11
+el equipo amplió el ciclo 7 (RD-36): volvieron DICOM, el asistente CU06 y el visor 3D, se preparó una demostración
+en un contenedor y se ejecutó la fase B del Plan de Pruebas v1.0 sobre la versión final. El 29/11, después del
+cierre, se ejecutó la fase C del Plan de Pruebas sobre `v0.7-ciclo7` (RD-40); sus correcciones forman la 0.7.1.
 
 | Hito / ciclo | Contenido | Estado |
 |---|---|---|
@@ -52,9 +53,9 @@ fase B del Plan de Pruebas v1.0 sobre la versión final.
 | CU05 · Mis estudios | Historial con el estado y el Dice de cada estudio; **eliminar** un estudio con sus archivos y resultados |
 | CU06 · Asistente | Orientación sobre el uso de la aplicación en un panel en todas las pantallas y en la pantalla «Asistente». Motor por reglas con base de conocimiento fija; responde con los datos del trabajo abierto, rechaza con un texto fijo toda pregunta de salud y no cambia nada. Proveedor LLM local (Ollama) opcional, apagado por defecto |
 
-El detalle de cada requisito, con su evidencia y su prueba, está en la [trazabilidad T8](docs/gestion/trazabilidad.md):
-los 29 Must y los 3 Could implementados; de los 7 Should, 5 implementados, RA-01 cumplido y RU-01 preparada, con
-las sesiones pendientes.
+El detalle de cada requisito, con su evidencia y su prueba, está en la [trazabilidad T9](docs/gestion/trazabilidad.md):
+los 29 Must y los 3 Could implementados; de los 7 Should, 5 implementados, RA-01 cumplido y RU-01 cumplido con un
+método alterno (RD-42).
 
 ## Resultados
 
@@ -62,7 +63,7 @@ las sesiones pendientes.
   con Prostate158; por eso Prostate158 no sirve para evaluarlo. El ajuste fino con Task05 (tarea 1603) dio
   Dice 0,8735 y no se adoptó. Ver [modelo y licencias](docs-tecnicos/modelo-y-licencias.md).
 - **Métricas** en los 5 casos de prueba de MSD Task05 ([informe del ciclo 5](reports/evaluacion/informe_metricas_ciclo5.md)):
-  **Dice 0,8925 ± 0,0340**, IoU 0,8071 ± 0,0534 (meta RF-24: ≥ 0,80). La regresión de la fase B da lo mismo. Son 5
+  **Dice 0,8925 ± 0,0340**, IoU 0,8071 ± 0,0534 (meta RF-24: ≥ 0,80). Las regresiones de las fases B y C dan lo mismo. Son 5
   casos: las cifras no se pueden generalizar.
 - **RR-01 por la API** ([informe del 27/11](reports/rendimiento/rr01_api_2026-11-27.md)): los 5 casos de prueba
   por la API web en CPU (AMD Ryzen 5 5600G, sin GPU), con un máximo de 24,0 s de punta a punta frente a 120 s.
@@ -76,7 +77,7 @@ las sesiones pendientes.
 
 ### Fase B de pruebas (29/11)
 
-Sobre la versión final 0.7.0, con PostgreSQL y el modelo real, en un solo equipo con CPU (Arch Linux).
+Sobre la versión 0.7.0, con PostgreSQL y el modelo real, en un solo equipo con CPU (Arch Linux).
 
 | Tipo | Resultado | Informe |
 |---|---|---|
@@ -84,9 +85,27 @@ Sobre la versión final 0.7.0, con PostgreSQL y el modelo real, en un solo equip
 | Rendimiento complementario | Pasa: p95 de las consultas ≤ 26,3 ms y pico de memoria de 1,51 GB | [rendimiento](reports/rendimiento/rendimiento_complementario_2026-11-29.md) |
 | Carga (Locust) | Pasa tras corregir D-REN-01: p95 de la consulta de estado 23 ms; el trabajo más lento tarda 68,4 s con 5 usuarios; 0 errores 5xx | [carga](reports/rendimiento/carga_2026-11-29.md) |
 | Estrés | Pasa: el límite de 120 s se pasa entre 10 y 15 usuarios que procesan sin pausa; 0 errores 5xx y 73 de 73 trabajos completados. Con PostgreSQL caído el trabajo en curso queda colgado (D-EST-01, riesgo residual) | [estrés](reports/rendimiento/estres_2026-11-29.md) |
-| Compatibilidad | Chromium y Firefox pasan en 1280×720, 1366×768 y 1920×1080; WebKit no se pudo lanzar en Linux; Python 3.11 y 3.12 dan lo mismo; Edge y Windows, pendientes | [compatibilidad](reports/compatibilidad/compatibilidad_2026-11-29.md) |
+| Compatibilidad | Chromium y Firefox pasan en 1280×720, 1366×768 y 1920×1080; WebKit no se pudo lanzar en Linux; Python 3.11 y 3.12 dan lo mismo; Edge y Windows quedaron para la fase C | [compatibilidad](reports/compatibilidad/compatibilidad_2026-11-29.md) |
 | Seguridad | Sin hallazgos críticos ni altos; OWASP ZAP base, pip-audit y npm audit ejecutados; aislamiento entre usuarios y zip slip, bien. Quedan como riesgos residuales los intentos de acceso sin límite, las cabeceras de seguridad y la actualización de starlette y python-multipart (RT-14 y siguientes) | [seguridad](reports/seguridad/seguridad_2026-11-29.md) |
-| Usabilidad (RU-01) | Preparada: guion, cuestionario SUS y plantilla. Las sesiones con personas están pendientes | [usabilidad](reports/usabilidad/usabilidad_2026-11-29.md) |
+| Usabilidad (RU-01) | Preparada: guion, cuestionario SUS y plantilla. Se cerró en la fase C con método alterno | [usabilidad](reports/usabilidad/usabilidad_2026-11-29.md) |
+
+### Fase C de pruebas (29/11, después del cierre)
+
+Sobre `v0.7-ciclo7` (RD-40), en el mismo equipo. Resumen en
+[`reports/pruebas/informe_fase_c_2026-11-29.md`](reports/pruebas/informe_fase_c_2026-11-29.md). Se ejecutaron
+78 de los 79 casos del plan; 77 se aprueban (98,7 %).
+
+| Tipo | Resultado | Informe |
+|---|---|---|
+| Humo y regresión | Pasan: entorno desde cero, 405 de 405 con PostgreSQL 18.7, recorrido de 16 de 16 pasos; `verificar_roi.py` da 5 de 5 casos y Dice medio 0,8925 | [humo](reports/pruebas/humo_2026-11-29_fase_c.md), [regresión](reports/pruebas/regresion_2026-11-29_fase_c.md), [ROI](reports/roi/verificacion_roi_2026-11-29.md) |
+| Seguridad (repetida) | Igual que en la fase B: sin alertas altas; 0 datos personales en la base, el almacenamiento, el registro y el `.zip` exportado; los intentos de acceso siguen sin límite (RT-14) | [seguridad](reports/seguridad/seguridad_2026-11-29_fase_c.md) |
+| Carga y estrés (repetidos) | Pasan: con 1 usuario que procesa y 10 que navegan, 0 errores 5xx y p95 del historial 28 ms; el límite de 120 s se pasa entre 10 y 15 usuarios, igual que en la fase B. Tras el estrés la API retiene memoria (D-057, riesgo residual RT-17) | [carga y estrés](reports/rendimiento/carga_estres_2026-11-29_fase_c.md) |
+| Compatibilidad | Pasa en 4 navegadores (Edge, WebKit, Chromium y Firefox) a 1280×720, 1366×768 y 1920×1080, 12 de 12; 405 de 405 con PostgreSQL 16 y 18 y con Python 3.11 y 3.12. Windows 11 con WSL2 no se ejecutó, por no tener un equipo con Windows 11 (RD-41) | [compatibilidad](reports/compatibilidad/compatibilidad_2026-11-29_fase_c.md), [PostgreSQL 16](reports/compatibilidad/postgresql16_2026-11-29.md) |
+| Usabilidad (RU-01) | Cumplida con método alterno (RD-42): prueba interna con un integrante (T1 a T5 sin ayuda, 0 errores, aviso identificado; sin SUS) y evaluación heurística sin hallazgos bloqueantes | [usabilidad](reports/usabilidad/usabilidad_2026-11-29.md), [heurística](reports/usabilidad/evaluacion_heuristica_2026-11-29.md) |
+| Aceptación | El equipo ensayó los 9 casos con prostate_34: resultado en 45 s y Dice 0,9105. Falta la firma del Propietario | `reports/pruebas/aceptacion_2026-11-29.md` |
+
+Defectos nuevos: D-055 a D-061, todos de severidad baja. Seis se corrigieron en la 0.7.1 y D-057 se aceptó como
+riesgo residual (RD-41).
 
 ## Demostración
 
@@ -140,16 +159,17 @@ Prostate158 y PROMISE12 se descargan a mano (ver `docs/datos/procedimiento_desca
 
 ## Pendientes
 
-Lo que queda a cargo del equipo después del cierre:
+Lo que queda a cargo del equipo después de la fase C:
 
-- **RU-01:** las sesiones de usabilidad con personas reales, con el guion y el cuestionario de `reports/usabilidad/`.
-  Hasta registrarlas, RU-01 no se da por cumplido.
-- **Aceptación** de la versión final con el Propietario del Proyecto (tarea 1820).
-- **Compatibilidad:** Microsoft Edge y Windows 11 con WSL2; WebKit y PostgreSQL 16 en un equipo que los tenga.
+- **Aceptación:** la firma del Propietario del Proyecto en `reports/pruebas/aceptacion_2026-11-29.md` (tarea 1820).
+  El equipo ya ensayó los 9 casos.
 - **Demostración:** crear el Space con la guía de `docs/despliegue/`.
-- **Riesgos residuales** de la fase B: límite de intentos de acceso, cabeceras de seguridad, `/docs` público en la
+
+Windows 11 con WSL2 (CP-COM-03) no se ejecutó, por no tener un equipo con Windows 11 (RD-41). Las sesiones de
+usabilidad con 5 estudiantes ajenos y el SUS quedan como mejora posterior (RD-42).
+- **Riesgos residuales** de las fases B y C: límite de intentos de acceso, cabeceras de seguridad, `/docs` público en la
   demostración, actualización de starlette y python-multipart, trabajo colgado si se cae PostgreSQL y memoria con
-  muchas subidas grandes a la vez. Las limitaciones vigentes están en
+  muchas subidas grandes a la vez o retenida tras el estrés. Las limitaciones vigentes están en
   [`documentacion-tecnica/limitaciones.md`](documentacion-tecnica/limitaciones.md).
 
 ## Estructura
@@ -166,7 +186,7 @@ scripts/               Descarga, inventario, anonimización, control de calidad,
 tests/                 Pruebas de los scripts, carga con Locust (carga/) y recorrido en el navegador con Playwright
                        (e2e/); las del backend están en backend/tests/
 reports/               datos/, calidad/, division/, evaluacion/, rendimiento/, reproducibilidad/ (RA-01), roi/ y los
-                       informes de la fase B: pruebas/, compatibilidad/, seguridad/ y usabilidad/
+                       informes de las fases B y C: pruebas/, compatibilidad/, seguridad/ y usabilidad/
 Dockerfile             Contenedor de la demostración (interfaz compilada, API y SQLite)
 docs/gestion/          Metodología TSP, trazabilidad, registros TSP (tsp/), replanificación y cierre
 docs/ejecucion/        Requisitos, arquitectura, módulos, modelo de datos y contrato de la API
@@ -207,13 +227,13 @@ postmortem en [`docs/gestion/tsp/`](docs/gestion/tsp/).
 | 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11; ampliación del 28/11, RD-36: 56 h) | [ciclo7_postmortem.md](docs/gestion/tsp/ciclo7_postmortem.md) (cierre documental del 28/11) |
 
 - Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md).
-- [Trazabilidad T8](docs/gestion/trazabilidad.md), foto final del ciclo 7 ampliado: los 39 requisitos de la SRS con
-  su evidencia y cada caso de la fase B con su requisito y su informe; 37 implementados, RA-01 cumplido y RU-01
-  preparada, con las sesiones pendientes.
+- [Trazabilidad T9](docs/gestion/trazabilidad.md), con la fase C: los 39 requisitos de la SRS con su evidencia y
+  cada caso de las fases B y C con su requisito y su informe; 37 implementados, RA-01 cumplido y RU-01 cumplido con
+  método alterno (RD-42).
 - Replanificación de los ciclos 6 y 7: [análisis de impacto](docs/gestion/replanificacion/impacto_ciclo6.md) e
   [informe al Propietario del Proyecto](docs/gestion/replanificacion/informe_docente_ciclo6.md).
 - Cierre: [riesgos residuales](docs/gestion/cierre/riesgos_residuales.md) y
-  [registro de decisiones](docs/gestion/cierre/registro_decisiones.md) (la ampliación es RD-36). El acta de aceptación, el Informe de Fin de
+  [registro de decisiones](docs/gestion/cierre/registro_decisiones.md) (la ampliación es RD-36; la fase C, RD-40 a RD-42). El acta de aceptación, el Informe de Fin de
   Proyecto y las lecciones aprendidas son entregables del curso que se preparan fuera del repositorio.
 - Contrato de la API: [`docs/ejecucion/contrato_api.md`](docs/ejecucion/contrato_api.md).
 

@@ -14,9 +14,10 @@ import NoEncontrada from './pages/NoEncontrada.jsx';
 export default function App() {
   return (
     <Routes>
+      {/* El acceso (CU01) ocupa la pantalla completa, sin la barra lateral del marco */}
+      <Route path="/acceso" element={<Acceso />} />
       <Route element={<Layout />}>
         <Route path="/" element={<Inicio />} />
-        <Route path="/acceso" element={<Acceso />} />
         <Route element={<RutaProtegida />}>
           <Route path="/cargar" element={<Cargar />} />
           <Route path="/estudios" element={<MisEstudios />} />

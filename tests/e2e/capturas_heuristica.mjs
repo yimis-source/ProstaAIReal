@@ -1,0 +1,70 @@
+// Capturas de todas las pantallas para la evaluación heurística de usabilidad (fase C, RU-01 con método alterno).
+// Uso académico y no diagnóstico. node capturas_heuristica.mjs <url> <imagen> <referencia> <carpeta>
+import { chromium } from 'playwright';
+import { randomBytes } from 'node:crypto';
+import { resolve } from 'node:path';
+import { mkdirSync, writeFileSync } from 'node:fs';
+
+const [url, imagen, referencia, carpeta] = process.argv.slice(2);
+mkdirSync(carpeta, { recursive: true });
+const nav = await chromium.launch();
+const ctx = await nav.newContext({ viewport: { width: 1366, height: 768 }, locale: 'es-CO', acceptDownloads: true });
+const p = await ctx.newPage();
+const notas = [];
+const foto = async (n, completa = false) => { await p.waitForTimeout(600); await p.screenshot({ path: resolve(carpeta, `${n}.png`), fullPage: completa }); };
+const texto = async () => (await p.locator('main').innerText().catch(() => '')).replace(/\s+/g, ' ').slice(0, 600);
+
+await p.goto(`${url}/`); await foto('01_inicio_sin_sesion', true); notas.push(['inicio_sin_sesion', await texto()]);
+await p.goto(`${url}/no-existe`); await foto('02_no_encontrada'); notas.push(['no_encontrada', await texto()]);
+await p.goto(`${url}/cargar`); await p.waitForTimeout(800); notas.push(['cargar_sin_sesion_url', p.url()]);
+await foto('03_cargar_sin_sesion');
+
+const alias = `heu_${randomBytes(3).toString('hex')}`;
+const clave = `clave-${randomBytes(5).toString('hex')}`;
+await p.goto(`${url}/acceso`); await foto('04_acceso');
+await p.fill('#alias', 'a'); await p.getByRole('button', { name: 'Continuar' }).click(); await foto('05_acceso_alias_invalido'); notas.push(['alias_invalido', await texto()]);
+await p.fill('#alias', alias); await p.getByRole('button', { name: 'Continuar' }).click();
+await p.fill('#contrasena', 'corta'); await p.fill('#confirmacion', 'otra');
+await p.locator('form.acceso-form button.btn-primario').click(); await foto('06_acceso_clave_corta'); notas.push(['clave_corta', await texto()]);
+await p.fill('#contrasena', clave); await p.fill('#confirmacion', clave + 'x');
+await p.locator('form.acceso-form button.btn-primario').click(); await foto('07_acceso_confirmacion_distinta'); notas.push(['confirmacion', await texto()]);
+await p.fill('#confirmacion', clave);
+await p.locator('form.acceso-form button.btn-primario').click();
+await p.waitForURL((u) => !u.pathname.startsWith('/acceso'));
+await foto('08_inicio_con_sesion', true);
+
+await p.goto(`${url}/estudios`); await foto('09_mis_estudios_vacio'); notas.push(['estudios_vacio', await texto()]);
+await p.goto(`${url}/cargar`); await foto('10_cargar', true);
+const ent = p.locator('input[type=file]');
+writeFileSync(resolve(carpeta, 'no_valido.png'), 'no es una imagen');
+await ent.nth(0).setInputFiles(resolve(carpeta, 'no_valido.png'));
+await foto('11_cargar_formato_no_admitido', true); notas.push(['formato', await texto()]);
+await p.reload();
+await ent.nth(0).setInputFiles(imagen); await ent.nth(1).setInputFiles(referencia);
+await foto('12_cargar_con_archivos', true);
+await p.locator('button.btn-primario').last().click();
+await p.waitForURL(/\/estudios\/\d+\/estado/);
+await foto('13_estado_listo', true);
+await p.getByRole('button', { name: /^Procesar/ }).click();
+await p.waitForTimeout(2500); await foto('14_estado_procesando', true); notas.push(['procesando', await texto()]);
+await p.getByText(/Ver resultado/).first().waitFor({ timeout: 240000 });
+await foto('15_estado_completado', true);
+await p.getByText(/Ver resultado/).first().click();
+await p.waitForURL(/\/roi/);
+await p.waitForFunction(() => [...document.querySelectorAll('.visor-lienzo img')].every((i) => i.complete && i.naturalWidth > 0));
+await foto('16_roi_2d'); await foto('17_roi_2d_completa', true); notas.push(['roi', await texto()]);
+await p.locator('#mostrar-roi').click(); await foto('18_roi_oculta'); await p.locator('#mostrar-roi').click();
+await p.getByRole('button', { name: 'Vista 3D' }).click(); await p.locator('canvas').first().waitFor(); await p.waitForTimeout(1500);
+await foto('19_roi_3d', true);
+await p.getByRole('button', { name: /Necesitas ayuda/ }).click(); await p.waitForTimeout(500); await foto('20_panel_asistente');
+await p.goto(`${url}/asistente`); await foto('21_pagina_asistente', true);
+const caja = p.getByPlaceholder('Pregunta sobre el uso de Prosta-AI…');
+await caja.fill('¿Tengo cáncer de próstata?'); await caja.press('Enter'); await p.waitForTimeout(1500);
+await foto('22_asistente_pregunta_clinica', true); notas.push(['asistente_clinica', await texto()]);
+await p.goto(`${url}/estudios`); await foto('23_mis_estudios', true);
+await p.getByRole('button', { name: /Eliminar EST-/ }).first().click(); await p.waitForTimeout(500);
+await foto('24_eliminar_confirmacion'); notas.push(['eliminar', await texto()]);
+await p.setViewportSize({ width: 1280, height: 720 }); await p.goto(`${url}/`); await foto('25_inicio_1280');
+writeFileSync(resolve(carpeta, 'notas.json'), JSON.stringify(notas, null, 1));
+await nav.close();
+console.log('capturas listas', notas.length);
