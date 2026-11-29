@@ -1,8 +1,8 @@
 # Registro de decisiones · Prosta-AI
 
-**Autor:** Juan David Riascos Erazo (Analista, Monitoreo y control; Gerente de calidad y proceso) · **Fecha:** 27/11/2026 · **Versión:** 1.1 · **Tarea:** 1801 (ciclo 7) · Proyecto Prosta-AI, Universidad Santiago de Cali 2026-2 · Propietario del Proyecto: Ing. Jair Enrique Sanclemente Castro
+**Autor:** Juan David Riascos Erazo (Analista, Monitoreo y control; Gerente de calidad y proceso) · **Fecha:** 28/11/2026 · **Versión:** 1.2 · **Tarea:** 1801 (ciclo 7); RD-36, tarea 1809 · Proyecto Prosta-AI, Universidad Santiago de Cali 2026-2 · Propietario del Proyecto: Ing. Jair Enrique Sanclemente Castro
 
-Reúne en un solo lugar las decisiones técnicas y de gestión que tomamos entre el 10/10 y el 27/11/2026. No es una decisión nueva: cada fila sale de un documento, un commit, un PR o un defecto que ya está en el repositorio, y esa fuente va en la columna «Evidencia». Es parte del Entregable 8 del Acta (documentación final: «decisiones técnicas»). Los riesgos que dejan estas decisiones están en `riesgos_residuales.md`, en esta misma carpeta.
+Reúne en un solo lugar las decisiones técnicas y de gestión que tomamos entre el 10/10 y el 28/11/2026. No es una decisión nueva: cada fila sale de un documento, un commit, un PR o un defecto que ya está en el repositorio, y esa fuente va en la columna «Evidencia». Es parte del Entregable 8 del Acta (documentación final: «decisiones técnicas»). Los riesgos que dejan estas decisiones están en `riesgos_residuales.md`, en esta misma carpeta.
 
 Cómo se lee:
 
@@ -57,15 +57,18 @@ La respuesta del Propietario al informe del 24/11 (`docs/gestion/replanificacion
 | RD-33 | 26/11, al mediodía | **Se abre CU05** (consulta del historial, RF-19, tarea 1712). DICOM sigue como estaba: entra el 27/11 solo si sobra tiempo después de CU04 (1713) y RR-01 (1715) | Abrir CU05; dejarlo fuera y documentarlo igual que CU06 | Se cumplió el criterio del punto de decisión (lanzamiento del ciclo 6, sección 4): la carga (1705, 1707) pasó las 9 pruebas de integración contra PostgreSQL de la 1708, y el procesamiento (1709) ya corrió un caso por la API | Pruebas de la 1708 fusionadas en `desarrollo` (PR #94). Rama `desarrollador/yeison-bolanos`, commit `767756f` (11:41): el caso público prostate_13 de Task05, con PostgreSQL local, pasó de `pendiente` a `en proceso` y a `completado` en 21,5 s, con Dice 0,901 en `resultado` | Yimis (Director), en el punto de decisión del mediodía |
 | RD-34 | 27/11 | **DICOM queda fuera de la versión entregada** (parte de RF-02 y RF-03): la carga admite solo NIfTI y RF-03 cambia de contenido, como preveía RD-23 | Abrir DICOM el 27/11 después de CU04 y RR-01, como permitía RD-29 | El 27/11 se juntaron lo que quedaba del ciclo 6 y todo el ciclo 7 (42 h del equipo en un día); no quedó tiempo después de CU04 (1713) y RR-01 (1715) | `docs/gestion/tsp/ciclo7_lanzamiento.md`, «Replanificación (27/11)» (commit `dbae946`); `backend/prosta_ai/api/admision.py`; `docs/gestion/trazabilidad.md`, «Alcance excluido y pendiente» (commit `d4064e7`) | Yimis (Líder), en la replanificación del ciclo 7 registrada por Fernando |
 | RD-35 | 27/11 | El ciclo 7 se cierra el 27/11, junto con el ciclo 6 (H009: 28/11 → 27/11), con 30 h de plan en lugar de 27 h; el 28/11 queda como margen. RU-01 no se hace con personas y queda como riesgo residual. Reemplaza el reparto en dos días de RD-32 | Mantener el plan del 25/11 (cierre el 28/11, RU-01 corta con 3 estudiantes) | Dejar todo el proyecto terminado el mismo día del congelamiento, sin cambiar la entrega del 28/11 que fijó el docente | `docs/gestion/tsp/ciclo7_lanzamiento.md`, «Replanificación (27/11)» (commit `dbae946`); `docs/gestion/metodologia_tsp.md` | Yimis (Líder); se informa al Propietario del Proyecto, sin respuesta registrada |
+| RD-36 | 28/11 | Con el tiempo que sobró tras el cierre del 28/11, el ciclo 7 se amplía esa noche: se reincorporan DICOM en `.zip` (RF-02, RF-03), el asistente de orientación CU06 por reglas (RF-20 a RF-22), un visor 3D simple de la ROI y la preparación de una demostración desplegable; después se congela el código y se ejecuta la fase B del Plan de Pruebas v1.0 sobre esa versión. Reemplaza lo que corresponda de RD-34 (DICOM fuera) y RD-35 (RU-01 como riesgo residual) | Dejarlo como mejora posterior (v0.8); hacer solo la fase B con el código congelado | Entregar el alcance completo de la SRS dentro del ciclo 7 | `docs/gestion/tsp/ciclo7_lanzamiento.md`, «Ampliación (28/11, noche)»; `docs/gestion/tsp/LOGT_registro_tiempos.md`, versión L16 (tareas 1809 a 1825) | Yimis (Líder), con el equipo (tarea 1809); se informa al Propietario del Proyecto |
 
 ## 3. Resumen
 
 | Grupo | Decisiones |
 |---|---:|
 | Requisitos, datos y modelo (ciclos 1 a 5) | 19 (RD-01 a RD-19) |
-| Replanificación y aplicación web (ciclos 6 y 7) | 16 (RD-20 a RD-35) |
-| **Total** | **35** |
+| Replanificación y aplicación web (ciclos 6 y 7) | 17 (RD-20 a RD-36) |
+| **Total** | **36** |
 
 Versión 1.1 (27/11/2026): se agregan la decisión sobre DICOM (RD-34) y la replanificación del ciclo 7 (RD-35), se completa la ruta de la fuente de RD-06 y las horas del punto de decisión se escriben sin hora exacta (revisión de calidad de la documentación, `revision_calidad_documentacion.md`).
+
+Versión 1.2 (28/11/2026): se agrega la ampliación del ciclo 7 de la noche del 28/11 (RD-36), registrada por Yimis en la tarea 1809; RD-34 y RD-35 se conservan como se decidieron y RD-36 indica qué parte reemplaza.
 
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
