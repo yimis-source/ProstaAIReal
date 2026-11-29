@@ -100,6 +100,28 @@ Por el redondeo, los porcentajes del ciclo suman 99,9 %. Nadie pasa del 30 % de 
 | Cambian RD-34 y RD-35 | RD-36 los reemplaza en lo que corresponde; el acta de aceptación y el informe final se actualizan en la 1819–1821 |
 | Se informa al Propietario del Proyecto | La aceptación con el Propietario (1820) se hace sobre la versión final |
 
+### Fase C del Plan de Pruebas (29/11, después del cierre; RD-40)
+
+Registrada por Yimis (Líder). La fase C se adelantó al 29/11, después del cierre del ciclo 7, y se ejecutó sobre la misma versión `v0.7-ciclo7` (commit `2e7c6b9`, mismo código que `c51cfc6`). Sus correcciones forman la versión 0.7.1, con la etiqueta `v0.7.1`. Decisiones RD-40 a RD-42 en `docs/gestion/cierre/registro_decisiones.md`.
+
+| ID | Tarea | Responsable | Fecha | Plan h |
+|---|---|---|---|---:|
+| C1 | Integración, plan de pruebas en el repositorio y etiquetas `v0.7-ciclo7` y `v0.7.1` | Yimis | 29/11 | 1 |
+| C2 | Seguridad repetida sobre la versión final y revisión de datos personales (P6) | Juan / Fernando | 29/11 | 1,5 |
+| C3 | Carga y estrés repetidos (CP-CAR-03, CP-EST-01 a 04) y CP-REG-02 | Fernando / Yeison | 29/11 | 2,5 |
+| C4 | Compatibilidad: Edge, WebKit, Firefox y PostgreSQL 16 | Sergio / Yeison | 29/11 | 3 |
+| | **Total de la fase C** | | | **8** |
+
+**Qué se ejecutó y resultado.**
+
+- **C2:** CP-SEG-01 a 12 dan lo mismo que en la fase B: sin alertas altas, CP-SEG-10 sigue sin pasar (RT-14) y P6 no encuentra datos personales. CP-REG-01 da 405 de 405, el humo 16 de 16 y CP-REG-02 pasa con observación: `verificar_roi.py` da 5 de 5 casos y Dice medio 0,8925; PROMISE12 no se pudo comparar en este equipo (D-061, corregido). D-055 (generador de `.zip` de prueba) corregido.
+- **C3:** CP-CAR-03 pasa sin errores 5xx (p95 del historial 28 ms); CP-EST-01 y 02 pasan; CP-EST-03 pasa en parte, igual que en la fase B (D-053); CP-EST-04 pasa en parte por la memoria retenida tras el estrés (D-057, aceptado en RT-17, RD-41).
+- **C4:** recorrido de CU01 a CU06 en Edge, WebKit, Chromium y Firefox a 3 resoluciones, 12 de 12, tras corregir D-056 (ícono de la aplicación). PostgreSQL 16.16 con Python 3.12 y 3.11: 405 de 405. Windows 11 con WSL2 (CP-COM-03) no se ejecutó (RD-41). Las correcciones de usabilidad D-058 a D-060 se verificaron con el mismo recorrido, 12 de 12.
+- **1817 (RU-01):** cerrada con método alterno (RD-42): prueba interna con Fernando (dato del equipo: T1 a T5 sin ayuda en 45 min, 0 errores, aviso identificado, sin SUS) y evaluación heurística sin hallazgos bloqueantes.
+- **1820 (aceptación):** el equipo ensayó los 9 casos con prostate_34 (dato del equipo: resultado en 45 s, Dice 0,9105). Espera la firma del Propietario en `reports/pruebas/aceptacion_2026-11-29.md`.
+
+Resultado: 78 de 79 casos ejecutados y 77 aprobados (98,7 %). Defectos nuevos D-055 a D-061, todos de severidad baja: 6 corregidos y D-057 aceptado. El informe es `reports/pruebas/informe_fase_c_2026-11-29.md`.
+
 ## 1. Contexto
 
 El ciclo 7 es el último del proyecto: documentación final, lecciones aprendidas y acta de aceptación (Entregable 8, hito H009). Ya quedó replanificado en el lanzamiento del ciclo 6 (`ciclo6_lanzamiento.md`, sección 2) y en el análisis de impacto de Juan (`docs/gestion/replanificacion/impacto_ciclo6.md`, tarea 1701), así que aquí no se repite la replanificación, solo se resume:
