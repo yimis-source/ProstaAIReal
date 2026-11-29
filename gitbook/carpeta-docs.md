@@ -15,4 +15,4 @@ Junto a cada enlace de este libro aparece la ruta exacta del archivo dentro del 
 | `docs/diseno/` | Diseño del visor y textos de la región de interés. |
 | `docs/despliegue/` | Guía de la demostración académica en Hugging Face Spaces. |
 | `docs-tecnicos/` | Modelo preentrenado y licencias. |
-| `reports/` | Resultados de los scripts: datos, calidad, división, evaluación del modelo, rendimiento (RR-01, carga y estrés), reproducibilidad (RA-01) y ROI; informes de la fase B en `pruebas/`, `compatibilidad/`, `seguridad/` y `usabilidad/`. |
+| `reports/` | Resultados de los scripts: datos, calidad, división, evaluación del modelo, rendimiento (RR-01, carga y estrés), reproducibilidad (RA-01) y ROI; informes de las fases B y C en `pruebas/`, `compatibilidad/`, `seguridad/` y `usabilidad/`. |
