@@ -387,3 +387,8 @@ section p + p.tarjeta-nota { margin-top: 14px; }
 .carga-listo { display: inline-flex; align-items: center; gap: 8px; color: var(--suave); font-size: 14px; }
 .carga-listo .icono { color: var(--teal); }
 .tarjeta-teal .icono { margin-bottom: 6px; }
+
+.estado-mensaje { min-height: 64px; }
+.estado-mensaje .mensaje { margin: 12px 0; }
+.progreso-valor { font-variant-numeric: tabular-nums; min-width: 44px; text-align: right; }
+.progreso-texto span:first-child { min-width: 0; }
