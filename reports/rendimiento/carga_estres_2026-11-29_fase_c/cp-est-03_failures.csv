@@ -1,0 +1,6 @@
+Method,Name,Error,Occurrences,First Seen,Last Seen
+GET,/api/estudios (historial),HTTPError('500 Server Error: Internal Server Error for url: /api/estudios (historial)'),50,2026-11-29T17:32:22Z,2026-11-29T17:33:19Z
+GET,/api/trabajos/[id],HTTPError('500 Server Error: Internal Server Error for url: /api/trabajos/[id]'),90,2026-11-29T17:32:21Z,2026-11-29T17:33:20Z
+GET,/api/estudios (historial),RemoteDisconnected('Remote end closed connection without response'),1,2026-11-29T17:36:28Z,2026-11-29T17:36:28Z
+GET,/api/trabajos/[id]/corte/[i],HTTPError('500 Server Error: Internal Server Error for url: /api/trabajos/[id]/corte/[i]'),2,2026-11-29T17:32:20Z,2026-11-29T17:32:20Z
+GET,/api/trabajos/[id]/corte/[i],"ConnectionResetError(104, 'Connection reset by peer')",1,2026-11-29T17:32:20Z,2026-11-29T17:32:20Z

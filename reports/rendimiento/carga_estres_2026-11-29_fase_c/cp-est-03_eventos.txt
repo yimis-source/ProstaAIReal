@@ -1,0 +1,10 @@
+detenido 12:32:20
+110|en proceso
+111|pendiente
+112|pendiente
+waiting for server to shut down.... done
+server stopped
+PostgreSQL activo en localhost:5434 (base prosta_ai, usuario prosta)
+reiniciado 12:33:21
+colgados al final:
+110|en proceso|2026-11-29 12:32:10.526482-05|
