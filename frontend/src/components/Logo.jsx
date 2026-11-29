@@ -1,11 +1,11 @@
-import Icono from './Iconos.jsx';
+import emblema from '../assets/emblema.png';
 
-// Marca de Prosta-AI: recuadro azul con el marco de la ROI y el nombre (cu00_inicio.svg)
+// Marca de Prosta-AI: el emblema del logo (próstata con la red y el punto de análisis) y el nombre, con «AI» en teal
 export default function Logo({ claro = false }) {
   return (
     <span className={`logo${claro ? ' logo-claro' : ''}`}>
-      <span className="logo-icono"><Icono nombre="marco" tamano={20} /></span>
-      <span className="logo-texto">Prosta-AI</span>
+      <img className="logo-emblema" src={emblema} alt="" width="40" height="40" />
+      <span className="logo-texto">Prosta<span className="logo-ai">-AI</span></span>
     </span>
   );
 }

@@ -118,43 +118,49 @@ export default function Estado() {
             </div>
             <EtiquetaEstado estado={estado} />
           </div>
-          {trabajo && (
+          {/* La barra, el mensaje y las etapas están siempre en su sitio: al procesar solo cambian sus valores */}
+          {estudio.estado !== 'no compatible' && (
             <div className={`progreso${trabajo && !ESTADOS_FINALES.includes(trabajo.estado) && avance(trabajo) === 0 ? ' progreso-indeterminado' : ''}`}>
               <div className="progreso-texto">
-                <span>{trabajo.estado === 'completado' ? 'Ejecución finalizada'
-                  : trabajo.estado === 'fallido' ? 'Ejecución detenida'
-                    : trabajo.estado === 'pendiente' ? 'En cola' : 'Procesando…'}</span>
-                <span>{avance(trabajo)} %</span>
+                <span>{!trabajo ? 'Listo para procesar'
+                  : trabajo.estado === 'completado' ? 'Ejecución finalizada'
+                    : trabajo.estado === 'fallido' ? 'Ejecución detenida'
+                      : trabajo.estado === 'pendiente' ? 'En cola' : 'Procesando…'}</span>
+                <span className="progreso-valor">{avance(trabajo)} %</span>
               </div>
-              <div className={`progreso-barra${trabajo.estado === 'fallido' ? ' progreso-error' : ''}`} role="progressbar"
+              <div className={`progreso-barra${trabajo?.estado === 'fallido' ? ' progreso-error' : ''}`} role="progressbar"
                 aria-valuemin={0} aria-valuemax={100} aria-valuenow={avance(trabajo)} aria-label="Avance del procesamiento">
                 <span style={{ width: `${avance(trabajo)}%` }} />
               </div>
             </div>
           )}
-          {estudio.estado === 'no compatible' && (
-            <Mensaje tipo="info">El estudio no es compatible y no se puede procesar.</Mensaje>
-          )}
-          {!trabajo && estudio.estado === 'listo para procesar' && (
-            <Mensaje tipo="ok">El estudio se cargó y está listo para procesar.</Mensaje>
-          )}
-          {trabajo && !ESTADOS_FINALES.includes(trabajo.estado) && (
-            <p className="nota" role="status">
-              {trabajo.estado === 'pendiente' ? 'En cola: el procesamiento empieza en breve.' : 'Procesando…'} La
-              pantalla se actualiza cada 2 segundos.
-            </p>
-          )}
-          {trabajo?.estado === 'fallido' && (
-            <Mensaje>
-              {trabajo.etapa_fallida && <strong>Falló la etapa «{capitalizar(trabajo.etapa_fallida)}». </strong>}
-              {trabajo.mensaje_error || 'El procesamiento no se pudo completar.'} Puedes revisar el archivo y
-              procesar de nuevo.
-            </Mensaje>
-          )}
-          {trabajo?.estado === 'completado' && (
-            <Mensaje tipo="ok">El procesamiento terminó. La región de interés está lista para revisar.</Mensaje>
-          )}
-          {trabajo && <Etapas etapas={trabajo.etapas} />}
+          <div className="estado-mensaje">
+            {estudio.estado === 'no compatible' && (
+              <Mensaje tipo="info">El estudio no es compatible y no se puede procesar.</Mensaje>
+            )}
+            {!trabajo && estudio.estado === 'listo para procesar' && (
+              <Mensaje tipo="ok">El estudio se cargó y está listo para procesar.</Mensaje>
+            )}
+            {trabajo && !ESTADOS_FINALES.includes(trabajo.estado) && (
+              <Mensaje tipo="info">
+                <span role="status">
+                  {trabajo.estado === 'pendiente' ? 'En cola: el procesamiento empieza en breve.' : 'Procesando…'} La
+                  pantalla se actualiza cada 2 segundos.
+                </span>
+              </Mensaje>
+            )}
+            {trabajo?.estado === 'fallido' && (
+              <Mensaje>
+                {trabajo.etapa_fallida && <strong>Falló la etapa «{capitalizar(trabajo.etapa_fallida)}». </strong>}
+                {trabajo.mensaje_error || 'El procesamiento no se pudo completar.'} Puedes revisar el archivo y
+                procesar de nuevo.
+              </Mensaje>
+            )}
+            {trabajo?.estado === 'completado' && (
+              <Mensaje tipo="ok">El procesamiento terminó. La región de interés está lista para revisar.</Mensaje>
+            )}
+          </div>
+          {estudio.estado !== 'no compatible' && <Etapas etapas={trabajo?.etapas || []} />}
           {trabajo?.fecha_inicio && (
             <p className="detalle-pie">
               <Icono nombre="reloj" tamano={16} />

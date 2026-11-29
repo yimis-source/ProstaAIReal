@@ -18,12 +18,14 @@
 @keyframes punto-vivo { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* Entrada de cada pantalla (Layout.jsx reinicia la clase al cambiar de ruta) */
-.pagina-entrada > * { animation: subir-aparecer var(--lenta) var(--curva) both; }
+/* Solo fundido: el contenido no se desplaza; lo que se mueve son las barras (progreso y línea de pasos) */
+.pagina-entrada > * { animation: aparecer var(--media) ease-out both; }
 
 /* Aparición escalonada de tarjetas, filas y etapas */
-.tarjetas > *, .resumen-cifras > *, .tabla tbody tr, .etapa, .sugerencias > *, .lista-archivos > * {
+.tarjetas > *, .resumen-cifras > *, .tabla tbody tr, .sugerencias > *, .lista-archivos > * {
   animation: subir-aparecer var(--lenta) var(--curva) both;
 }
+.etapa { animation: aparecer var(--media) ease-out backwards; }
 .tarjetas > :nth-child(2), .resumen-cifras > :nth-child(2), .tabla tbody tr:nth-child(2), .etapa:nth-child(2) { animation-delay: 60ms; }
 .tarjetas > :nth-child(3), .resumen-cifras > :nth-child(3), .tabla tbody tr:nth-child(3), .etapa:nth-child(3) { animation-delay: 120ms; }
 .tabla tbody tr:nth-child(4), .etapa:nth-child(4) { animation-delay: 180ms; }
@@ -55,23 +57,28 @@
 /* Indicador de pasos */
 .paso-num { transition: background-color var(--media), color var(--media), border-color var(--media); }
 .paso-hecho .paso-num { animation: marcar var(--lenta) var(--curva) both; }
+.paso:nth-child(2).paso-hecho .paso-num { animation-delay: 350ms; }
 .paso-actual .paso-num { animation: latido 2.4s ease-in-out infinite; }
 .paso-linea { transition: background-color var(--lenta); }
 
 /* Progreso del procesamiento */
-.progreso-barra span { transition: width 700ms var(--curva); }
-.progreso-indeterminado span { width: 40% !important; animation: barra-indeterminada 1.4s ease-in-out infinite; }
+@keyframes crecer-ancho { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.progreso-barra span { transform-origin: left center; transition: width 700ms var(--curva); animation: crecer-ancho 900ms var(--curva) 150ms both; }
+.paso-linea-hecha { transform-origin: left center; animation: crecer-ancho 700ms var(--curva) both; }
+.paso:nth-child(2) .paso-linea-hecha { animation-delay: 350ms; }
+.progreso-indeterminado .progreso-barra span { width: 40% !important; animation: barra-indeterminada 1.4s ease-in-out infinite; }
 .etapa-en-proceso .etapa-icono::after {
   content: ''; position: absolute; inset: -3px; border-radius: 50%; border: 2px solid transparent;
   border-top-color: var(--primario); animation: girar .9s linear infinite;
 }
 .etapa-icono { position: relative; }
-.etapa-completado .etapa-icono { animation: marcar var(--lenta) var(--curva) both; }
+.etapa-completado .etapa-icono { animation: marcar var(--lenta) var(--curva) backwards; }
 .estado-api-ok .punto, .chip-teal .punto, .lateral-entorno .punto { animation: punto-vivo 2.6s ease-in-out infinite; }
 
 /* Visor de la ROI */
 .visor-capa { transition: opacity var(--media); }
-.visor-lienzo img { animation: aparecer var(--media) both; }
+/* backwards: al terminar no fija la opacidad, así el control de opacidad de la ROI sigue mandando */
+.visor-lienzo img { animation: aparecer var(--media) backwards; }
 .interruptor-pista { transition: background-color var(--media); }
 .interruptor-pista::after { transition: transform var(--media) var(--curva); }
 
@@ -86,7 +93,8 @@
 .asistente-panel { animation: entrar-derecha var(--media) var(--curva) both; }
 .asistente-abrir { transition: transform var(--media) var(--curva), box-shadow var(--media); }
 .asistente-abrir:hover { transform: translateY(-2px); box-shadow: 0 10px 24px -8px rgba(30, 58, 138, .55); }
-.mensaje-asistente, .chat-mensaje, .mensaje { animation: subir-aparecer var(--media) var(--curva) both; }
+.mensaje-asistente, .chat-mensaje { animation: subir-aparecer var(--media) var(--curva) both; }
+.mensaje { animation: aparecer var(--media) ease-out backwards; }
 
 /* Zona de carga */
 .zona { transition: background-color var(--media), border-color var(--media), transform var(--media) var(--curva); }
