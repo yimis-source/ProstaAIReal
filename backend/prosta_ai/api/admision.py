@@ -46,6 +46,8 @@ class NiftiAdmitido:
     contenido: bytes  # bytes que se guardan antes de limpiar la cabecera
     imagen: nib.Nifti1Image | nib.Nifti2Image
     formato: str = "NIfTI"  # "DICOM" si llegó como .zip
+    # Bytes subidos (el .zip en DICOM): es lo que cuenta para los límites de RF-03
+    tamano_subido: int = 0
 
     @property
     def comprimido(self) -> bool:
@@ -120,7 +122,7 @@ def comprobar_nifti(
         np.asanyarray(imagen.dataobj)
     except Exception:
         raise ArchivoRechazado(MSG_DANADO)
-    return NiftiAdmitido(extension, contenido, imagen)
+    return NiftiAdmitido(extension, contenido, imagen, tamano_subido=len(contenido))
 
 
 def comprobar_dicom(contenido: bytes) -> NiftiAdmitido:
@@ -140,7 +142,7 @@ def comprobar_dicom(contenido: bytes) -> NiftiAdmitido:
     except DicomInvalido as exc:
         raise ArchivoRechazado(exc.message)
     imagen = nib.Nifti1Image.from_bytes(gzip.decompress(nii))
-    return NiftiAdmitido(".nii.gz", nii, imagen, formato="DICOM")
+    return NiftiAdmitido(".nii.gz", nii, imagen, formato="DICOM", tamano_subido=len(contenido))
 
 
 def comprobar_imagen(nombre: str | None, contenido: bytes, max_descomprimido: int) -> NiftiAdmitido:

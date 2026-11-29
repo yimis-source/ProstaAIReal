@@ -60,7 +60,8 @@ async def cargar(
             admitidos["referencia"] = await _admitir(referencia[0], settings, comprobar_referencia)
     except ArchivoRechazado as exc:
         raise HTTPException(422, exc.mensaje)
-    total = sum(len(a.contenido) for a in admitidos.values())
+    # En DICOM cuenta el .zip que se subió, no el NIfTI convertido
+    total = sum(a.tamano_subido for a in admitidos.values())
     if total > settings.max_estudio_bytes:
         raise HTTPException(
             422, f"El estudio supera el máximo de {settings.max_estudio_mb} MB."
