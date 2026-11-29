@@ -1,6 +1,7 @@
 import { NavLink, Outlet } from 'react-router-dom';
 import Aviso from './Aviso.jsx';
 import EstadoApi from './EstadoApi.jsx';
+import Logo from './Logo.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 const ENLACES = [
@@ -16,7 +17,7 @@ export default function Layout() {
   return (
     <div className="marco">
       <header className="cabecera">
-        <NavLink to="/" className="logo">Prosta-AI</NavLink>
+        <NavLink to="/" className="logo-enlace" aria-label="Prosta-AI, ir al inicio"><Logo /></NavLink>
         <nav aria-label="Principal">
           <ul className="menu">
             {ENLACES.map(([ruta, texto]) => (

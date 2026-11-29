@@ -4,6 +4,7 @@ import { obtenerEstudio, obtenerTrabajo, procesarEstudio } from '../api/cliente.
 import { consultarTrabajo } from '../api/consultaPeriodica.js';
 import { ESTADOS_FINALES, capitalizar } from '../constantes.js';
 import ErrorApi from '../components/ErrorApi.jsx';
+import EncabezadoPagina from '../components/EncabezadoPagina.jsx';
 import Etapas from '../components/Etapas.jsx';
 import EtiquetaEstado from '../components/EtiquetaEstado.jsx';
 import Mensaje from '../components/Mensaje.jsx';
@@ -82,8 +83,8 @@ export default function Estado() {
 
   return (
     <section>
-      <h1>Estado del procesamiento</h1>
-      <p className="subtitulo">El procesamiento corre en segundo plano; esta pantalla se actualiza sola.</p>
+      <EncabezadoPagina titulo="Procesamiento del estudio" migas={[['Mis estudios', '/estudios'], ['Procesamiento']]}
+        subtitulo="El procesamiento corre en segundo plano; esta pantalla se actualiza sola." />
       <Pasos actual={2} />
       <ErrorApi error={error} />
       {!estudio && !error && <p className="nota" role="status">Consultando el estudio…</p>}
