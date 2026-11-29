@@ -1,0 +1,29 @@
+# curl -sI /
+HTTP/1.1 200 OK
+date: Sun, 29 Nov 2026 16:59:39 GMT
+server: uvicorn
+content-type: text/html; charset=utf-8
+accept-ranges: bytes
+content-length: 394
+last-modified: Sun, 29 Nov 2026 16:49:04 GMT
+etag: "a4dc2b24d6fa491f26215e510d9d68cc"
+
+# curl -sI /api/salud
+HTTP/1.1 404 Not Found
+date: Sun, 29 Nov 2026 16:59:39 GMT
+server: uvicorn
+content-length: 36
+content-type: application/json
+
+# métodos
+TRACE /api/salud -> 404
+PUT /api/salud -> 404
+PATCH /api/salud -> 404
+DELETE /api/salud -> 404
+TRACE / -> 405
+POST / -> 405
+GET /docs -> 200 text/html; charset=utf-8     <!DOCTYPE html>    <html>    <head>    <link type="t
+GET /redoc -> 200 text/html; charset=utf-8     <!DOCTYPE html>    <html>    <head>    <title>Prosta
+GET /openapi.json -> 200 application/json {"openapi":"3.1.0","info":{"title":"Prosta-AI","version":"0.
+GET /.env -> 200 text/html; charset=utf-8 <!doctype html><html lang="es">  <head>    <meta charset=
+GET /../../etc/passwd -> 200 text/html; charset=utf-8 <!doctype html><html lang="es">  <head>    <meta charset=
