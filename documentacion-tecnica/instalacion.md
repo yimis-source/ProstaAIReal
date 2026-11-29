@@ -9,7 +9,7 @@ otra carpeta.
 - [uv](https://docs.astral.sh/uv/) o `venv` + `pip`.
 - Sin GPU: PyTorch se instala desde el índice de CPU (`[tool.uv.sources]` apunta a `pytorch-cpu`).
 - Para la aplicación web: PostgreSQL (`initdb`, `pg_ctl`, `createdb` y `psql` en el `PATH`) y Node.js 20 o
-  superior con npm.
+  superior con npm. La demostración (ver más abajo) usa SQLite y no necesita PostgreSQL.
 
 Versiones fijadas en `backend/pyproject.toml`:
 
@@ -18,7 +18,7 @@ Versiones fijadas en `backend/pyproject.toml`:
 | numpy | 1.26.4 | Arreglos de vóxeles (torch 2.5.1 y MONAI 1.4.0 no admiten numpy 2) |
 | scipy | 1.14.1 | Métricas de superficie de la evaluación |
 | nibabel | 5.3.2 | Lectura y escritura de NIfTI |
-| SimpleITK | 2.4.0 | Componentes conexos; lectura de MetaImage en scripts |
+| SimpleITK | 2.4.0 | Componentes conexos; lectura de series DICOM del `.zip`; MetaImage en scripts |
 | monai | 1.4.0 | Transformaciones, U-Net, ventana deslizante |
 | torch | 2.5.1 | Red neuronal (CPU; CUDA solo en Colab) |
 | pillow | 11.1.0 | Imagen de la ROI con aviso y PNG de los cortes |
@@ -26,12 +26,12 @@ Versiones fijadas en `backend/pyproject.toml`:
 | pydantic-settings | 2.7.1 | Variables `PROSTA_*` |
 | sqlalchemy, psycopg[binary], alembic | 2.0.36, 3.2.3, 1.14.0 | Base de datos y migraciones |
 | bcrypt, pyjwt | 4.2.1, 2.10.1 | Contraseñas y token de acceso |
-| pytest, httpx | 8.3.4, 0.28.1 | Pruebas (extra `dev`) |
+| httpx | 0.28.1 | Cliente HTTP del proveedor Ollama del asistente (dependencia de ejecución); también lo usa `TestClient` |
+| pytest | 8.3.4 | Pruebas (extra `dev`) |
 
-Solo las dependencias directas están fijadas. El repositorio no versiona `uv.lock` ni `.python-version`, así que
-las dependencias transitivas se resuelven al instalar y pueden variar de un equipo a otro (ver
-[Limitaciones](limitaciones.md)). `uv sync` crea un `backend/uv.lock` local; `.gitignore` lo excluye, así que no aparece en `git status` ni se
-versiona.
+`backend/uv.lock` está versionado: fija también las dependencias transitivas, así que `uv sync`
+instala lo mismo en todos los equipos. Si alguien cambia `backend/pyproject.toml`, regenera el lock desde
+`backend/` con `uv lock` y lo comprueba con `uv lock --check` antes del commit.
 
 ## Entorno
 
@@ -39,16 +39,15 @@ Guía completa en `docs/entorno_desarrollo.md`.
 
 ```bash
 cd backend
-uv sync --extra dev                 # crea backend/.venv con las dependencias
-uv pip install -e . --no-deps       # instala el paquete prosta_ai en modo editable
+uv sync --extra dev                 # crea backend/.venv con las versiones de uv.lock y el paquete prosta_ai
 cd ..
-backend/.venv/bin/python -c "import torch, monai, prosta_ai; print(torch.__version__, monai.__version__)"
+backend/.venv/bin/python -c "import torch, monai, prosta_ai; print(torch.__version__, monai.__version__, prosta_ai.__version__)"
+# 2.5.1+cpu 1.4.0 0.7.0
 ```
 
-`pyproject.toml` no declara `[build-system]`, así que `uv sync` instala las dependencias pero no el paquete
-`prosta_ai`. Las pruebas (`pytest.ini` añade `backend` al `sys.path`), los scripts de `scripts/`, `uvicorn` y
-`alembic` (que se arrancan desde `backend/`) funcionan igual, pero `python -m entrenamiento.evaluar` necesita el
-paquete instalado. Un `uv sync` posterior lo desinstala: repetir entonces `uv pip install -e . --no-deps`.
+`backend/pyproject.toml` declara `[build-system]` (setuptools), así que `uv sync` instala también el paquete
+`prosta_ai` en modo editable: no hace falta ningún paso aparte, y `python -m entrenamiento.evaluar` lo encuentra.
+`uv sync --locked` falla si el lock no corresponde a `pyproject.toml` (es lo que usa el `Dockerfile`).
 
 Con `venv` + `pip` (por ejemplo, Windows sin WSL) el paquete queda instalado de una vez:
 `py -3.12 -m venv backend\.venv` y
@@ -110,8 +109,14 @@ scripts/postgres_local.sh detener
 | `PROSTA_CORS_ORIGINS` | `http://localhost:5173` | Orígenes del frontend, separados por coma |
 | `PROSTA_WORKER_ACTIVO` | `true` | Arranca con la API la tarea en segundo plano que corre los trabajos pendientes (CU03) |
 | `PROSTA_WORKER_INTERVALO_S` | `2.0` | Segundos entre consultas de la tarea cuando no hay trabajos pendientes |
+| `PROSTA_FRONTEND_DIR` | sin valor | Carpeta de la interfaz compilada (`frontend/dist`); si se da, la API la sirve en `/` (demostración) |
+| `PROSTA_ASISTENTE_PROVEEDOR` | `reglas` | Asistente CU06: `reglas` (motor determinista, sin red) u `ollama` (modelo local, opcional) |
+| `PROSTA_OLLAMA_URL` | `http://localhost:11434` | Dirección de Ollama; solo con `PROSTA_ASISTENTE_PROVEEDOR=ollama` |
+| `PROSTA_OLLAMA_MODELO` | `llama3.2` | Modelo de Ollama que redacta la respuesta |
+| `PROSTA_OLLAMA_TIMEOUT_S` | `20.0` | Segundos de espera; si Ollama no responde, contesta el motor por reglas |
 
-`PROSTA_PG_PUERTO` (script del clúster) y `PROSTA_TEST_*` (pruebas, ver más abajo) no las lee `config.py`.
+`PROSTA_PG_PUERTO` (script del clúster), `PROSTA_DEMO_DATOS` y `PROSTA_DEMO_PUERTO` (script de la
+demostración) y `PROSTA_TEST_*` (pruebas, ver más abajo) no las lee `config.py`.
 
 ### Migraciones
 
@@ -136,12 +141,12 @@ Desde `backend/`, con la base migrada y `PROSTA_MODELO_DIR` apuntando a la carpe
 ```bash
 cd backend
 .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --port 8000
-curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.6.0"}
+curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.7.0"}
 ```
 
 `uvicorn` está en `backend/.venv/bin/`: sin activar el entorno hay que escribir esa ruta (o
-`.venv/bin/python -m uvicorn ...`). Use el puerto 8000: la interfaz en desarrollo envía `/api` a
-`http://localhost:8000` (ver la sección siguiente).
+`.venv/bin/python -m uvicorn ...`). La interfaz en desarrollo envía `/api` a `http://localhost:8000` salvo que se
+indique otra dirección con `VITE_API_URL` (ver la sección siguiente).
 
 ### Frontend
 
@@ -152,10 +157,45 @@ npm run dev         # http://localhost:5173
 npm run build       # genera dist/; npm run preview lo sirve en http://localhost:4173
 ```
 
-El proxy de Vite está fijo en `frontend/vite.config.js` (`proxy: { '/api': 'http://localhost:8000' }`), tanto
-para `npm run dev` como para `npm run preview`. Si la API corre en otro puerto, hay que cambiar esa línea; el
-origen del frontend debe estar en `PROSTA_CORS_ORIGINS` si se sirve desde otra dirección. Detalle de rutas y
-pantallas en `frontend/README.md`.
+`frontend/vite.config.js` envía `/api` a la dirección de `VITE_API_URL` (variable de entorno o archivo
+`frontend/.env` / `.env.local`; por defecto `http://localhost:8000`), tanto en `npm run dev` como en
+`npm run preview`. Se escribe solo la dirección base, sin `/api`:
+
+```bash
+VITE_API_URL=http://localhost:8010 npm run dev   # API en el puerto 8010
+```
+
+El origen del frontend debe estar en `PROSTA_CORS_ORIGINS` si se sirve desde otra dirección. `npm ci` instala
+también three.js, que usa el visor 3D. Detalle de rutas y pantallas en `frontend/README.md`.
+
+## Demostración en un solo proceso
+
+Para mostrar la aplicación sin PostgreSQL ni Vite, `scripts/arrancar_demo.sh` aplica las migraciones en SQLite y
+arranca uvicorn en `0.0.0.0`; la API sirve además la interfaz compilada en `/`. Lo usa el `Dockerfile` de la raíz
+(Hugging Face Spaces, guía en `docs/despliegue/demo_huggingface.md`) y sirve también sin contenedor:
+
+```bash
+(cd frontend && npm ci && npm run build)                 # interfaz en frontend/dist
+(cd backend && uv sync --locked)                         # entorno con las versiones de uv.lock
+backend/.venv/bin/python scripts/descargar_modelo.py     # pesos en modelos/ (no se versionan)
+
+PYTHON=backend/.venv/bin/python \
+PROSTA_SECRET_KEY="$(python3 -c 'import secrets; print(secrets.token_urlsafe(48))')" \
+PROSTA_DEMO_DATOS=/tmp/prosta-demo \
+scripts/arrancar_demo.sh                                 # http://localhost:7860
+```
+
+| Variable | Valor por defecto | Uso |
+|---|---|---|
+| `PROSTA_SECRET_KEY` | obligatoria | 32 caracteres o más y distinta de la de desarrollo; si no, el script no arranca |
+| `PROSTA_DEMO_DATOS` | `${TMPDIR:-/tmp}/prosta-demo` | Carpeta de la base `prosta_demo.db` y del almacenamiento; se borra a mano al terminar |
+| `PROSTA_DEMO_PUERTO` | `7860` | Puerto de uvicorn |
+| `PROSTA_FRONTEND_DIR` | `frontend/dist` | Interfaz compilada; si no existe, avisa y sirve solo la API |
+| `PROSTA_MODELO_DIR` | `modelos` | Carpeta de pesos (la que contiene `prostate_mri_anatomy/`) |
+| `PYTHON` | `python` | Intérprete con el entorno del backend |
+
+El asistente queda en `reglas` (no llama a ningún servicio). En el contenedor los datos viven en el disco del
+Space y se pierden al reiniciarlo: es solo una demostración, con casos públicos de prueba.
 
 ## Pruebas
 
@@ -165,19 +205,21 @@ pantallas en `frontend/README.md`.
 backend/.venv/bin/python -m pytest -q
 ```
 
-Sin variables de entorno pasan 229 pruebas y se omiten 12 (las de PostgreSQL y la del modelo real). Carpetas:
+En la versión integrada del ciclo 7 (29/11), sin variables de entorno, pasan 391 pruebas y se omiten 13 (las 12
+de PostgreSQL y la del modelo real). Carpetas:
 
 - `tests/`: scripts de datos (anonimización, control de calidad, división, inventario) y de medición
   (`medir_rendimiento.py`, `medir_rr01_api.py`).
-- `backend/tests/pipeline/`: io, validadores, pipeline base, ROI, evaluación y visualización, con volúmenes
-  sintéticos (`datos_sinteticos.py`); no necesitan datos reales ni pesos.
+- `backend/tests/pipeline/`: io, lectura y conversión de DICOM, validadores, pipeline base, ROI, evaluación y
+  visualización, con volúmenes sintéticos (`datos_sinteticos.py`); no necesitan datos reales ni pesos.
 - `backend/tests/entrenamiento/`: comprobaciones de `entrenamiento/entrenar.py`.
 - `backend/tests/storage/`: almacenamiento privado y resolución de rutas de `config.py`.
 - `backend/tests/db/`: modelos, repositorios y migraciones `0001` y `0002`, con SQLite.
 - `backend/tests/processing/`: servicio de procesamiento y repositorios de trabajos con un pipeline falso; la
   toma de trabajos con dos procesos en PostgreSQL y un caso real con el modelo, ambos opcionales.
-- `backend/tests/api/`: todas las rutas con `TestClient` y SQLite (acceso, estudios, procesamiento, resultado y
-  cortes, historial, salud).
+- `backend/tests/api/`: todas las rutas con `TestClient` y SQLite (acceso, estudios NIfTI y DICOM,
+  procesamiento, resultado y cortes, malla, eliminar y exportar, historial, asistente, interfaz estática, salud).
+- `backend/tests/assistant/`: motor por reglas, filtro clínico y proveedor Ollama con un transporte falso.
 - `backend/tests/integracion/`: la API real contra PostgreSQL.
 
 ### Pruebas con PostgreSQL
@@ -193,7 +235,7 @@ PROSTA_TEST_DATABASE_URL=postgresql+psycopg://prosta@localhost:5433/prosta_ai_pr
   backend/.venv/bin/python -m pytest -q
 ```
 
-Con la variable pasan 240 y solo se omite la prueba del modelo real. Las de integración recorren la API real
+Con la variable corren también esas 12 y solo se omite la prueba del modelo real. Las de integración recorren la API real
 (cuenta, ingreso, carga con y sin referencia, rechazos, estudio ajeno) con el esquema de la migración y una
 carpeta temporal; cada una deja la base vacía (`alembic downgrade base`) y se niega a correr si el nombre de la
 base no contiene «prueba». Detalle en `backend/tests/integracion/README.md`.
@@ -214,3 +256,8 @@ PROSTA_TEST_MODELO_DIR=modelos \
 PROSTA_TEST_CASO=datos/Task05_Prostate/imagesTr/prostate_13.nii.gz \
   backend/.venv/bin/python -m pytest -q backend/tests/processing/test_procesamiento_real.py
 ```
+
+### Prueba de carga
+
+`tests/carga/locustfile.py` recorre la API con Locust (procesar un caso de prueba y navegar el historial), desde
+un entorno aparte `.venv-carga/` que no se versiona. Instrucciones en `tests/carga/README.md`.

@@ -1,18 +1,24 @@
 # Flujo de procesamiento
 
 El mismo pipeline sirve a la aplicación web y a los scripts. Entrada: un estudio NIfTI (3D, o 4D del que se
-toma el canal 0 = T2) y, opcionalmente, una máscara de referencia NIfTI. Salida: `imagen.nii.gz`,
+toma el canal 0 = T2), que en la aplicación también puede llegar como una serie DICOM en `.zip` y se convierte a
+NIfTI al cargarlo, y, opcionalmente, una máscara de referencia NIfTI. Salida: `imagen.nii.gz`,
 `mascara.nii.gz` (misma forma y afín), un PNG con el aviso y, si hay referencia, Dice e IoU. Lo orquesta
 `BasePipeline.run` (`backend/prosta_ai/pipeline/base.py`). Uso académico, no diagnóstico.
 
-## En la aplicación web (CU01 a CU05)
+## En la aplicación web (CU00 a CU06)
 
+0. **Inicio (CU00).** `/` presenta el proyecto, los pasos (cargar, procesar, revisar) y el aviso; con sesión
+   muestra además los últimos estudios (`GET /api/estudios`) y un acceso al asistente.
 1. **Acceso (CU01).** La pantalla `/acceso` pregunta si el alias existe (`POST /api/acceso/verificar`). Si no
    existe, crea la cuenta con contraseña y confirmación; si existe, pide la contraseña (`POST /api/acceso`). La
    API devuelve un token firmado que el navegador guarda en `sessionStorage` y envía como `Bearer`.
-2. **Carga (CU02).** En `/cargar` se elige la imagen NIfTI y, opcionalmente, la máscara de referencia. El
-   navegador revisa extensión y tamaño (50 MB por archivo, 150 MB por estudio) y la API lo vuelve a revisar
-   todo (`api/admision.py`): extensión y cabecera NIfTI, gzip completo, volumen legible. Si se admite, limpia los
+2. **Carga (CU02).** En `/cargar` se elige la imagen (NIfTI o una serie DICOM en `.zip`) y, opcionalmente, la
+   máscara de referencia NIfTI. El navegador revisa extensión y tamaño (50 MB por archivo, 150 MB por estudio) y
+   la API lo vuelve a revisar todo (`api/admision.py`): extensión y cabecera NIfTI, gzip completo, volumen
+   legible. Un `.zip` se extrae en una carpeta temporal que se borra al terminar, se lee la serie con SimpleITK
+   (una sola serie axial, ≥ 8 cortes) y se convierte en memoria a un NIfTI con solo vóxeles y geometría: ningún
+   tag DICOM llega al disco ni a la base, y el estudio queda con `formato = "DICOM"`. Si se admite, limpia los
    campos de texto libre de la cabecera (RF-05), guarda los archivos en el almacenamiento privado con el código
    `EST-0001` y registra el estudio y sus archivos (ruta, tamaño, SHA-256). Si se rechaza, responde 422 y no
    queda nada guardado.
@@ -30,8 +36,23 @@ toma el canal 0 = T2) y, opcionalmente, una máscara de referencia NIfTI. Salida
    transparente, y los apila; el deslizador cambia de corte, el interruptor muestra u oculta la ROI y otro
    deslizador cambia su opacidad. La API lee el volumen una vez y lo guarda en un caché de los últimos 4
    trabajos. Al lado, el panel «¿Qué estoy viendo?» explica la ROI, Dice e IoU y los límites del modelo.
+   «Vista 3D» pide `GET /api/trabajos/{id}/malla` (superficie de la máscara: vértices en mm y caras triangulares,
+   en caché para los últimos 4 trabajos) y la dibuja con three.js, que permite rotar y acercar. «Descargar
+   resultado» pide `GET /api/trabajos/{id}/exportar`: un `.zip` `EST-0001_trabajo-<id>.zip` con la máscara de la
+   ROI en NIfTI, la imagen de la ROI con el aviso impreso y `resultado.json` (código, modelo, Dice, IoU, tiempos
+   por etapa y aviso), sin ningún dato del usuario.
 5. **Historial (CU05).** `/estudios` lista con `GET /api/estudios` los estudios del usuario, del más reciente al
-   más antiguo, con su estado y las métricas del último trabajo.
+   más antiguo, con su estado y las métricas del último trabajo. «Eliminar» pide confirmación y llama a
+   `DELETE /api/estudios/{id}`: la API aparta la carpeta del estudio, borra en la base el estudio con sus
+   archivos, trabajos, etapas y resultados y, si la base confirma, borra la carpeta (si no, la devuelve). Un
+   estudio con un trabajo `pendiente` o `en proceso` no se puede eliminar (409).
+6. **Asistente (CU06).** El panel flotante (en las pantallas con sesión) y la página `/asistente` envían la
+   pregunta a `POST /api/asistente` con la pantalla actual y, en las pantallas de un estudio, su último trabajo.
+   El filtro clínico rechaza con un texto fijo cualquier pregunta de salud, diagnóstico o tratamiento; si no,
+   el motor por reglas responde con los datos del trabajo (estado, error, Dice, IoU, cortes) o con el tema de la
+   base de conocimiento que mejor coincide, más tres sugerencias y el aviso. Con el proveedor Ollama, el modelo
+   local solo redacta a partir de esa respuesta y su texto pasa otra vez por el filtro. El asistente no cambia
+   nada.
 
 ```mermaid
 sequenceDiagram
@@ -43,7 +64,7 @@ sequenceDiagram
     participant P as Pipeline
     U->>W: carga imagen (y referencia)
     W->>A: POST /api/estudios
-    A->>A: admisión NIfTI y cabecera limpia
+    A->>A: admisión NIfTI (o DICOM .zip → NIfTI sin tags) y cabecera limpia
     A->>DB: estudio + archivos (ruta, SHA-256)
     A-->>W: 201 EST-0001, listo para procesar
     U->>W: Procesar
@@ -60,6 +81,10 @@ sequenceDiagram
     end
     W->>A: GET /api/trabajos/1/resultado y /corte/{i}?capa=...
     A-->>W: métricas, aviso y PNG de los cortes
+    opt Vista 3D o descarga
+        W->>A: GET /api/trabajos/1/malla o /exportar
+        A-->>W: malla JSON (mm) o .zip con máscara, imagen con aviso y resumen
+    end
 ```
 
 ## Etapas del pipeline

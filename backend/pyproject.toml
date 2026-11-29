@@ -1,6 +1,6 @@
 [project]
 name = "prosta-ai"
-version = "0.6.0"
+version = "0.7.0"
 description = "Prosta-AI: segmentación 3D experimental de próstata en MRI (uso académico, no diagnóstico)"
 requires-python = ">=3.11,<3.13"
 dependencies = [
@@ -20,10 +20,11 @@ dependencies = [
   "alembic==1.14.0",
   "bcrypt==4.2.1",
   "pyjwt==2.10.1",
+  "httpx==0.28.1",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest==8.3.4", "httpx==0.28.1"]
+dev = ["pytest==8.3.4"]
 
 [tool.uv.sources]
 torch = { index = "pytorch-cpu" }
@@ -32,6 +33,11 @@ torch = { index = "pytorch-cpu" }
 name = "pytorch-cpu"
 url = "https://download.pytorch.org/whl/cpu"
 explicit = true
+
+# Con [build-system], uv sync instala también prosta_ai en modo editable (RA-01, D-2)
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["prosta_ai*"]

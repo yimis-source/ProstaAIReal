@@ -36,3 +36,8 @@ class RepositorioEstudios:
                 Estudio.id_estudio == id_estudio, Estudio.id_usuario == id_usuario
             )
         )
+
+    def eliminar(self, estudio: Estudio) -> None:
+        """Borra el estudio; archivos, trabajos, etapas y resultados caen en cascada."""
+        self.sesion.delete(estudio)
+        self.sesion.flush()

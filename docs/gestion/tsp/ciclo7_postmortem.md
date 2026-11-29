@@ -1,6 +1,6 @@
 # Postmortem del ciclo 7 · Cierre académico
 
-**Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha:** 28/11/2026 · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2
+**Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha:** 28/11/2026 · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2 · **Adenda:** 29/11/2026, sección 12 (ampliación del 28/11 y fase B)
 
 ## 1. Resumen
 
@@ -184,6 +184,155 @@ El detalle y la evidencia de cada una están en `docs/gestion/cierre/registro_de
 | Alcance | Entregable 8: documentación final, instrucciones de ejecución, decisiones técnicas, riesgos residuales, aprendizajes, conclusiones y recomendaciones | Igual, con RA-01 y RU-01 corta con 3 estudiantes | Igual, con RU-01 como riesgo residual y la 1803 a la 1805 fuera del repositorio | Documentación técnica, README, GitBook, RA-01, riesgos residuales, decisiones, T7, postmortem y LOGT en el repositorio; RU-01 no realizada; la 1803 a la 1805, fuera del repositorio |
 
 Contra la replanificación del 27/11, el ciclo cerró un día tarde y con un 28 % más de horas en las tareas del repositorio. Contra el lanzamiento, cerró en su fecha. Contra el plan original, cerró 11 días antes, sin RU-01 y con los entregables del curso fuera del repositorio.
+
+## 12. Adenda: ampliación del 28/11 y fase B (29/11)
+
+**Fecha de la adenda:** 29/11/2026 · **Autor:** Fernando José Angulo Núñez (Gerente de planeación). Las secciones 1 a 11 se conservan como se escribieron en el cierre documental del 28/11. Esta adenda mide la ampliación contra su propio plan (sección «Ampliación (28/11, noche)» de `ciclo7_lanzamiento.md`, RD-36: 26 h, todo el 28/11 por la noche) y da las cifras finales del ciclo con el LOGT L17.
+
+### 12.1 Resumen
+
+La noche del 28/11 ampliamos el ciclo 7 con lo aplazado el 24/11 (DICOM en `.zip`, el asistente CU06 por reglas, el visor 3D y la demostración desplegable) y con la fase B del Plan de Pruebas v1.0 sobre la versión final. El código se congeló el 29/11 a las 03:45 (`e93c02b`); la fase B corrió en la madrugada del 29/11, las correcciones aprobadas en la 1818 dejaron la versión final `c51cfc6` (API `0.7.0`) y la regresión final pasó completa: 405 de 405 pruebas con PostgreSQL y el modelo real, Dice medio 0,8925 y el recorrido CU01 a CU06 en 26 s.
+
+De las 13 tareas de la ampliación con plan terminamos 11; la 1817 (RU-01) y la 1820 (aceptación con el Propietario) quedan solo preparadas. Agregamos tres trabajos sin plan: la 1826 (paridad con la versión base: inicio, pantalla del asistente, eliminar y exportar; RD-39), la actualización de la documentación técnica con lo de la ampliación (1802) y la 1818 (correcciones y regresión; RD-37).
+
+### 12.2 Plan frente a real
+
+| ID | Tarea | Responsable | Plan h | Real h | Desviación | Estado | Evidencia |
+|---|---|---|---:|---:|---:|---|---|
+| 1809 | Replanificación (RD-36) | Yimis | 0,5 | 0,5 | 0 % | Terminada (28/11) | `ciclo7_lanzamiento.md`, «Ampliación (28/11, noche)» |
+| 1822 | DICOM en `.zip` | Yimis 2 h / Yeison 1,5 h | 4 | 3,5 | -13 % | Terminada | `backend/prosta_ai/pipeline/dicom.py`, `test_pipeline_dicom.py` |
+| 1823 | Asistente de orientación CU06 | Juan | 3 | 2,5 | -17 % | Terminada | `POST /api/asistente`, panel del asistente |
+| 1824 | Visor 3D de la ROI | Sergio | 2,5 | 2 | -20 % | Terminada | Malla de la ROI y visor con three.js |
+| 1825 | Demostración desplegable | Yimis | 1,5 | 1,5 | 0 % | Terminada | `Dockerfile`, `scripts/arrancar_demo.sh`, `docs/despliegue/demo_huggingface.md` |
+| 1826 | Paridad con la versión base (sin plan) | Yeison 1,5 h / Sergio 1,5 h / Juan 1 h | 0 | 4 | — | Terminada | Inicio, pantalla del asistente, eliminar y exportar (RD-39) |
+| 1802 | Actualización de la documentación técnica con la ampliación (sin plan) | Yeison | 0 | 0,75 | — | Terminada | `documentacion-tecnica/` |
+| 1810 | Ambiente desde cero, versiones, humo | Fernando | 1,5 | 1,5 | 0 % | Terminada (29/11) | `reports/pruebas/humo_2026-11-29.md`, `versiones_2026-11-29.txt` |
+| 1811 | Preparación de herramientas de prueba | Fernando, Yeison, Sergio y Juan, 0,5 h cada uno | 2 | 2 | 0 % | Terminada | `tests/carga/locustfile.py`, `tests/e2e/recorrido.mjs`, herramientas de seguridad |
+| 1812 | Seguridad | Juan | 1,5 | 1,5 | 0 % | Terminada | `reports/seguridad/seguridad_2026-11-29.md` |
+| 1813 | Compatibilidad | Sergio | 1,5 | 1,5 | 0 % | Terminada, con pendientes | `reports/compatibilidad/compatibilidad_2026-11-29.md` |
+| 1814–1816 | Rendimiento, carga y estrés | Fernando 3,5 h / Yeison 0,5 h | 2,5 | 4 | +60 % | Terminada | `reports/rendimiento/rendimiento_complementario_2026-11-29.md`, `carga_2026-11-29.md`, `estres_2026-11-29.md` |
+| 1817 | Usabilidad RU-01 | Sergio 0,5 h | 2 | 0,5 | — | **No terminada**: solo la preparación; las sesiones están pendientes | `reports/usabilidad/` |
+| 1818 | Correcciones y regresión (sin plan) | Yeison 0,75 h / Juan 0,25 h / Sergio 0,25 h / Fernando 1 h | 0 | 2,25 | — | Terminada | `reports/pruebas/regresion_2026-11-29.md`; RD-37 |
+| 1820 | Aceptación con el Propietario | Fernando 0,5 h | 1 | 0,5 | — | **No terminada**: acta preparada; falta la revisión con el docente | `reports/pruebas/aceptacion_2026-11-29.md` |
+| 1819–1821 | Informe final, T8, riesgos y decisiones, adenda, LOGT, README y etiqueta | Fernando 1,5 h / Yimis 1 h / Juan 0,5 h | 2,5 | 3 | +20 % | Terminada | `reports/pruebas/informe_final_pruebas_2026-11-29.md`, esta adenda, LOGT L17 |
+| | **Total de la ampliación** | | **26** | **31,5** | **+21 %** | | |
+
+| Grupo | Plan h | Real h | Desviación | Valor ganado |
+|---|---:|---:|---:|---:|
+| Terminadas con plan (11 tareas) | 23 | 23,5 | +2 % | 23 h |
+| Sin terminar (1817, 1820) | 3 | 1 | — | 0 |
+| Sin plan (1826, 1802, 1818) | 0 | 7 | — | 0 |
+| **Ampliación** | **26** | **31,5** | **+21 %** | **23 h de 26 (88,5 %)** |
+
+Las tareas con plan quedaron casi en lo estimado (+2 %). Las 5,5 h de más de la ampliación salen casi todas de lo que no estaba en el plan (7 h de la 1826, la 1802 y la 1818) y de repetir la carga después de corregir D-REN-01 (1814–1816, +1,5 h); la 1817 y la 1820 usaron 2 h menos porque no se terminaron.
+
+**Por persona (ampliación):**
+
+| Persona | Plan h | Real h | Desviación |
+|---|---:|---:|---:|
+| Yimis | 5,9 | 5 | -15 % |
+| Juan | 6,4 | 6,25 | -2 % |
+| Sergio | 5,4 | 6,25 | +16 % |
+| Yeison | 3,65 | 5,5 | +51 % |
+| Fernando | 4,65 | 8,5 | +83 % |
+| **Equipo** | **26** | **31,5** | **+21 %** |
+
+**Ciclo 7 completo (LOGT L17):**
+
+| Medida | Valor |
+|---|---|
+| Plan del ciclo | 56 h (30 h del plan anterior + 26 h de la ampliación) |
+| Real registrado | 57 h: 49 h en tareas terminadas con plan, 1 h en la 1817 y la 1820 y 7 h sin plan |
+| Desviación (tareas terminadas con plan) | +14 % (49 h frente a 43 h) |
+| Valor ganado | 43 h plan de 56 (76,8 %); faltan la 1803 a la 1805 (10 h, fuera del repositorio), la 1817 (2 h) y la 1820 (1 h) |
+| Por persona (plan en el repositorio → real) | Yimis 10,4 → 11 h (+6 %), Juan 11,4 → 12,75 h (+12 %), Sergio 5,4 → 6,25 h (+16 %), Yeison 9,15 → 12 h (+31 %), Fernando 9,65 → 15 h (+55 %); equipo 46 → 57 h (+24 %). Las 10 h de la 1803 a la 1805 quedan fuera |
+| Proyecto | 430 h plan ganadas de 443 (97,1 %); tareas terminadas: plan 430 h, real 484 h (+13 %) |
+
+Ayudas: no se registraron. Las horas de las tareas compartidas son de sus responsables.
+
+### 12.3 Fechas
+
+| Tramo | Plan de la ampliación | Real |
+|---|---|---|
+| Código de la ampliación (1809, 1822 a 1826) | 28/11 por la noche | 28/11 por la noche y madrugada del 29/11; congelamiento a las 03:45 del 29/11 |
+| Fase B (1810 a 1816) | 28/11 por la noche | Madrugada del 29/11, después del congelamiento |
+| Correcciones y regresión (1818) | No estaba en el plan | 29/11, hasta la corrección de D-REN-01 (06:12) y la regresión sobre `c51cfc6` |
+| Cierre (1819–1821) | 28/11 por la noche | 29/11 por la mañana |
+| RU-01 (1817) y aceptación (1820) | 28/11 por la noche | Sin hacer; solo preparadas |
+
+La ampliación terminó la mañana del 29/11 y no la noche del 28/11, y sin RU-01 ni la aceptación.
+
+### 12.4 Defectos
+
+Juan registró en el LOGD (versión D7.1) los defectos de la ampliación y de la fase B: D-034 a D-054, 21 en total. Con D-024 y D-033 del cierre documental, el ciclo 7 suma 23 defectos y 2,6 h de corrección; el proyecto, 54 defectos, con un rendimiento de revisión de 12 de 54 (22 %).
+
+| Grupo | IDs del LOGD | Cuántos | Encontrados en | Estado |
+|---|---|---:|---|---|
+| Desarrollo de la ampliación | D-034 a D-040 | 7 | Pruebas de la propia tarea (6) y al ejecutar la demo (1) | Todos corregidos |
+| Fase B, corregidos en la 1818 | D-041 a D-046 | 6 | Humo (H1, H2), compatibilidad (D-01 a D-03) y carga (D-REN-01) | Corregidos y verificados en la regresión |
+| Fase B, aceptados como riesgo residual | D-047 a D-054 | 8 | Seguridad (D-SEG-01 a D-SEG-06) y estrés (D-EST-01, D-EST-02) | Abiertos; RT-14 a RT-18 (RD-37) |
+
+Fase B por severidad (14 defectos, ninguno alto ni crítico):
+
+| Severidad | Encontrados | Corregidos | Riesgo residual |
+|---|---:|---:|---:|
+| Media | 5 | 2 (D-043, D-046) | 3 (D-047, D-048, D-053) |
+| Baja | 9 | 4 (D-041, D-042, D-044, D-045) | 5 (D-049 a D-052, D-054) |
+| **Total** | **14** | **6** | **8** |
+
+Dos defectos de la ampliación eran fugas entre usuarios (D-036 en el asistente y D-040 en exportar) y los encontraron las pruebas de la propia tarea antes de congelar; la verificación de aislamiento de la fase B (1812) ya no encontró ninguna.
+
+### 12.5 Criterios
+
+| Criterio | Resultado |
+|---|---|
+| Alcance de RD-36: DICOM, CU06, visor 3D y demostración | Cumplido; DICOM probado con series sintéticas y zip slip rechazado (CP-SEG-06) |
+| Fase B completa sobre la versión final | Cumplido en humo, regresión, seguridad, rendimiento, carga y estrés; compatibilidad con Edge, Windows con WSL2, WebKit y PostgreSQL 16 pendientes; RU-01 y aceptación sin hacer |
+| Defectos: solo se corrige lo que impide la demostración, con la aprobación de Yimis (RD-27, RD-37) | Cumplido: 6 corregidos con aprobación y 8 aceptados como riesgo residual |
+| Cierre con `v0.7-ciclo7` y el informe final de pruebas | Informe final escrito (`informe_final_pruebas_2026-11-29.md`); la etiqueta la crea Yimis en el merge `desarrollo` → `main` |
+| Acta, sección 3.2 (producto) | Según las pruebas: P1 flujo completo, P3 Dice ≥ 0,80, P4 ≤ 120 s y P5 aviso, cumplidos; P6 sin datos personales, cumplido con observación (la revisión de la base de la versión final no tiene informe aparte); P2 requisitos con evidencia, no cumplido del todo por RU-01. La aceptación la da el Propietario y está pendiente (`aceptacion_2026-11-29.md`) |
+
+### 12.6 Qué funcionó
+
+- Congelamos el código antes de empezar la fase B y probamos siempre una versión con su commit. Cada informe dice sobre qué versión se hizo, así que se ve qué se repitió después de cada corrección y qué no.
+- Las pruebas de carga encontraron un defecto que ninguna prueba unitaria podía mostrar (D-REN-01: la carga bloqueaba toda la API). Se corrigió esa misma madrugada y la segunda corrida lo confirmó con las mismas condiciones.
+- Las pruebas de cada tarea de la ampliación encontraron las dos fugas entre usuarios (D-036, D-040) antes de congelar.
+- La regla de la 1818 (corregir solo lo que impide la demostración, con la aprobación de Yimis) evitó tocar dependencias a última hora: starlette y python-multipart quedaron como riesgo residual en lugar de una actualización sin tiempo para la regresión.
+- Las tareas con plan quedaron en +2 %: estimamos bien lo que planeamos.
+
+### 12.7 Qué no funcionó
+
+- **RU-01 otra vez sin personas.** La ampliación lo ponía en la fase B, pero a esa hora no había participantes. Quedó preparado y sin hacer, igual que en el cierre documental.
+- **La aceptación con el docente no cabía en una noche.** La pusimos en el plan de la ampliación con 1 h, aunque depende de una reunión con el Propietario que no podíamos fijar nosotros.
+- **Trabajo sin plan.** La 1826 (4 h) se agregó en la noche y la 1818 no tenía horas aunque el plan ya decía que habría correcciones. Entre las dos y la actualización de la 1802 son 7 h sin plan, el 22 % del real de la ampliación.
+- **La ampliación terminó al día siguiente.** Todo estaba planeado para la noche del 28/11 y la fase B y el cierre se hicieron en la madrugada y la mañana del 29/11.
+- **Un solo equipo para todo.** Edge, Windows con WSL2, WebKit y PostgreSQL 16 no se pudieron probar, y Locust corrió en el mismo equipo que la API (RP-06).
+- **No todo se repitió sobre la versión final.** La corrección de D-REN-01 llegó después de la seguridad, la compatibilidad, CP-CAR-03 y el estrés, que quedaron medidos sobre versiones anteriores.
+
+### 12.8 Pendientes, a cargo del equipo
+
+| Pendiente | Dónde está preparado |
+|---|---|
+| Sesiones de RU-01 con 5 participantes (1817) | `reports/usabilidad/guion_usabilidad.md`, `cuestionario_SUS.md`, `usabilidad_2026-11-29.md` |
+| Revisión de aceptación y demostración con el Propietario (1820) | `reports/pruebas/aceptacion_2026-11-29.md` |
+| CP-COM-02 (Edge), CP-COM-03 (Windows 11 con WSL2), WebKit y PostgreSQL 16 | `reports/compatibilidad/compatibilidad_2026-11-29.md`, «Pendientes» |
+| Repetir sobre `c51cfc6` la seguridad, la revisión de la base sin datos personales, CP-CAR-03, el estrés y Firefox | Los mismos informes, con los mismos comandos |
+| Riesgos residuales D-047 a D-054 | RT-14 a RT-18 en `docs/gestion/cierre/riesgos_residuales.md` (v1.3) |
+| Entregables 1803, 1804 y 1805 | Fuera del repositorio, a cargo de Yimis |
+
+Con la 1817 y la 1820 terminadas y la entrega de la 1803 a la 1805 registrada, el valor ganado del ciclo llega a 56 h de 56.
+
+### 12.9 Lecciones
+
+1. Una prueba con personas no se planea para la misma noche en que se escribe el guion. Si volvemos a tener una, fijamos primero a los participantes y la fecha, y solo entonces la ponemos en el plan.
+2. Lo que depende de otra persona, como la aceptación del docente, lo ponemos en el plan con la fecha que esa persona confirme, no con la nuestra.
+3. Si el plan ya dice que habrá correcciones, les damos horas desde el principio. La 1818 se veía venir.
+4. Las pruebas de carga sirven aunque la demostración sea de un solo usuario: encontramos un bloqueo que afectaba a todos. Las hacemos antes del congelamiento cuando sea posible, para tener tiempo de repetir lo demás después de corregir.
+5. Después de la última corrección repetimos todas las pruebas que tocan lo corregido, no solo la regresión. Si no alcanza el tiempo, lo decimos en el informe como hicimos aquí.
+6. Antes de una fase de compatibilidad revisamos qué navegadores, sistemas y bases tenemos de verdad, y pedimos a tiempo el equipo que falte.
+7. Medimos contra el plan de la ampliación por separado del plan anterior; así se ve que lo planeado salió en +2 % y que el exceso vino de lo que no planeamos.
+
+*Las horas de la adenda son las del LOGT L17; los defectos, los del LOGD D7.1 (rama `analista/juan-riascos`); las decisiones RD-37 a RD-39 y los riesgos RT-14 a RT-18, los de las versiones 1.3 del registro de decisiones y de los riesgos residuales (misma rama). Los resultados de las pruebas, los de los informes de la fase B citados en cada fila.*
 
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
 

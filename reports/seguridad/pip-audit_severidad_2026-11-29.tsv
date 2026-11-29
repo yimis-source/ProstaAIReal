@@ -1,0 +1,118 @@
+paquete	ghsa	cve	severidad	cvss	resumen
+monai	GHSA-6hp3-vr39-rqw8	CVE-2026-48705	critical	9.3	MONAILabel Server Crash and Silent Inference Corruption via Crafted DICOM (pydicom DS/IS Validation Bypass)
+monai	GHSA-6vm5-6jv9-rjpj	CVE-2025-58756	high	8.8	MONAI: Unsafe torch usage may lead to arbitrary code execution
+monai	GHSA-89gg-p5r5-q6r4	CVE-2026-100846	high	7.6	MONAI: Unsafe functions lead to pickle deserialization rce
+monai	GHSA-9rg3-9pvr-6p27	CVE-2026-21851	medium	5.3	MONAI has Path Traversal (Zip Slip) in NGC Private Bundle Download
+monai	GHSA-p8cm-mm2v-gwjm	CVE-2025-58757	high	8.8	Monai: Unsafe use of Pickle deserialization may lead to RCE
+monai	GHSA-qxq5-qhx6-94qw	CVE-2026-100843	high	7.8	Incomplete Fix in MONAI: algo_from_pickle() pickle.loads() RCE still present in v1.5.2 despite GHSA-89gg-p5r5-q6r4 claiming      patch
+monai	GHSA-rghg-q7wp-9767	CVE-2026-100844	high	null	MONAI vulnerable to OS command injection
+monai	GHSA-wg9g-w2j2-8pgr	CVE-2026-100845	high	7.8	MONAI: Unsafe deserialization in NumpyReader allows arbitrary code execution via malicious .npy files
+monai	GHSA-x6ww-pf9m-m73m	CVE-2025-58755	high	8.8	MONAI does not prevent path traversal, potentially leading to arbitrary file writes
+pillow	GHSA-22hg-r758-rrw9	CVE-2026-112390	high	null	Pillow: Infinite loop in MIC n_frames when the embedded TIFF
+pillow	GHSA-24rc-8hj2-v98c	CVE-2026-96638	medium	6.5	Pillow: BMP RLE decoder memory-amplification DoS via unbounded delta escape / absolute mode
+pillow	GHSA-254f-3936-288h	CVE-2026-112391	medium	null	Pillow: PdfParser can recurse without limit in get_value() and linearize_page_tree()
+pillow	GHSA-27h8-gf7j-v5hc	CVE-2026-112392	high	null	Pillow: NULL dereference in ImagingExpand via rank filters on zero-size images
+pillow	GHSA-332p-7hrc-92wf	CVE-2026-112393	critical	null	Pillow: Heap buffer overflow in _tiffWriteProc when saving TIFF to BytesIO
+pillow	GHSA-3j72-p6qg-6xp7	CVE-2026-96642	high	null	Pillow: TarIO negative size field causes infinite CPU-spin loop
+pillow	GHSA-4558-3h8r-v8xp	CVE-2026-112394	medium	null	Pillow: P;2L and P;4L decoders may read 1 to 3 bytes past the passed buffer size
+pillow	GHSA-45hq-cxwh-f6vc	CVE-2026-55379	high	7.5	Pillow `BdfFontFile`: `Image.new()` called without `_decompression_bomb_check()` — bomb protection bypass via font loading
+pillow	GHSA-462x-pgg6-55fp	CVE-2026-112395	medium	6.5	Pillow tiled-TIFF decoder reads past tile buffer in copy4 (Unpack.c:1290)
+pillow	GHSA-4rm8-3hmm-39fg	CVE-2026-96641	medium	6.5	Pillow: Reachable undefined behavior in native integer operations, potentially leading to denial of service or logic integrity compromise
+pillow	GHSA-4x4j-2g7c-83w6	CVE-2026-55798	medium	4.5	Pillow: WindowsViewer.get_command() OS command injection via unescaped shell path
+pillow	GHSA-58r4-6rv3-gfh8	CVE-2026-112397	high	null	Pillow: Out-of-bounds access in _imagingmorph on a zero-width image
+pillow	GHSA-5x8w-8jj5-q52h	CVE-2026-112398	critical	null	Pillow: Heap buffer overflow in FlashPix (FPX) JPEG decoding leads to code execution
+pillow	GHSA-5x94-69rx-g8h2	CVE-2026-54060	high	7.5	Pillow: `FontFile.compile()`: `Image.new()` called without `_decompression_bomb_check()`
+pillow	GHSA-5xm2-6676-qcp9	CVE-2026-112399	high	null	Pillow: APNG background disposal allocates full canvas before decompression bomb check
+pillow	GHSA-62p4-gmf7-7g93	CVE-2026-54058	high	null	Pillow: Out-of-bounds read via attacker-controlled row stride on Pillow's mmap path (McIdas AREA files)
+pillow	GHSA-65qm-jvmh-6pqg	CVE-2026-112400	high	null	Pillow: GIF seek keeps rejected size after DecompressionBombError, allowing DoS
+pillow	GHSA-6r8x-57c9-28j4	CVE-2026-59199	high	7.5	Pillow: Heap out-of-bounds write `Image.paste()` / `Image.crop()` via signed coordinate overflow
+pillow	GHSA-74r2-7ff9-mjj2	CVE-2026-112401	medium	null	Pillow: Quadratic GIF comment concatenation allows DoS in Image.open()
+pillow	GHSA-78g4-xqwv-q3g8	GHSA-78g4-xqwv-q3g8	high	8.1	Pillow: Bundled libopenjp2 2.5.4 in all wheels since 11.1.0 carries OSV-2025-219 heap-buffer-overflow write reachable from Image.open().load()
+pillow	GHSA-7mwm-ghpf-9vrm	CVE-2026-112402	high	null	Pillow: Double free in ImagingScaleAffine on calloc failure via Image.transform
+pillow	GHSA-8g5g-8vmr-9782	CVE-2026-112403	critical	null	Pillow: Heap buffer overflow in ImagingJpegDecode
+pillow	GHSA-8v84-f9pq-wr9x	CVE-2026-54059	high	7.5	Pillow `PcfFontFile._load_bitmaps()`: `Image.frombytes()` called without `_decompression_bomb_check()` — bomb protection bypass via PCF font loading
+pillow	GHSA-9hw9-ch79-4vh6	CVE-2026-59205	high	7.5	Pillow: Controlled heap out-of-bounds write in Pillow `ImageCmsTransform.apply()` via output mode mismatch
+pillow	GHSA-9v9v-9qvf-h2hj	CVE-2026-96644	high	null	Pillow: Heap over-read in WMF/EMF rendering via 16-bit dimension truncation (Windows builds)
+pillow	GHSA-c6hw-5grf-ff96	CVE-2026-112404	high	null	Pillow: OOB read in TiffDecode.c tile and RGBA paths leaks heap memory into pixels
+pillow	GHSA-cfh3-3jmp-rvhc	CVE-2026-25990	high	null	Pillow affected by out-of-bounds write when loading PSD images
+pillow	GHSA-f2g6-542v-9j58	CVE-2026-112406	high	null	Pillow: Infinite loop in PdfParser.rewrite_pages on page tree Parent cycle
+pillow	GHSA-fc9g-5qg7-mf45	CVE-2026-112891	medium	null	Pillow: Quadratic GIF comment copying during save
+pillow	GHSA-fj7v-r99m-22gq	CVE-2026-59198	medium	6.5	Pillow TGA RLE encoder can serialize up to ~57 KB of adjacent heap data into generated images
+pillow	GHSA-g4qv-2jxx-769h	CVE-2026-96643	high	null	Pillow: PNG eXIf chunk makes EXIF parsing run in quadratic time
+pillow	GHSA-g7cr-3p24-7wf7	CVE-2026-96778	high	null	Pillow: Heap buffer overflow writing JPEG comment after ICC profile fills buffer
+pillow	GHSA-g842-9rc4-69pw	CVE-2026-96637	high	null	Pillow: Decompression bomb check bypass in SpiderImagePlugin.seek() leads to unbounded allocation DoS
+pillow	GHSA-gg2r-wvfm-q9rx	CVE-2026-112892	high	null	Pillow: MSP RLE decoder expands a tiny file into unbounded memory
+pillow	GHSA-j4m9-6w36-pw47	CVE-2026-112893	high	null	Pillow: Invalid free in FreeType glyph rendering when a stroker is active
+pillow	GHSA-jg86-v3jv-hrpm	CVE-2026-112894	high	null	Pillow: Quadratic-time DoS in PDF save_all (PdfParser.next_object_id)
+pillow	GHSA-jjj6-mw9f-p565	CVE-2026-59200	high	7.5	Pillow: Decompression Bomb DoS via PdfParser.PdfStream.decode()
+pillow	GHSA-mrfp-p49p-3hf2	CVE-2026-96640	high	null	Pillow PDF append accepts malformed shared page-tree DAG causing resource exhaustion
+pillow	GHSA-p4wg-p73j-c528	CVE-2026-112895	high	null	Pillow: Unbounded recursion parsing a PDF page tree or trailer chain (incomplete fix for CVE-2026-42310)
+pillow	GHSA-p8hx-v2p6-rp84	CVE-2026-96636	medium	6.5	Pillow: Decompression-bomb protection bypass via multi-frame seek() in MPO and DCX (MpoImageFile.seek / DcxImageFile.seek)
+pillow	GHSA-pchr-8j38-3x4p	CVE-2026-112896	high	null	Pillow: TIFF encoder ColorMap plane-size mismatch causes a heap out-of-bounds read
+pillow	GHSA-phj9-mv4w-65pm	CVE-2026-55380	high	7.5	Pillow `GdImageFile._open()`: image dimensions accepted without `_decompression_bomb_check()`
+pillow	GHSA-pwv6-vv43-88gr	CVE-2026-42311	high	null	Pillow has an OOB Write with Invalid PSD Tile Extents (Integer Overflow)
+pillow	GHSA-q45j-58j2-45rg	CVE-2026-112897	high	null	Pillow: TiffDecode returns uninitialized memory as pixels for short JPEG strips
+pillow	GHSA-r73j-pqj5-w3x7	CVE-2026-42310	medium	5.5	Pillow has a PDF Parsing Trailer Infinite Loop (DoS)
+pillow	GHSA-v9pv-5gc8-w2m6	CVE-2026-96639	critical	9.8	Pillow multi-frame loaders can reuse stale native image storage after mode transitions
+pillow	GHSA-vjc4-5qp5-m44j	CVE-2026-59204	high	null	Pillow JPEG2000 tiled decode retains a growing scratch buffer and can be used for denial of service
+pillow	GHSA-vx6w-vv9f-6gvg	CVE-2026-112899	medium	null	Pillow: EPS load(scale) lets Ghostscript render past the decompression bomb limit
+pillow	GHSA-w889-685w-c8fh	CVE-2026-112900	critical	null	Pillow: Argument Injection in Ghostscript call, potentially leading into RCE
+pillow	GHSA-whj4-6x5x-4v2j	CVE-2026-40192	high	7.5	FITS GZIP decompression bomb in Pillow
+pillow	GHSA-wjx4-4jcj-g98j	CVE-2026-42308	medium	5.5	Pillow has an integer overflow when processing fonts
+pillow	GHSA-wqgw-9xfh-qf2g	CVE-2026-128066	medium	null	Pillow: Memory DoS in TIFF and EXIF IFD parsing via overlapping tag data
+pillow	GHSA-xcvg-w56q-r89m	CVE-2026-128067	high	null	Pillow: Heap buffer overflow saving TIFF with libtiff when tags override image size
+pillow	GHSA-xgh8-jp6q-p5x8	CVE-2026-112901	medium	null	Pillow: ReDoS in XbmImagePlugin: 512-byte file stalls Image.open() for minutes
+pillow	GHSA-xj96-63gp-2gmr	CVE-2026-59197	high	8.2	Pillow: Heap out-of-bounds write in `ImageFilter.RankFilter` via integer overflow in `ImagingExpand`
+pillow	GHSA-xvh5-g6gv-559v	CVE-2026-112902	high	null	 Pillow: Memory disclosure and segfault in libtiff encoder via crafted TIFF tags
+pyjwt	GHSA-2gx3-rcp4-g85q	CVE-2026-101917	medium	5.3	PyJWT: PyJWKClient still amplifies unauthenticated JWKS fetches on unknown kid values (incomplete fix of CVE-2026-48524)
+pyjwt	GHSA-42vr-xj54-vc7v	CVE-2026-101918	medium	5.3	PyJWT: Unauthenticated RecursionError DoS in pre-verification payload parse (PyJWKClient.get_signing_key_from_jwt / verify_signature=False)
+pyjwt	GHSA-752w-5fwx-jx9f	CVE-2026-32597	high	7.5	PyJWT accepts unknown `crit` header extensions
+pyjwt	GHSA-993g-76c3-p5m4	CVE-2026-48522	medium	4.2	PyJWKClient: missing scheme allowlist enables CVE-2024-21643-class SSRF + token forgery via file://, ftp://, data: schemes
+pyjwt	GHSA-9v7f-9g4p-ffgj	CVE-2026-102267	high	7.4	PyJWT: PyJWKClient follows redirects when fetching JWKS
+pyjwt	GHSA-ffc3-869f-jxw9	CVE-2026-102268	critical	9.1	PyJWT: Asymmetric-PEM detection bypass: whitespace/line-ending-mutated public keys skip the HS/asymmetric confusion guard
+pyjwt	GHSA-fhv5-28vv-h8m8	CVE-2026-48524	low	3.7	PyJWKClient unbounded JWKS endpoint requests via attacker-controlled kid values (DoS)
+pyjwt	GHSA-hxm8-2xgr-2p9m	CVE-2026-102269	medium	4.8	PyJWT: Non-canonical signature segments enable raw-token revocation bypass
+pyjwt	GHSA-jq35-7prp-9v3f	CVE-2026-48523	medium	5.4	PyJWT: Algorithm allow-list bypass when decoding with `PyJWK` / `PyJWKClient` keys
+pyjwt	GHSA-jwrc-g2q2-pq5p	CVE-2026-102270	medium	4.4	PyJWT: ReDoS vulnerability when calling the `is_pem_format` function.
+pyjwt	GHSA-p4g4-x82p-q773	CVE-2026-102271	high	7.4	PyJWT: Public keys in DER form are accepted as HMAC secrets, bypassing the CVE-2022-29217 guard
+pyjwt	GHSA-pxh4-856f-4h89	GHSA-pxh4-856f-4h89	high	7.4	PyJWT: HS256/384/512 verify accepts empty HMAC key via oct JWK (PyJWK/PyJWKClient) enabling token forgery
+pyjwt	GHSA-w6j9-cwv2-h6wq	CVE-2026-102274	medium	5.9	PyJWT: Malformed RSA JWK aborts parsing of an entire JWK Set
+pyjwt	GHSA-w7vc-732c-9m39	CVE-2026-48525	medium	5.3	PyJWT: Unauthenticated DoS via unbounded Base64URL decoding of unused payload segment in b64=false detached JWS
+pyjwt	GHSA-x33g-cr3x-6449	CVE-2026-102275	medium	6.5	PyJWT accepts inconsistent OKP x/d JWKs, causing public/private key identity confusion
+pyjwt	GHSA-xgmm-8j9v-c9wx	CVE-2026-48526	high	7.4	PyJWT: Public-key JWK accepted as HMAC secret enables forged HS256 tokens when mixed families are allowed
+pytest	GHSA-6w46-j5rx-g56g	CVE-2025-71176	medium	6.8	pytest has vulnerable tmpdir handling
+python-multipart	GHSA-5rvq-cxj2-64vf	CVE-2026-53539	high	7.5	python-multipart: Quadratic-time querystring parsing with semicolon separators causes CPU denial of service
+python-multipart	GHSA-6jv3-5f52-599m	CVE-2026-53538	low	3.7	python-multipart: Semicolon treated as querystring field separator enables parameter smuggling
+python-multipart	GHSA-mj87-hwqh-73pj	CVE-2026-40347	medium	5.3	python-multipart affected by Denial of Service via large multipart preamble or epilogue data
+python-multipart	GHSA-pp6c-gr5w-3c5g	CVE-2026-42561	high	7.5	python-multipart has Denial of Service via unbounded multipart part headers
+python-multipart	GHSA-v9pg-7xvm-68hf	CVE-2026-53540	low	3.7	python-multipart: Negative Content-Length in parse_form buffers the entire body in memory
+python-multipart	GHSA-wp53-j4wj-2cfg	CVE-2026-24486	high	8.6	Python-Multipart has Arbitrary File Write via Non-Default Configuration
+starlette	GHSA-2c2j-9gv5-cj73	CVE-2025-54121	medium	5.3	Starlette has possible denial-of-service vector when parsing large files in multipart forms
+starlette	GHSA-7f5h-v6xp-fcq8	CVE-2025-62727	high	7.5	Starlette vulnerable to O(n^2) DoS via Range header merging in ``starlette.responses.FileResponse``
+starlette	GHSA-82w8-qh3p-5jfq	CVE-2026-54283	high	7.5	Starlette: request.form() limits silently ignored for application/x-www-form-urlencoded enable DoS
+starlette	GHSA-86qp-5c8j-p5mr	CVE-2026-48710	medium	6.5	Starlette has missing Host header validation that poisons request.url.path, bypassing path-based security checks
+starlette	GHSA-jp82-jpqv-5vv3	CVE-2026-54282	low	3.7	Starlette: Unvalidated request path concatenated into authority poisons request.url.hostname
+starlette	GHSA-wqp7-x3pw-xc5r	CVE-2026-48818	high	7.5	Starlette: SSRF and NTLM credential theft via UNC paths in StaticFiles on Windows
+starlette	GHSA-x746-7m8f-x49c	CVE-2026-48817	medium	5.3	Starlette: Arbitrary HTTP method dispatched to `HTTPEndpoint` attributes via `getattr`
+torch	GHSA-3749-ghw9-m3mg	CVE-2025-2953	low	3.3	PyTorch susceptible to local Denial of Service
+torch	GHSA-53q9-r3pm-6pq6	CVE-2025-32434	critical	null	PyTorch: `torch.load` with `weights_only=True` leads to remote code execution
+torch	GHSA-63cw-57p8-fm3p	CVE-2026-24747	high	8.8	PyTorch Vulnerable to Remote Code Execution via Untrusted Checkpoint Files
+torch	GHSA-887c-mr87-cxwp	CVE-2025-3730	medium	3.3	PyTorch Improper Resource Shutdown or Release vulnerability
+torch	GHSA-c678-jfcj-6jmf	CVE-2025-2148	low	5	PyTorch Tuple Handler is Vulnerable to Memory Corruption through Manipulation of None Argument
+torch	GHSA-f4hp-rmr7-r7v8	CVE-2025-2998	medium	5.3	PyTorch is Vulnerable to Memory Consumption through pad_packed_sequence Function
+torch	GHSA-qfhq-4f3w-5fph	CVE-2025-3001	low	5.3	PyTorch is vulnerable to memory corruption through its torch.lstm_cell function
+torch	GHSA-rrmf-rvhw-rf47	CVE-2025-3000	low	5.3	PyTorch is vulnerable to memory corruption through its torch.jit.script function
+torch	GHSA-vgrw-7cvw-pwgx	CVE-2025-2999	medium	5.3	PyTorch is vulnerable to memory corruption through its unpack_sequence function
+torch	GHSA-x3gm-94wq-g975	CVE-2025-2149	low	2.5	PyTorch: Manipulation of the argument scale/zero_point leads to improper initialization via Quantized Sigmoid Module
+monai	GHSA-873f-pvrv-4x83	CVE-2026-100840	sin_clasificar		(sin aviso GHSA)
+monai	GHSA-h89g-r5pc-wxfm	CVE-2026-100842	sin_clasificar		(sin aviso GHSA)
+pyjwt	CVE-2025-45768		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-46148		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55551		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55552		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55553		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55554		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55557		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55558		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2025-55560		sin_clasificar		(sin aviso GHSA)
+torch	CVE-2026-4538		sin_clasificar		(sin aviso GHSA)

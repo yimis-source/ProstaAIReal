@@ -6,20 +6,26 @@ export const MAX_ESTUDIO = 150 * MB;
 
 export const MENSAJES = {
   sinImagen: 'Seleccione al menos un archivo de imagen.',
-  formato: 'Formato no admitido. En esta versión solo se aceptan archivos NIfTI (.nii o .nii.gz).',
+  formato: 'Formato no admitido. Se aceptan archivos NIfTI (.nii o .nii.gz) o una serie DICOM en .zip.',
+  formatoReferencia: 'Formato no admitido. La máscara de referencia debe ser un archivo NIfTI (.nii o .nii.gz).',
   archivo: 'El archivo supera el máximo de 50 MB.',
   estudio: 'El estudio supera el máximo de 150 MB.',
   vacio: 'El archivo está dañado o no es un NIfTI válido.',
 };
 
 export const esNifti = (nombre) => /\.nii(\.gz)?$/i.test(nombre);
+export const esZip = (nombre) => /\.zip$/i.test(nombre);
+// La imagen puede ser NIfTI o una serie DICOM en .zip; la referencia, solo NIfTI
+export const esImagen = (nombre) => esNifti(nombre) || esZip(nombre);
 
 // Devuelve el mensaje del primer problema o '' si la selección es válida
 export function validarCarga(imagen, referencia) {
   if (!imagen) return MENSAJES.sinImagen;
+  if (!esImagen(imagen.name)) return MENSAJES.formato;
+  if (referencia && !esNifti(referencia.name)) return MENSAJES.formatoReferencia;
   for (const f of [imagen, referencia].filter(Boolean)) {
-    if (!esNifti(f.name)) return MENSAJES.formato;
     if (f.size === 0) return MENSAJES.vacio;
+    // En DICOM cuenta el .zip tal como se sube
     if (f.size > MAX_ARCHIVO) return MENSAJES.archivo;
   }
   const total = imagen.size + (referencia ? referencia.size : 0);

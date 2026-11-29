@@ -4,7 +4,8 @@
 
 ```
 backend/
-  pyproject.toml            paquete prosta-ai 0.6.0 y versiones fijadas
+  pyproject.toml            paquete prosta-ai 0.7.0, versiones fijadas y [build-system]
+  uv.lock                   versiones exactas de todas las dependencias (versionado)
   alembic.ini, migrations/  migraciones del esquema (0001 esquema inicial, 0002 rutas de salida)
   .env.example              plantilla de las variables PROSTA_* (backend/.env no se sube)
   prosta_ai/
@@ -15,15 +16,17 @@ backend/
     storage.py              almacenamiento privado de archivos en disco
     repositories/           acceso a datos por tabla (usuarios, estudios, archivos, modelos, trabajos, resultados)
     processing/             servicio que corre un trabajo con el pipeline y guarda su avance
-    api/                    aplicación FastAPI: rutas, admisión de archivos, tarea en segundo plano
+    api/                    aplicación FastAPI: rutas, admisión de archivos, tarea en segundo plano, interfaz estática
+    assistant/              asistente de orientación CU06: base de conocimiento, motor por reglas, filtro, Ollama
     pipeline/               etapas del procesamiento (ver codigo.md)
     recursos/               fuente DejaVu Sans y su licencia (texto del aviso)
   tests/                    pipeline, entrenamiento, almacenamiento, base, procesamiento, API e integración
-frontend/                   interfaz React + Vite (src/pages, src/components, src/api)
-scripts/                    datos, control de calidad, ROI, rendimiento, RR-01 por la API, PostgreSQL local
+frontend/                   interfaz React + Vite + three.js (src/pages, src/components, src/api)
+scripts/                    datos, control de calidad, ROI, rendimiento, RR-01 por la API, PostgreSQL local, demostración
+Dockerfile, .dockerignore   contenedor de la demostración (interfaz compilada + API + SQLite)
 entrenamiento/              división por paciente, evaluación, ajuste fino y cuaderno de Colab
 reports/                    informes generados: datos/, calidad/, division/, evaluacion/, rendimiento/, roi/
-tests/                      pruebas de los scripts de datos y de medición
+tests/                      pruebas de los scripts de datos y de medición; carga/ con Locust
 docs/, docs-tecnicos/       documentación de gestión, requisitos, contrato de la API, diseño, datos y modelo
 datos/, modelos/, salidas/  locales, fuera de git (.gitignore)
 almacenamiento/, .pgdata/   archivos de la aplicación y clúster PostgreSQL local, fuera de git
@@ -37,7 +40,17 @@ almacenamiento/, .pgdata/   archivos de la aplicación y clúster PostgreSQL loc
   estrategia de segmentación a partir de esa carpeta.
 - **API (`prosta_ai.api`):** `app.create_app` arma la aplicación FastAPI, el formato común de error
   `{"detalle": ...}`, CORS y las rutas bajo `/api`. Salvo salud y acceso, todas piden el usuario del token
-  (`deps.usuario_actual`) y solo devuelven estudios y trabajos de ese usuario.
+  (`deps.usuario_actual`) y solo devuelven, borran o exportan estudios y trabajos de ese usuario. Si se da
+  `PROSTA_FRONTEND_DIR`, monta además la interfaz compilada en `/` (después de `/api`, así que un `/api/...`
+  inexistente sigue respondiendo un 404 en JSON y una ruta de React recibe `index.html`).
+- **Admisión de DICOM:** la imagen puede llegar como una serie DICOM en `.zip`. `pipeline/dicom.py` la extrae en
+  una carpeta temporal que se borra siempre (con nombres propios y control de rutas y tamaño), la lee con
+  SimpleITK y la convierte en memoria a un NIfTI con solo vóxeles y geometría. Lo que se guarda es ese NIfTI; el
+  estudio queda con `formato = "DICOM"`, pero el pipeline siempre lee NIfTI.
+- **Asistente (`prosta_ai.assistant`):** `POST /api/asistente` pasa la pregunta por el filtro clínico y el motor
+  por reglas, que elige un tema de la base de conocimiento; con `id_trabajo` responde con los datos de ese
+  trabajo del usuario (estado, etapas, error, Dice, IoU, cortes). Con `PROSTA_ASISTENTE_PROVEEDOR=ollama`, un
+  modelo local redacta la respuesta detrás de los mismos filtros y, si falla, responde el motor.
 - **Procesamiento en segundo plano:** `segundo_plano.TareaProcesamiento` es un hilo del mismo proceso de la API.
   Toma el trabajo pendiente más antiguo (en PostgreSQL con `FOR UPDATE SKIP LOCKED`) y llama a
   `ServicioProcesamiento`, que corre el pipeline, guarda las salidas y deja el estado de cada etapa en la base. Al
@@ -47,9 +60,15 @@ almacenamiento/, .pgdata/   archivos de la aplicación y clúster PostgreSQL loc
 - **Almacenamiento privado:** `storage.AlmacenamientoPrivado` guarda los archivos en
   `<PROSTA_STORAGE_DIR>/estudios/<EST-0001>/` (`imagen.nii.gz`, `referencia.nii.gz`) y las salidas de cada trabajo
   en `trabajo-<id>/` (`volumen.nii.gz`, `mascara.nii.gz`, `roi.png`). El nombre original del archivo no se usa ni
-  se guarda; la base conserva la ruta relativa, el tamaño y el SHA-256.
+  se guarda; la base conserva la ruta relativa, el tamaño y el SHA-256. Al eliminar un estudio, la carpeta se
+  aparta antes de confirmar en la base y vuelve a su sitio si la base falla.
 - **Frontend (`frontend/`):** aplicación React de una sola página. En desarrollo, Vite envía `/api` a
-  `http://localhost:8000`. Pide el estado del trabajo cada 2 s y los cortes de la ROI como PNG.
+  `VITE_API_URL` (por defecto `http://localhost:8000`); en la demostración la sirve la propia API. Pide el estado
+  del trabajo cada 2 s, los cortes de la ROI como PNG y, en la vista 3D, la malla en JSON que dibuja con
+  three.js. El asistente aparece como panel flotante en las pantallas con sesión y como página propia en `/asistente`.
+- **Demostración:** el `Dockerfile` compila la interfaz (Node 24), instala el backend con `uv sync --locked`,
+  descarga los pesos al construir y arranca `scripts/arrancar_demo.sh`: migraciones en SQLite y uvicorn en el
+  puerto 7860, un solo proceso con la interfaz y la API en el mismo origen.
 - **Scripts (`scripts/`) y entrenamiento (`entrenamiento/`):** clientes de línea de comandos. Los de datos
   trabajan sobre `datos/`; los de ROI, evaluación y rendimiento usan `build_pipeline`, la misma ruta que usa la
   aplicación web. `scripts/medir_rr01_api.py` mide RR-01 contra una API en marcha.
@@ -57,8 +76,10 @@ almacenamiento/, .pgdata/   archivos de la aplicación y clúster PostgreSQL loc
 
 ```mermaid
 flowchart LR
-    U[Navegador<br/>React + Vite] -- /api con token Bearer --> A[API FastAPI<br/>prosta_ai.api]
+    U[Navegador<br/>React + Vite + three.js] -- /api con token Bearer --> A[API FastAPI<br/>prosta_ai.api]
     A --> DB[(PostgreSQL<br/>Alembic 0001, 0002)]
+    A --> AS[Asistente CU06<br/>prosta_ai.assistant]
+    AS -. opcional .-> OL[Ollama local]
     A --> AL[(almacenamiento/<br/>estudios/EST-xxxx)]
     A --> T[Tarea en segundo plano<br/>TareaProcesamiento]
     T --> SP[ServicioProcesamiento]
@@ -87,9 +108,12 @@ flowchart LR
 
 ```mermaid
 flowchart TB
-    rutas[api/: salud, acceso, estudios, historial, trabajos] --> deps[api/deps.py<br/>sesion, usuario_actual]
-    rutas --> adm[api/admision.py<br/>NIfTI y cabecera limpia]
-    rutas --> vol[api/volumenes.py<br/>CacheVolumenes]
+    rutas[api/: salud, acceso, estudios, historial, trabajos, asistente] --> deps[api/deps.py<br/>sesion, usuario_actual]
+    rutas --> adm[api/admision.py<br/>NIfTI, DICOM en .zip y cabecera limpia]
+    adm --> dcm[pipeline/dicom.py<br/>leer_zip_dicom, dicom_a_nifti_limpio]
+    rutas --> vol[api/volumenes.py<br/>CacheVolumenes, CacheMallas]
+    vol --> mal[pipeline/malla.py<br/>malla_de_nifti]
+    rutas --> asis[assistant/<br/>filtro, motor, contexto, proveedores]
     rutas --> repos[repositories/]
     rutas --> storage[storage.py<br/>AlmacenamientoPrivado]
     deps --> seg[seguridad.py<br/>bcrypt, JWT]
@@ -108,6 +132,8 @@ flowchart TB
     factory[factory.py<br/>build_pipeline, model_info] --> base[base.py<br/>BasePipeline / Segmentation3DPipeline]
     factory --> seg[segmentation.py<br/>create_strategy, PretrainedUNetStrategy]
     base --> io[io.py<br/>load_volume, save_nifti]
+    io -. DICOM .-> dcm[dicom.py<br/>leer_zip_dicom, imagen_a_volumen]
+    malla[malla.py<br/>malla_de_nifti] -. lee mascara.nii.gz .-> base
     base --> val[validators.py<br/>detailed_validation]
     base --> prep[preparation.py<br/>prepare_volume]
     base --> seg

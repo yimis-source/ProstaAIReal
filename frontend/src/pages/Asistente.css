@@ -1,0 +1,28 @@
+/* Pantalla completa del asistente (CU06); los mensajes, sugerencias y formulario vienen de Asistente.css */
+.asistente-pagina { max-width: 1216px; }
+.asistente-pagina-cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.asistente-pagina > .aviso { margin-bottom: 20px; }
+.asistente-pagina-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; }
+.asistente-chat { padding: 0; display: flex; flex-direction: column; }
+.asistente-chat-cabeza { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 20px; border-bottom: 1px solid var(--borde); }
+.asistente-chat-cabeza .nota { font-size: 12px; }
+.asistente-chat-lista { flex: none; height: min(56vh, 520px); padding: 16px 20px; }
+.asistente-chat-lista .asistente-msg { font-size: 14px; }
+.asistente-chat .asistente-sugerencias { padding: 0 20px 10px; }
+.asistente-chat .asistente-form { padding: 12px 20px; }
+.asistente-chat > .mensaje { margin: 0 20px 8px; }
+.asistente-pagina-nota { padding: 0 20px 14px; font-size: 12px; }
+.asistente-lado h2 { font-size: 17px; margin: 0 0 12px; }
+.asistente-tema { margin-bottom: 14px; }
+.asistente-tema h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--tenue); margin: 0 0 6px; }
+.asistente-sugerencia { display: block; width: 100%; text-align: left; margin-bottom: 6px; padding: 9px 12px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; color: var(--primario); font: inherit; font-size: 13px; cursor: pointer; }
+.asistente-sugerencia:hover:not(:disabled) { background: var(--azul-claro); }
+.asistente-sugerencia:disabled { opacity: .6; cursor: not-allowed; }
+.asistente-alcance { padding: 18px; }
+.asistente-lista { margin: 0 0 14px; padding: 0; list-style: none; font-size: 13px; }
+.asistente-lista li { position: relative; padding-left: 20px; margin-bottom: 6px; }
+.asistente-lista-si li::before { content: '✓'; position: absolute; left: 0; color: var(--teal); font-weight: 700; }
+.asistente-lista-no li::before { content: '×'; position: absolute; left: 2px; color: var(--rojo); font-weight: 700; }
+@media (max-width: 900px) {
+  .asistente-pagina-cuerpo { grid-template-columns: 1fr; }
+}

@@ -3,6 +3,8 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { acceder, verificarAlias } from '../api/cliente.js';
 import { useAuth } from '../auth/AuthContext.jsx';
 import ErrorApi from '../components/ErrorApi.jsx';
+import EncabezadoPagina from '../components/EncabezadoPagina.jsx';
+import Logo from '../components/Logo.jsx';
 import Mensaje from '../components/Mensaje.jsx';
 
 // Mismo patrón que la API (contrato 4.2)
@@ -96,9 +98,20 @@ export default function Acceso() {
 
   return (
     <section className="acceso">
+      <aside className="acceso-lado" aria-label="Presentación">
+        <Logo claro />
+        <p className="acceso-antetitulo">Exploración · Imagen · Aprendizaje</p>
+        <h2>Un espacio para explorar la imagen.</h2>
+        <p>Carga estudios de prueba, observa cómo se procesan y revisa la región de interés en un entorno académico experimental.</p>
+        <ol className="acceso-pasos">
+          <li><span>01</span> Cargar</li>
+          <li><span>02</span> Procesar</li>
+          <li><span>03</span> Visualizar</li>
+        </ol>
+      </aside>
       <form className="tarjeta acceso-form" onSubmit={paso === 'alias' ? continuar : entrar} noValidate>
-        <h1>Accede a Prosta-AI</h1>
-        <p className="subtitulo">Escribe tu alias académico para continuar al espacio de trabajo.</p>
+        <EncabezadoPagina titulo="Accede a Prosta-AI"
+          subtitulo="Escribe tu alias académico para continuar al espacio de trabajo." />
         <Mensaje tipo="info">{aviso}</Mensaje>
 
         <div className="campo">
