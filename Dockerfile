@@ -24,15 +24,16 @@ ENV HOME=/home/prosta \
     UV_COMPILE_BYTECODE=1
 WORKDIR /home/prosta/app
 
-# Dependencias primero (capa que se reutiliza mientras no cambie pyproject.toml); torch sale del índice de CPU
-COPY --chown=prosta backend/pyproject.toml backend/
-RUN cd backend && uv sync --no-dev --no-install-project
+# Dependencias primero (capa que se reutiliza mientras no cambie el lock); torch sale del índice de CPU.
+# --locked: si uv.lock no corresponde a pyproject.toml la construcción falla en lugar de resolver otras versiones
+COPY --chown=prosta backend/pyproject.toml backend/uv.lock backend/
+RUN cd backend && uv sync --locked --no-install-project
 ENV VIRTUAL_ENV=/home/prosta/app/backend/.venv \
     PATH=/home/prosta/app/backend/.venv/bin:$PATH
 
 # Código del backend y migraciones
 COPY --chown=prosta backend/ backend/
-RUN cd backend && uv pip install -e . --no-deps
+RUN cd backend && uv sync --locked
 
 # Pesos del bundle MONAI prostate_mri_anatomy (Apache 2.0), descargados al construir: no están en el repositorio
 COPY --chown=prosta scripts/descargar_modelo.py scripts/arrancar_demo.sh scripts/
