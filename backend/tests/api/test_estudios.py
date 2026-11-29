@@ -83,7 +83,7 @@ def test_carga_nifti2_admitido(entorno):
 
 # --- Rechazos: 422 y nada registrado --------------------------------------------------------
 
-@pytest.mark.parametrize("nombre", ["estudio.zip", "corte.dcm", "imagen.png", "sin_extension"])
+@pytest.mark.parametrize("nombre", ["serie.rar", "corte.dcm", "imagen.png", "sin_extension"])
 def test_rechaza_extension(entorno, nombre):
     r = entorno.cargar(entorno.cabeceras(), nombre=nombre)
     assert r.status_code == 422

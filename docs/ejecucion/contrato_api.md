@@ -135,13 +135,15 @@ Carga un estudio. `multipart/form-data` con:
 
 | Campo | Obligatorio | Contenido |
 |---|---|---|
-| `archivos` | Sí | La imagen: un solo archivo `.nii` o `.nii.gz` |
+| `archivos` | Sí | La imagen: un solo archivo `.nii` o `.nii.gz`, o un `.zip` con una serie DICOM axial T2 |
 | `referencia` | No | Máscara de referencia `.nii` o `.nii.gz`, para calcular Dice e IoU (se usa en RR-01 con los casos de prueba) |
 
 Validación antes de guardar nada (RF-03, RF-04):
 
-- Formato: solo NIfTI (`.nii`, `.nii.gz`), comprobando la extensión y la cabecera del archivo, no solo el nombre. DICOM en `.zip` queda para «si hay tiempo»; mientras no exista, un `.zip` o `.dcm` se rechaza con un mensaje que diga que en esta versión solo se admite NIfTI.
-- Tamaño: máximo 50 MB por archivo y 150 MB por estudio (nota de RF-03). La configuración de la 1702 (variables `PROSTA_*`) debe usar estos límites.
+- Formato de la imagen: NIfTI (`.nii`, `.nii.gz`), comprobando la extensión y la cabecera del archivo, no solo el nombre, o DICOM en un `.zip` (tarea 1822). El `.zip` debe traer una sola serie axial; se valida contra zip slip, el tamaño al descomprimirse y el número de cortes (`pipeline/dicom.py`). Un `.dcm` suelto u otra extensión se rechaza.
+- Formato de la referencia: solo NIfTI.
+- DICOM: el `.zip` se convierte en memoria a un NIfTI (`.nii.gz`) que lleva solo la geometría y los vóxeles; ningún tag DICOM (nombre, identificador, fechas) pasa al NIfTI y nada del DICOM original se guarda en el almacenamiento. El estudio queda con `formato = "DICOM"` y su archivo guardado es `imagen.nii.gz`.
+- Tamaño: máximo 50 MB por archivo y 150 MB por estudio (nota de RF-03). En DICOM cuenta el `.zip` tal como se sube, no el NIfTI convertido. La configuración de la 1702 (variables `PROSTA_*`) debe usar estos límites.
 - Archivo corrupto o vacío: se rechaza con mensaje claro.
 - Metadatos (RF-05): al admitir, la API vacía los campos de texto de la cabecera NIfTI (`descrip`, `aux_file`, `intent_name`, `db_name`) antes de guardar el archivo. Tarea 1705.
 
@@ -153,15 +155,19 @@ Respuesta `201`:
 {"id": 12, "codigo": "EST-0012", "formato": "NIfTI", "estado": "listo para procesar"}
 ```
 
+Con un `.zip` DICOM, `formato` es `"DICOM"`.
+
 Errores:
 
 | Código | Ejemplo de `detalle` |
 |---|---|
 | 422 | «Seleccione al menos un archivo de imagen.» |
-| 422 | «Formato no admitido. En esta versión solo se aceptan archivos NIfTI (.nii o .nii.gz).» |
+| 422 | «Formato no admitido. Se aceptan archivos NIfTI (.nii o .nii.gz) o una serie DICOM en .zip.» |
+| 422 | «Formato no admitido. La máscara de referencia debe ser un archivo NIfTI (.nii o .nii.gz).» |
 | 422 | «El archivo supera el máximo de 50 MB.» |
 | 422 | «El estudio supera el máximo de 150 MB.» (imagen más referencia) |
 | 422 | «El archivo está dañado o no es un NIfTI válido.» |
+| 422 | Errores del `.zip` DICOM, por ejemplo «El archivo .zip contiene rutas no permitidas.», «El archivo .zip no contiene archivos DICOM.», «El archivo .zip contiene 2 series DICOM; debe contener una sola serie axial T2.», «El archivo no es un .zip válido o está dañado.» |
 | 500 | «No se pudo guardar el estudio. Intente de nuevo.» (se borra lo guardado a medias) |
 
 Si la validación rechaza el archivo, la API responde `422` y **no registra nada**: ni el estudio ni el archivo. Así se cumple «validación antes de guardar nada» y no hace falta un formato para lo rechazado. El estado `no compatible` queda para un estudio ya admitido que el control de calidad del pipeline rechaza al procesarlo.

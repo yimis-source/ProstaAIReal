@@ -1,8 +1,10 @@
-"""Admisión de archivos NIfTI antes de guardar nada (RF-03, RF-04) y limpieza de la
+"""Admisión de archivos antes de guardar nada (RF-02, RF-03, RF-04) y limpieza de la
 cabecera (RF-05).
 
-Se comprueba la extensión y también la cabecera del archivo: un .nii con otro
-contenido se rechaza igual que un .zip.
+La imagen puede ser un NIfTI (.nii, .nii.gz) o una serie DICOM en un .zip; la
+referencia solo NIfTI. Del NIfTI se comprueba la extensión y también la cabecera:
+un .nii con otro contenido se rechaza. El .zip se convierte en memoria a un NIfTI
+sin metadatos (`pipeline/dicom.py`), así que del DICOM original no se guarda nada.
 """
 import gzip
 import io
@@ -21,7 +23,10 @@ CAMPOS_TEXTO = ("descrip", "aux_file", "intent_name", "db_name")
 
 MSG_SIN_ARCHIVO = "Seleccione al menos un archivo de imagen."
 MSG_FORMATO = (
-    "Formato no admitido. En esta versión solo se aceptan archivos NIfTI (.nii o .nii.gz)."
+    "Formato no admitido. Se aceptan archivos NIfTI (.nii o .nii.gz) o una serie DICOM en .zip."
+)
+MSG_FORMATO_REFERENCIA = (
+    "Formato no admitido. La máscara de referencia debe ser un archivo NIfTI (.nii o .nii.gz)."
 )
 MSG_DANADO = "El archivo está dañado o no es un NIfTI válido."
 MSG_VACIO = "El archivo está vacío."
@@ -37,21 +42,26 @@ class ArchivoRechazado(Exception):
 
 @dataclass
 class NiftiAdmitido:
-    extension: str  # ".nii" o ".nii.gz"
-    contenido: bytes  # bytes tal como llegaron
+    extension: str  # ".nii" o ".nii.gz" del archivo que se guarda
+    contenido: bytes  # bytes que se guardan antes de limpiar la cabecera
     imagen: nib.Nifti1Image | nib.Nifti2Image
+    formato: str = "NIfTI"  # "DICOM" si llegó como .zip
 
     @property
     def comprimido(self) -> bool:
         return self.extension == ".nii.gz"
 
 
-def extension_nifti(nombre: str | None) -> str:
+def extension_nifti(nombre: str | None, mensaje: str = MSG_FORMATO) -> str:
     bajo = (nombre or "").lower().strip()
     for ext in (".nii.gz", ".nii"):
         if bajo.endswith(ext):
             return ext
-    raise ArchivoRechazado(MSG_FORMATO)
+    raise ArchivoRechazado(mensaje)
+
+
+def es_zip(nombre: str | None) -> bool:
+    return (nombre or "").lower().strip().endswith(".zip")
 
 
 def _mb(n_bytes: int) -> int:
@@ -95,9 +105,11 @@ def _clase_por_cabecera(datos: bytes):
     raise ArchivoRechazado(MSG_DANADO)
 
 
-def comprobar_nifti(nombre: str | None, contenido: bytes, max_descomprimido: int) -> NiftiAdmitido:
+def comprobar_nifti(
+    nombre: str | None, contenido: bytes, max_descomprimido: int, mensaje_formato: str = MSG_FORMATO
+) -> NiftiAdmitido:
     """Extensión, cabecera y datos legibles; lanza ArchivoRechazado si algo falla."""
-    extension = extension_nifti(nombre)
+    extension = extension_nifti(nombre, mensaje_formato)
     if not contenido:
         raise ArchivoRechazado(MSG_VACIO)
     datos = _descomprimir(contenido, max_descomprimido) if extension == ".nii.gz" else contenido
@@ -109,6 +121,38 @@ def comprobar_nifti(nombre: str | None, contenido: bytes, max_descomprimido: int
     except Exception:
         raise ArchivoRechazado(MSG_DANADO)
     return NiftiAdmitido(extension, contenido, imagen)
+
+
+def comprobar_dicom(contenido: bytes) -> NiftiAdmitido:
+    """Lee la serie DICOM del .zip y la convierte a un NIfTI sin metadatos (RF-05).
+
+    Todo pasa en memoria: los cortes se extraen en una carpeta temporal que
+    `leer_zip_dicom` borra siempre. Los errores de `DicomInvalido` van tal cual
+    al usuario.
+    """
+    if not contenido:
+        raise ArchivoRechazado(MSG_VACIO)
+    # SimpleITK solo se importa si llega un .zip
+    from prosta_ai.pipeline.dicom import DicomInvalido, dicom_a_nifti_limpio, leer_zip_dicom
+
+    try:
+        nii = dicom_a_nifti_limpio(leer_zip_dicom(contenido))
+    except DicomInvalido as exc:
+        raise ArchivoRechazado(exc.message)
+    imagen = nib.Nifti1Image.from_bytes(gzip.decompress(nii))
+    return NiftiAdmitido(".nii.gz", nii, imagen, formato="DICOM")
+
+
+def comprobar_imagen(nombre: str | None, contenido: bytes, max_descomprimido: int) -> NiftiAdmitido:
+    """La imagen del estudio: NIfTI o una serie DICOM en .zip."""
+    if es_zip(nombre):
+        return comprobar_dicom(contenido)
+    return comprobar_nifti(nombre, contenido, max_descomprimido)
+
+
+def comprobar_referencia(nombre: str | None, contenido: bytes, max_descomprimido: int) -> NiftiAdmitido:
+    """La máscara de referencia sigue siendo solo NIfTI."""
+    return comprobar_nifti(nombre, contenido, max_descomprimido, MSG_FORMATO_REFERENCIA)
 
 
 def limpiar_cabecera(imagen) -> None:

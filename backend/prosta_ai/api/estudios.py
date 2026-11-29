@@ -1,12 +1,13 @@
-"""CU02 y CU03: carga de un estudio NIfTI, su detalle y la orden de procesarlo."""
+"""CU02 y CU03: carga de un estudio (NIfTI o DICOM en .zip), su detalle y la orden de procesarlo."""
 import logging
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
 from prosta_ai.api.admision import (
-    MSG_SIN_ARCHIVO, ArchivoRechazado, NiftiAdmitido, a_bytes, comprobar_nifti, leer_limitado,
-    limpiar_cabecera,
+    MSG_SIN_ARCHIVO, ArchivoRechazado, NiftiAdmitido, a_bytes, comprobar_imagen,
+    comprobar_referencia, leer_limitado, limpiar_cabecera,
 )
 from prosta_ai.api.deps import ajustes, almacenamiento, servicio, sesion, usuario_actual
 from prosta_ai.api.vistas import NO_COMPATIBLE, detalle_estudio, detalle_trabajo, estado_visible
@@ -30,9 +31,11 @@ def _con_nombre(archivos: list[UploadFile]) -> list[UploadFile]:
     return [f for f in archivos if f.filename]
 
 
-async def _admitir(archivo: UploadFile, settings: Settings) -> NiftiAdmitido:
+async def _admitir(archivo: UploadFile, settings: Settings, comprobar) -> NiftiAdmitido:
+    # El límite por archivo se aplica a lo que se sube (el .zip, si es DICOM)
     contenido = await leer_limitado(archivo, settings.max_upload_bytes)
-    return comprobar_nifti(archivo.filename, contenido, settings.max_estudio_bytes)
+    # La conversión de DICOM tarda: fuera del bucle de eventos
+    return await run_in_threadpool(comprobar, archivo.filename, contenido, settings.max_estudio_bytes)
 
 
 @router.post("", status_code=201)
@@ -52,9 +55,9 @@ async def cargar(
 
     # Validación completa antes de guardar o registrar nada
     try:
-        admitidos = {"imagen": await _admitir(archivos[0], settings)}
+        admitidos = {"imagen": await _admitir(archivos[0], settings, comprobar_imagen)}
         if referencia:
-            admitidos["referencia"] = await _admitir(referencia[0], settings)
+            admitidos["referencia"] = await _admitir(referencia[0], settings, comprobar_referencia)
     except ArchivoRechazado as exc:
         raise HTTPException(422, exc.mensaje)
     total = sum(len(a.contenido) for a in admitidos.values())
@@ -66,7 +69,7 @@ async def cargar(
     estudios, registro = RepositorioEstudios(db), RepositorioArchivos(db)
     codigo = None
     try:
-        estudio = estudios.crear(usuario.id_usuario, formato="NIfTI")
+        estudio = estudios.crear(usuario.id_usuario, formato=admitidos["imagen"].formato)
         codigo = estudio.codigo_anonimo
         for rol, admitido in admitidos.items():
             # RF-05: se guarda el NIfTI ya limpio, no los bytes que llegaron
