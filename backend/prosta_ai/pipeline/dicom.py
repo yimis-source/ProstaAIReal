@@ -133,9 +133,10 @@ def leer_zip_dicom(origen: bytes | str | Path) -> sitk.Image:
             raise DicomInvalido(
                 f"El archivo .zip contiene {len(series)} series DICOM; debe contener una sola serie axial T2."
             )
-        # es una sola serie, así que se usan todos los DICOM extraídos
-        nombres = sorted(str(p) for p in dicoms)
         try:
+            # GDCM ordena los cortes por su posición en el espacio (ImagePositionPatient
+            # sobre la normal de los cortes), no por el nombre ni por el orden en el .zip
+            nombres = sitk.ImageSeriesReader.GetGDCMSeriesFileNames(str(carpeta), series[0])
             reader = sitk.ImageSeriesReader()
             reader.SetFileNames(nombres)
             imagen = reader.Execute()
