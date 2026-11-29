@@ -34,6 +34,9 @@ En Linux que no sea Ubuntu o Debian, Playwright descarga versiones de respaldo; 
 Ubuntu 24.04 (`libicu74`, `libxml2.so.2`, `libjxl0.8`…) que se instalan con `sudo npx playwright install-deps`.
 Si no se pueden instalar, el script lo informa como «NO SE PUDO LANZAR» y sigue con los demás navegadores.
 
+**Microsoft Edge** (`msedge`) usa el motor Chromium de Playwright con el Edge instalado en el equipo (canal
+`msedge`). Si Edge no está en su ruta estándar, `PROSTA_E2E_EDGE` apunta a su ejecutable.
+
 ## Uso
 
 Primero se levanta la aplicación (por ejemplo, con `scripts/arrancar_demo.sh`, ver
@@ -54,7 +57,7 @@ node recorrido.mjs \
 |---|---|---|
 | `--url` | `PROSTA_E2E_URL` o `http://localhost:7860` | Dirección de la interfaz |
 | `--imagen`, `--referencia` | (obligatorias) | Rutas a los NIfTI de prueba; nunca se copian al repositorio |
-| `--navegadores` | `chromium` | Lista separada por comas: `chromium`, `firefox`, `webkit` |
+| `--navegadores` | `chromium` | Lista separada por comas: `chromium`, `firefox`, `webkit`, `msedge` |
 | `--resoluciones` | `1366x768` | Lista separada por comas, `ancho x alto` |
 | `--capturas` | `capturas` | Carpeta de las capturas de la pantalla de la ROI (y de la pantalla de una falla) |
 | `--resultado` | (ninguno) | Archivo JSON con cada paso de cada combinación |
