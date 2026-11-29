@@ -26,6 +26,8 @@ const FILTROS = [
   ['no compatible', 'No compatibles', (e) => e.estado === 'no compatible' || e.estado === 'fallido'],
 ];
 
+const POR_PAGINA = 8;
+
 // CU05 (RF-19): historial de los estudios del usuario, del más reciente al más antiguo
 export default function MisEstudios() {
   const { cerrar } = useAuth();
@@ -34,12 +36,20 @@ export default function MisEstudios() {
   const [eliminando, setEliminando] = useState(null);
   const [filtro, setFiltro] = useState('todos');
   const [busqueda, setBusqueda] = useState('');
+  const [periodo, setPeriodo] = useState('todas');
+  const [pagina, setPagina] = useState(1);
   const visibles = useMemo(() => {
     if (!estudios) return [];
     const [, , cumple] = FILTROS.find(([clave]) => clave === filtro);
     const texto = busqueda.trim().toUpperCase();
-    return estudios.filter((e) => cumple(e) && (!texto || e.codigo.toUpperCase().includes(texto)));
-  }, [estudios, filtro, busqueda]);
+    const desde = periodo === 'hoy' ? new Date(new Date().setHours(0, 0, 0, 0))
+      : periodo === 'semana' ? new Date(Date.now() - 7 * 864e5) : null;
+    return estudios.filter((e) => cumple(e) && (!texto || e.codigo.toUpperCase().includes(texto))
+      && (!desde || new Date(e.fecha_carga) >= desde));
+  }, [estudios, filtro, busqueda, periodo]);
+  const paginas = Math.max(1, Math.ceil(visibles.length / POR_PAGINA));
+  const actual = Math.min(pagina, paginas);
+  const enPagina = visibles.slice((actual - 1) * POR_PAGINA, actual * POR_PAGINA);
   const cuenta = (clave) => (estudios || []).filter(FILTROS.find(([c]) => c === clave)[2]).length;
 
   useEffect(() => {
@@ -122,7 +132,7 @@ export default function MisEstudios() {
           <div className="pestanas" role="tablist" aria-label="Filtrar por estado">
             {FILTROS.map(([clave, texto]) => (
               <button key={clave} type="button" role="tab" aria-selected={filtro === clave}
-                className={`pestana${filtro === clave ? ' pestana-activa' : ''}`} onClick={() => setFiltro(clave)}>
+                className={`pestana${filtro === clave ? ' pestana-activa' : ''}`} onClick={() => { setFiltro(clave); setPagina(1); }}>
                 {texto} ({cuenta(clave)})
               </button>
             ))}
@@ -131,9 +141,17 @@ export default function MisEstudios() {
             <label className="buscador">
               <Icono nombre="buscar" tamano={18} />
               <span className="oculto">Buscar por código anónimo</span>
-              <input type="search" placeholder="Buscar por código anónimo" value={busqueda} onChange={(e) => setBusqueda(e.target.value)} />
+              <input type="search" placeholder="Buscar por código anónimo" value={busqueda} onChange={(e) => { setBusqueda(e.target.value); setPagina(1); }} />
             </label>
-            <span className="nota">Más recientes primero</span>
+            <label className="selector-filtro">
+              <span className="oculto">Fecha de carga</span>
+              <select value={periodo} onChange={(e) => { setPeriodo(e.target.value); setPagina(1); }}>
+                <option value="todas">Todas las fechas</option>
+                <option value="hoy">Hoy</option>
+                <option value="semana">Últimos 7 días</option>
+              </select>
+            </label>
+            <span className="nota orden"><Icono nombre="orden" tamano={16} /> Más recientes primero</span>
           </div>
           <div className="tabla-scroll">
             <table className="tabla">
@@ -147,7 +165,7 @@ export default function MisEstudios() {
                 </tr>
               </thead>
               <tbody>
-                {visibles.map((e) => (
+                {enPagina.map((e) => (
                   <tr key={e.id}>
                     <td>
                       <span className="celda-id">
@@ -185,7 +203,21 @@ export default function MisEstudios() {
             </table>
             {visibles.length === 0 && <p className="nota historial-sin-resultados">Ningún estudio coincide con el filtro.</p>}
           </div>
-          <p className="nota historial-pie"><Icono nombre="reloj" tamano={14} /> Mostrando {visibles.length} de {estudios.length} estudios. «—» en Dice indica que el estudio aún no tiene resultado o que se cargó sin máscara de referencia.</p>
+          <div className="paginacion">
+            <span className="nota">
+              Mostrando {visibles.length ? (actual - 1) * POR_PAGINA + 1 : 0}–{(actual - 1) * POR_PAGINA + enPagina.length} de {visibles.length} estudios
+            </span>
+            <div className="paginacion-botones">
+              <button type="button" className="btn btn-apagado" disabled={actual === 1} onClick={() => setPagina(actual - 1)}>
+                <Icono nombre="anterior" tamano={16} />Anterior
+              </button>
+              <span className="paginacion-actual">{actual}</span>
+              <button type="button" className="btn btn-apagado" disabled={actual === paginas} onClick={() => setPagina(actual + 1)}>
+                <Icono nombre="siguiente" tamano={16} />Siguiente
+              </button>
+            </div>
+          </div>
+          <p className="nota historial-pie"><span className="aviso-icono" aria-hidden="true">i</span> «—» en Dice indica que el estudio aún no tiene resultado o que se cargó sin máscara de referencia.</p>
         </>
       )}
     </section>

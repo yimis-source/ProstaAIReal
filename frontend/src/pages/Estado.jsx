@@ -25,6 +25,10 @@ function avance(trabajo) {
   return Math.round((hechas / ETAPAS.length) * 100);
 }
 
+const HORA = new Intl.DateTimeFormat('es-CO', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+const DIA = new Intl.DateTimeFormat('es-CO', { day: 'numeric', month: 'short', year: 'numeric' });
+const hora = (iso) => (iso ? HORA.format(new Date(iso)) : '—');
+
 const sumaDuraciones = (trabajo) => (trabajo?.etapas || []).reduce((t, e) => t + (e.duracion_s || 0), 0);
 
 // CU03: estado del estudio, botón «Procesar» (D-006) y progreso de las 5 etapas
@@ -95,7 +99,7 @@ export default function Estado() {
   return (
     <section>
       <EncabezadoPagina titulo="Procesamiento del estudio" migas={[['Mis estudios', '/estudios'], ['Procesamiento']]}
-        subtitulo="El procesamiento corre en segundo plano; esta pantalla se actualiza sola." />
+        subtitulo="Consulta la ejecución y el estado de cada etapa del flujo experimental." />
       <Pasos actual={trabajo?.estado === 'completado' ? 3 : 2} />
       <ErrorApi error={error} />
       {!estudio && !error && <p className="nota" role="status">Consultando el estudio…</p>}
@@ -109,9 +113,8 @@ export default function Estado() {
         <div className="tarjeta detalle">
           <div className="detalle-cabeza">
             <div>
-              <p className="nota">CÓDIGO ANÓNIMO</p>
-              <p className="codigo">{estudio.codigo}</p>
-              <p className="nota">Muestra de prueba · {estudio.formato}</p>
+              <p className="codigo codigo-titulo">{estudio.codigo}</p>
+              <p className="nota">Muestra de prueba · {estudio.formato} · código anónimo</p>
             </div>
             <EtiquetaEstado estado={estado} />
           </div>
@@ -152,20 +155,16 @@ export default function Estado() {
             <Mensaje tipo="ok">El procesamiento terminó. La región de interés está lista para revisar.</Mensaje>
           )}
           {trabajo && <Etapas etapas={trabajo.etapas} />}
-          <div className="acciones">
-            {/* Con el estudio completado, el paso siguiente es «Ver resultado» (HE-03) */}
-            <button type="button" className={trabajo?.estado === 'completado' ? 'btn' : 'btn btn-primario'}
-              onClick={procesar} disabled={!puedeProcesar || enviando}>
-              {trabajo?.estado === 'fallido' ? 'Procesar de nuevo' : 'Procesar'}
-            </button>
-            {trabajo?.estado === 'completado' && (
-              <Link className="btn btn-primario" to={`/estudios/${id}/roi`}>Ver resultado <Icono nombre="flecha" tamano={18} /></Link>
-            )}
-          </div>
+          {trabajo?.fecha_inicio && (
+            <p className="detalle-pie">
+              <Icono nombre="reloj" tamano={16} />
+              {DIA.format(new Date(trabajo.fecha_inicio))} · Inicio {hora(trabajo.fecha_inicio)} · Fin {hora(trabajo.fecha_fin)}
+            </p>
+          )}
         </div>
         <aside className="estado-lado">
           <div className="tarjeta">
-            <p className="tarjeta-titulo"><Icono nombre="reloj" tamano={18} /> Tiempo de procesamiento</p>
+            <p className="tarjeta-titulo"><Icono nombre="reloj" tamano={18} /> Tiempo transcurrido</p>
             <p className="cifra-grande">{trabajo ? formatearSegundos(sumaDuraciones(trabajo)) : '—'}</p>
             <p className="tarjeta-titulo estado-objetivo">Objetivo de tiempo: ≤ 2 min</p>
             <p className="nota">Es una meta experimental, no una garantía. El tiempo puede variar según el archivo y
@@ -179,6 +178,24 @@ export default function Estado() {
             </div>
           )}
         </aside>
+        </div>
+        <div className="estado-acciones">
+          <p className="nota">
+            {trabajo?.estado === 'completado' ? 'Las cinco etapas han finalizado. Revisa ahora la ROI experimental.'
+              : trabajo?.estado === 'fallido' ? 'El procesamiento se detuvo. Puedes procesar de nuevo.'
+                : trabajo ? 'El procesamiento corre en segundo plano; esta pantalla se actualiza sola.'
+                  : 'Pulsa «Procesar» para empezar.'}
+          </p>
+          <div className="acciones">
+            {/* Con el estudio completado, el paso siguiente es «Ver resultados» (HE-03) */}
+            <button type="button" className={trabajo?.estado === 'completado' ? 'btn btn-apagado' : 'btn btn-primario'}
+              onClick={procesar} disabled={!puedeProcesar || enviando}>
+              <Icono nombre="reproducir" tamano={16} />{trabajo?.estado === 'fallido' ? 'Procesar de nuevo' : 'Procesar'}
+            </button>
+            {trabajo?.estado === 'completado' && (
+              <Link className="btn btn-primario" to={`/estudios/${id}/roi`}><Icono nombre="flecha" tamano={18} />Ver resultados</Link>
+            )}
+          </div>
         </div>
         </>
       )}

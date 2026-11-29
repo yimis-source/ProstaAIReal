@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { Fragment, useEffect } from 'react';
 import { Link, NavLink, Outlet, matchPath, useLocation } from 'react-router-dom';
 import Asistente from './Asistente.jsx';
 import Aviso from './Aviso.jsx';
@@ -8,6 +8,17 @@ import Logo from './Logo.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
 
 const CLAVE_ULTIMO = 'prosta-ultimo-estudio';
+
+// Migas de la barra superior (Prosta-AI / pantalla), como en los diseños
+function migasDe(pathname) {
+  if (pathname === '/') return [['Inicio']];
+  if (pathname.startsWith('/cargar')) return [['Cargar estudios']];
+  if (/^\/estudios\/[^/]+\/estado/.test(pathname)) return [['Mis estudios', '/estudios'], ['Procesamiento']];
+  if (/^\/estudios\/[^/]+\/roi/.test(pathname)) return [['Mis estudios', '/estudios'], ['Visualizar ROI']];
+  if (pathname.startsWith('/estudios')) return [['Mis estudios']];
+  if (pathname.startsWith('/asistente')) return [['Asistente IA']];
+  return [['Página no encontrada']];
+}
 
 // El estudio abierto (o el último que se abrió en esta pestaña) para «Procesamiento» y «Visualizar ROI»
 function useEstudioActual() {
@@ -85,12 +96,26 @@ export default function Layout() {
       </aside>
       <div className="contenido">
         <header className="barra-superior">
-          <EstadoApi />
-          <span className="chip-teal"><span className="punto" aria-hidden="true" />Muestras de prueba</span>
-          <span className="sesion">
-            <Icono nombre="candado" tamano={16} />
-            {alias ? <>Sesión: <strong>{alias}</strong></> : 'Sesión académica'}
-          </span>
+          <nav className="migas" aria-label="Ubicación">
+            <Link to="/">Prosta-AI</Link>
+            {migasDe(pathname).map(([texto, ruta], i, lista) => (
+              <Fragment key={texto}>
+                <span className="migas-separador" aria-hidden="true">/</span>
+                {ruta && i < lista.length - 1 ? <Link to={ruta}>{texto}</Link> : <span aria-current="page">{texto}</span>}
+              </Fragment>
+            ))}
+          </nav>
+          <div className="barra-derecha">
+            {/* El estado de la API solo se ve si no responde */}
+            <EstadoApi />
+            <span className="chip-teal"><span className="punto" aria-hidden="true" />Muestras de prueba</span>
+            <span className="barra-separador" aria-hidden="true" />
+            <span className="sesion" title={alias ? `Sesión: ${alias}` : undefined}>
+              <Icono nombre="candado" tamano={18} />
+              Sesión académica
+              {alias && <strong className="sesion-alias">{alias}</strong>}
+            </span>
+          </div>
         </header>
         {/* La clave reinicia la animación de entrada en cada cambio de pantalla */}
         <main id="principal" key={pathname} className="pagina-entrada">

@@ -50,10 +50,7 @@
 .btn-primario:not(:disabled):hover { box-shadow: 0 6px 16px -8px rgba(30, 58, 138, .7); }
 .menu a .icono { transition: transform var(--rapida) var(--curva); }
 .menu a:hover .icono { transform: scale(1.08); }
-.menu a.active::before {
-  content: ''; position: absolute; left: -20px; top: 10px; bottom: 10px; width: 3px; border-radius: 0 3px 3px 0;
-  background: var(--primario); animation: aparecer var(--media) both;
-}
+
 
 /* Indicador de pasos */
 .paso-num { transition: background-color var(--media), color var(--media), border-color var(--media); }

@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { descargarResultado, obtenerEstudio, obtenerResultado } from '../api/cliente.js';
 import EncabezadoPagina from '../components/EncabezadoPagina.jsx';
+import { formatearSegundos } from '../constantes.js';
 import ErrorApi from '../components/ErrorApi.jsx';
 import Icono from '../components/Iconos.jsx';
 import Mensaje from '../components/Mensaje.jsx';
@@ -65,7 +66,7 @@ export default function Roi() {
     <section>
       <EncabezadoPagina
         titulo="Visualizar y comparar ROI"
-        subtitulo={resultado ? `Estudio ${resultado.codigo} · Muestra de prueba · Serie T2 axial` : 'Resultado del procesamiento'}
+        subtitulo={resultado ? `${resultado.codigo} · Muestra de prueba · Serie T2 axial · Procesado en ${formatearSegundos(resultado.tiempo_total_s)}` : 'Resultado del procesamiento'}
         migas={[['Mis estudios', '/estudios'], ['Visualizar ROI']]}
       >
         <Link className="btn btn-secundario" to="/estudios"><Icono nombre="carpeta" tamano={18} />Mis estudios</Link>

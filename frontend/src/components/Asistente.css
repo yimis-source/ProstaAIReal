@@ -22,3 +22,8 @@
 @media (max-width: 640px) {
   .asistente-abrir { right: 16px; bottom: 120px; }
 }
+
+/* Rechazo de una pregunta de salud: aviso informativo ámbar suave, no un error (HE-17) */
+.asistente-msg.asistente-msg-informativo { background: var(--ambar-claro); border: 1px solid #fde68a; color: var(--texto); }
+.asistente-msg-alcance { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; font-size: 12px; font-weight: 600; color: var(--ambar); }
+.asistente-msg-alcance::before { content: 'i'; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1.5px solid currentColor; font-size: 10px; font-weight: 700; flex-shrink: 0; }

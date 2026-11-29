@@ -1,4 +1,5 @@
 import { ETAPAS, capitalizar, formatearSegundos } from '../constantes.js';
+import Icono from './Iconos.jsx';
 
 const DESCRIPCIONES = {
   'control de calidad': 'Integridad del volumen y de sus metadatos.',
@@ -18,7 +19,7 @@ export default function Etapas({ etapas = [] }) {
         const e = porNombre[nombre] || { estado: 'pendiente', duracion_s: null };
         return (
           <li key={nombre} className={`etapa etapa-${e.estado.replace(' ', '-')}`}>
-            <span className="etapa-icono" aria-hidden="true">{ICONOS[e.estado] || '○'}</span>
+            <span className="etapa-icono" aria-hidden="true">{e.estado === 'completado' ? <Icono nombre="check" tamano={18} /> : ICONOS[e.estado] || '○'}</span>
             <div className="etapa-info">
               <span className="etapa-nombre">{capitalizar(nombre)}</span>
               <span className="etapa-desc">{DESCRIPCIONES[nombre]}</span>

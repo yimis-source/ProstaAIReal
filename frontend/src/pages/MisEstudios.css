@@ -37,3 +37,11 @@
 .tabla tbody tr { transition: background-color 160ms; }
 .tabla tbody tr:hover { background: #fbfcfe; }
 @media (max-width: 860px) { .resumen-cifras { grid-template-columns: 1fr; } }
+.selector-filtro select { height: 44px; min-width: 180px; padding: 0 36px 0 14px; border: 1px solid var(--borde); border-radius: 8px; background: #fff; font: inherit; color: var(--texto); cursor: pointer; }
+.historial-filtros { justify-content: flex-start; }
+.historial-filtros .orden { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; }
+.paginacion { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 18px; flex-wrap: wrap; }
+.paginacion-botones { display: flex; align-items: center; gap: 10px; }
+.paginacion-botones .btn { height: 40px; }
+.paginacion-actual { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 8px; background: var(--azul-claro); color: var(--primario); font-weight: 600; }
+.historial-pie .aviso-icono { color: var(--suave); }
