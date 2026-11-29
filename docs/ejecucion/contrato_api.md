@@ -4,6 +4,8 @@
 
 Este contrato se define **antes de programar** para que la API (Yeison, Yimis) y la interfaz (Sergio) avancen en paralelo durante el ciclo 6. Está recortado al alcance MoSCoW del lanzamiento (`docs/gestion/tsp/ciclo6_lanzamiento.md`, sección 4): no incluye el asistente de CU06, el borrado de estudios, la exportación ni el visor 3D.
 
+En el ciclo 7 se agregaron el borrado de estudios (4.12) y la exportación del resultado (4.13), que la versión base del equipo ya tenía (tarea 1826).
+
 Si alguien necesita cambiar una ruta, un código o un campo, primero lo cambia en este documento dentro de su PR y avisa a quien consume la ruta. Las pruebas de integración (1708 y 1715) se escriben contra este documento.
 
 ## 1. Reglas generales
@@ -76,6 +78,7 @@ Cada etapa tiene estado `pendiente`, `en proceso`, `completado` o `fallido`. Si 
 | `GET /api/estudios` | 200 | CU05 · RF-19 (si hay tiempo) | Juan (1712) | Juan (1712) |
 | `POST /api/asistente` | 200 | CU06 · RF-20, RF-21, RF-22 | Juan (1823) | Juan (1823) |
 | `DELETE /api/estudios/{id_estudio}` | 204 | CU05 · RB-02 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
+| `GET /api/trabajos/{id_trabajo}/exportar` | 200 | CU04 · RF-15, RF-16; RB-01 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
 
 Fernando prueba todas las rutas en 1708 (carga y acceso) y 1715 (flujo completo con los 5 casos, RR-01).
 
@@ -345,11 +348,41 @@ Respuesta `204` sin cuerpo.
 
 Errores: `404` «Estudio no encontrado.» (no existe o es de otro usuario); `409` «El estudio se está procesando; espere a que termine.» si tiene un trabajo `pendiente` o `en proceso`; `500` «No se pudo eliminar el estudio. Intente de nuevo.»
 
+### 4.13 `GET /api/trabajos/{id_trabajo}/exportar` (CU04)
+
+Descarga el resultado de un trabajo `completado` desde la pantalla de la ROI (botón «Descargar resultado»). Pide token; la interfaz lo pide con `fetch` y lo descarga con un enlace temporal.
+
+Respuesta `200`: `Content-Type: application/zip` y `Content-Disposition: attachment; filename="EST-0012_trabajo-7.zip"` (código anónimo y número de trabajo). El `.zip` contiene:
+
+| Archivo | Contenido |
+|---|---|
+| `mascara_roi.nii.gz` | Máscara de la ROI en NIfTI, en la rejilla de la imagen original (misma forma y afín) |
+| `imagen_roi.png` | Corte representativo con la ROI superpuesta y el aviso impreso |
+| `resultado.json` | Resumen del procesamiento (abajo) |
+
+```json
+{
+  "codigo": "EST-0012",
+  "id_trabajo": 7,
+  "modelo": {"nombre": "prostate_mri_anatomy", "version": "<versión fijada>"},
+  "dice": 0.874,
+  "iou": 0.776,
+  "tiempo_total_s": 48.3,
+  "etapas": [{"nombre": "control de calidad", "duracion_s": 1.4}, "…"],
+  "archivos": {"mascara": "…", "imagen": "…"},
+  "aviso": "Resultado experimental con fines académicos. No es un diagnóstico ni sustituye la valoración de un profesional de la salud."
+}
+```
+
+- `dice` e `iou` son `null` si el estudio se cargó sin máscara de referencia.
+- Ni el `.zip` ni el resumen llevan datos del usuario (alias, id) ni el nombre original de los archivos cargados (RB-01, RB-02).
+
+Errores: `404` «Trabajo no encontrado.» (no existe o es de otro usuario); `404` «El trabajo no tiene resultado disponible.» (si no está `completado`).
+
 ## 5. Fuera de este contrato
 
 | Ruta del proyecto de referencia | Por qué no está |
 |---|---|
-| `GET /api/trabajos/{id_trabajo}/exportar` | No está en el alcance; la imagen de la ROI con aviso ya existe desde el ciclo 4 en el pipeline |
 | Visor 3D | Fuera del ciclo |
 
 ## 6. Variables de configuración que usa la API

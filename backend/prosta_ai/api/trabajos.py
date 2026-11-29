@@ -1,4 +1,7 @@
-"""CU03 y CU04: estado de un trabajo (contrato 4.7), su resultado (4.8), sus cortes (4.9) y la malla 3D."""
+"""CU03 y CU04: estado de un trabajo (contrato 4.7), su resultado (4.8), sus cortes (4.9), la malla 3D
+y la exportación del resultado en .zip (4.13)."""
+import json
+import zipfile
 from io import BytesIO
 from typing import Literal
 
@@ -134,3 +137,55 @@ def malla(
         raise HTTPException(404, MSG_SIN_MASCARA)
     cuerpo = _cache_mallas(request).obtener(trabajo.id_trabajo, almacen.absoluta(res.ruta_mascara))
     return Response(cuerpo, media_type="application/json", headers={"Cache-Control": "private, max-age=300"})
+
+
+# Nombres dentro del .zip: nunca el nombre original del archivo cargado
+ZIP_MASCARA = "mascara_roi.nii.gz"
+ZIP_IMAGEN = "imagen_roi.png"
+ZIP_RESUMEN = "resultado.json"
+
+
+def _resumen(trabajo: Trabajo, res: Resultado) -> dict:
+    """resultado.json: solo datos del procesamiento, ninguno del usuario."""
+    return {
+        "codigo": trabajo.estudio.codigo_anonimo,
+        "id_trabajo": trabajo.id_trabajo,
+        "modelo": {"nombre": trabajo.modelo.nombre, "version": trabajo.modelo.version},
+        "dice": num(res.dice),
+        "iou": num(res.iou),
+        "tiempo_total_s": num(res.tiempo_total_s),
+        "etapas": [{"nombre": e.nombre, "duracion_s": num(e.duracion_s)} for e in trabajo.etapas],
+        "archivos": {
+            "mascara": f"{ZIP_MASCARA}: ROI en la rejilla de la imagen original (misma forma y afín)",
+            "imagen": f"{ZIP_IMAGEN}: corte representativo con la ROI superpuesta y el aviso",
+        },
+        "aviso": AVISO_EXPERIMENTAL,
+    }
+
+
+@router.get("/{id_trabajo}/exportar")
+def exportar(
+    id_trabajo: int, db: Session = Depends(sesion),
+    almacen: AlmacenamientoPrivado = Depends(almacenamiento),
+    usuario: Usuario = Depends(usuario_actual),
+) -> Response:
+    """Resultado en .zip: máscara de la ROI en NIfTI, imagen de la ROI con el aviso y resumen."""
+    trabajo = RepositorioTrabajos(db).obtener(id_trabajo)
+    if trabajo is None:
+        raise HTTPException(404, MSG_NO_ENCONTRADO)
+    res = RepositorioResultados(db).del_trabajo(trabajo.id_trabajo)
+    if trabajo.estado != COMPLETADO or res is None or not res.ruta_mascara or not res.ruta_roi:
+        raise HTTPException(404, MSG_SIN_RESULTADO)
+    mascara, imagen = almacen.absoluta(res.ruta_mascara), almacen.absoluta(res.ruta_roi)
+    if not mascara.exists() or not imagen.exists():
+        raise HTTPException(404, MSG_SIN_RESULTADO)
+    buf = BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        z.write(mascara, ZIP_MASCARA)
+        z.write(imagen, ZIP_IMAGEN)
+        z.writestr(ZIP_RESUMEN, json.dumps(_resumen(trabajo, res), ensure_ascii=False, indent=2))
+    nombre = f"{trabajo.estudio.codigo_anonimo}_trabajo-{trabajo.id_trabajo}.zip"
+    return Response(
+        buf.getvalue(), media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{nombre}"', "Cache-Control": "private, no-store"},
+    )
