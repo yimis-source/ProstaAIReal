@@ -1,7 +1,9 @@
 # Uso
 
-Todos los comandos se ejecutan desde la raíz del repositorio con el entorno de `backend/.venv` (ver
-[Instalación](instalacion.md)). Los informes publican solo cifras; las imágenes van a `salidas/` (fuera de git).
+Salvo que se indique otra carpeta, los comandos se ejecutan desde la raíz del repositorio con el entorno de
+`backend/.venv` activado (`source backend/.venv/bin/activate`; en Windows `backend\.venv\Scripts\activate`) o
+escribiendo `backend/.venv/bin/python` en lugar de `python` (ver [Instalación](instalacion.md)). Los informes
+publican solo cifras; las imágenes van a `salidas/` (fuera de git). Uso académico, no diagnóstico.
 
 ## Preparación de datos
 
@@ -68,13 +70,36 @@ python scripts/analizar_errores.py --peores reports/evaluacion/<informe>_32casos
 - `reports/evaluacion/analisis_errores_2026-11-11.md`: análisis de prostate_07, prostate_10, prostate_28 y
   prostate_46 (ver [Limitaciones](limitaciones.md)).
 
-## API web
+## Aplicación web
 
-Desde `backend/`, con las dependencias de `pyproject.toml` instaladas:
+Tres procesos: PostgreSQL, la API y la interfaz. Desde la raíz, con la base migrada (ver
+[Instalación](instalacion.md)):
 
 ```bash
-cd backend
-uvicorn prosta_ai.api.app:create_app --factory --reload --port 8000
+scripts/postgres_local.sh iniciar
+cd backend && .venv/bin/uvicorn prosta_ai.api.app:create_app --factory --reload --port 8000   # terminal 1
+cd frontend && npm run dev                                                                    # terminal 2
+```
+
+Sin activar el entorno, `uvicorn` no está en el `PATH`: se usa `backend/.venv/bin/uvicorn` o
+`.venv/bin/python -m uvicorn` desde `backend/`. La API debe quedar en el puerto 8000, que es el que usa el proxy
+de Vite. Con todo en marcha, `http://localhost:5173` abre la interfaz:
+
+| Ruta | Pantalla | Qué hace |
+|---|---|---|
+| `/` | Inicio (CU00) | Presenta el proyecto y el aviso |
+| `/acceso` | Acceso (CU01) | Alias; crea la cuenta en el primer acceso o pide la contraseña |
+| `/cargar` | Cargar estudio (CU02) | Imagen NIfTI y máscara de referencia opcional; al cargar va al estado |
+| `/estudios/:id/estado` | Estado (CU03) | Botón «Procesar» y avance de las 5 etapas, consultado cada 2 s; «Ver resultado» al completar |
+| `/estudios/:id/roi` | ROI (CU04) | Visor de cortes con la ROI, opacidad y panel «¿Qué estoy viendo?» |
+| `/estudios` | Mis estudios (CU05) | Historial con estado y Dice del último trabajo |
+
+`/cargar` y `/estudios/...` piden sesión; sin ella llevan a `/acceso` y vuelven a la ruta pedida al ingresar.
+Todas las pantallas muestran el aviso de uso no diagnóstico en el pie.
+
+## API web
+
+```bash
 curl http://localhost:8000/api/salud          # {"estado":"ok","version":"0.6.0"}
 ```
 
@@ -85,8 +110,9 @@ no diagnóstico.
 
 ### Procesar un estudio por la API (CU03)
 
-Con PostgreSQL activo (`scripts/postgres_local.sh iniciar` y `alembic upgrade head` desde `backend/`) y
-`PROSTA_MODELO_DIR` apuntando a la carpeta de pesos. Al arrancar, la API marca como `fallido` los trabajos que
+Con PostgreSQL activo (`scripts/postgres_local.sh iniciar` y `.venv/bin/alembic upgrade head` desde
+`backend/`) y `PROSTA_MODELO_DIR` apuntando a la carpeta de pesos. El paso 1 usa `python`: con el entorno sin
+activar, escribir `backend/.venv/bin/python`. Al arrancar, la API marca como `fallido` los trabajos que
 quedaron `en proceso` en un cierre anterior y levanta la tarea en segundo plano, que toma los trabajos
 `pendiente` de uno en uno (cada `PROSTA_WORKER_INTERVALO_S` segundos si no hay ninguno; se apaga con
 `PROSTA_WORKER_ACTIVO=false`).
@@ -154,3 +180,28 @@ curl -s "localhost:8000/api/trabajos/1/corte/12?capa=mascara" -H "Authorization:
 Prueba del 27/11/2026 con `prostate_13` y su máscara: Dice 0,901, 20 cortes, forma `[320, 320, 20]`; los cortes
 salen en menos de 10 ms una vez cargado el volumen y, en el corte 12 (el de más máscara), la capa `mascara` tiene
 3395 píxeles visibles sobre la próstata y el resto transparente.
+
+### Historial (CU05)
+
+```bash
+curl -s localhost:8000/api/estudios -H "Authorization: Bearer $TOKEN"
+# [{"id":1,"codigo":"EST-0001","formato":"NIfTI","fecha_carga":"...","estado":"completado",
+#   "id_ultimo_trabajo":1,"dice":0.901,"iou":0.82}]
+```
+
+Solo los estudios del usuario del token, del más reciente al más antiguo; `[]` si no tiene ninguno.
+
+## RR-01 por la API
+
+Con la API en marcha y los datos de MSD Task05 en local:
+
+```bash
+python scripts/medir_rr01_api.py --url http://localhost:8000 \
+  --imagenes datos/Task05_Prostate/imagesTr --etiquetas datos/Task05_Prostate/labelsTr --fecha AAAA-MM-DD
+```
+
+Crea una cuenta de prueba con un alias al azar, carga y procesa los 5 casos de prueba con su referencia y
+escribe `reports/rendimiento/rr01_api_<fecha>.md`. Resultado del 27/11/2026 (CPU AMD Ryzen 5 5600G, la API con su
+tarea en segundo plano): procesamiento desde «Procesar» hasta el resultado con media 15,2 s y máximo 17,5 s; de
+punta a punta, contando la carga, media 20,8 s y máximo 24,0 s. RR-01 (≤ 120 s) se cumple en los 5 casos, con
+Dice medio 0,892, igual que la evaluación del modelo.

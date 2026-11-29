@@ -1,14 +1,14 @@
 # Modelo de segmentación y licencias
 
-Responsable: Juan David Riascos Erazo (Analista). Tareas 1402 y 1411 del ciclo 3; actualizado en el ciclo 4 (imagen de la ROI con aviso).
+Responsable: Juan David Riascos Erazo (Analista). Tareas 1402 y 1411 del ciclo 3; actualizado en el ciclo 4 (imagen de la ROI con aviso), en el ciclo 5 (decisión del ajuste fino, tarea 1603) y al cierre (tarea 1806: resultados finales y aviso en la aplicación web).
 
 ## 1. Decisión vigente
 
-Desde el 04/11/2026, Prosta-AI usa **por ahora** el modelo preentrenado `prostate_mri_anatomy` del MONAI Model Zoo, sin ajuste propio.
+Desde el 04/11/2026, Prosta-AI usa el modelo preentrenado `prostate_mri_anatomy` del MONAI Model Zoo, sin ajuste propio. Es el modelo de la versión entregada: el ajuste fino del ciclo 5 no superó al preentrenado (ver «Ciclo 5 · Decisión del ajuste fino» al final).
 
 - **Motivo:** la inferencia ya integrada en el pipeline delimita bien la glándula en los primeros casos revisados y funciona en CPU en menos de 20 s por estudio, dentro de RR-01 (≤ 120 s). Además se ajusta a la respuesta prevista para el riesgo 1 del Acta: «modelos preentrenados con ajustes ligeros». La evaluación formal del 06/11/2026 lo confirmó: en el conjunto de prueba de Task05 obtiene un Dice medio de 0,8925, frente a la meta de 0,80 (RF-24).
-- **Ajuste ligero:** queda como mejora posterior. El procedimiento ya está preparado en `entrenamiento/`.
-  - Si se ejecuta, el modelo ajustado solo se adopta si mejora el Dice del preentrenado en el mismo conjunto de prueba.
+- **Ajuste ligero:** se ejecutó en el ciclo 5 (tarea 1603) con el procedimiento de `entrenamiento/`.
+  - La regla era adoptar el modelo ajustado solo si mejoraba el Dice del preentrenado en el mismo conjunto de prueba; no lo mejoró (0,8735 frente a 0,8925) y no se adoptó.
   - Cambiar de modelo no requiere tocar código: basta con dejar la carpeta del modelo en `modelos/<nombre>/` con su `preparacion.json` (ver `entrenamiento/README.md`).
 
 ## 2. Ficha del modelo
@@ -62,7 +62,8 @@ Fuente: `modelos/prostate_mri_anatomy/docs/README.md` y `configs/metadata.json`,
 - **Inferencia:** por ventana deslizante de 96³, con `sw_batch_size` 4 y solapamiento de 0,5. La red se usa siempre en modo evaluación (`.eval()`; ver el defecto registrado en el LOGD del ciclo 3).
 - **Posprocesado:** se conserva el componente conexo más grande de cada etiqueta.
 - **Máscara de próstata:** es la unión de las etiquetas > 0. La ROI no distingue zonas.
-- **Evaluación propia:** en MSD Task05 (división por paciente, semilla 2026) da un Dice medio de 0,8925 ± 0,034 en los 5 casos de prueba (informe del 06/11/2026 en `reports/evaluacion/`).
+- **Evaluación propia:** en MSD Task05 (división por paciente, semilla 2026) da un Dice medio de 0,8925 ± 0,0340 y un IoU medio de 0,8071 ± 0,0534 en los 5 casos de prueba. Primera evaluación el 06/11/2026; resultado final en el informe del ciclo 5 (`reports/evaluacion/informe_metricas_ciclo5.md`).
+- **En la aplicación web:** la API corre el mismo pipeline en segundo plano. Con los 5 casos de prueba enviados por la API en CPU, el procesamiento tardó como máximo 17,5 s y el recorrido de punta a punta, con la carga, como máximo 24,0 s (RR-01: ≤ 120 s), con Dice medio 0,892 e IoU medio 0,807 (`reports/rendimiento/rr01_api_2026-11-27.md`).
 
 ## 3. Con qué datos se evalúa y por qué no con los otros conjuntos
 
@@ -93,10 +94,10 @@ La evaluación del modelo se hace **solo con los 5 casos de prueba de MSD Task05
 | Riesgo | Nivel | Explicación | Respuesta |
 |---|---|---|---|
 | Restricciones heredadas de Prostate158 | Bajo para uso académico | Los pesos tienen licencia Apache 2.0, pero se entrenaron con datos cuyo acuerdo del reto limita el uso a investigación no comercial. Que un modelo entrenado sea «obra derivada» de los datos no está resuelto jurídicamente. Los propios autores del conjunto publicaron los pesos con licencia abierta, lo que indica su consentimiento | Mantener el uso académico y no comercial. Si el proyecto pasara a uso comercial, consultar a los autores o entrenar con datos de licencia compatible |
-| Uso clínico | Fuera de alcance | Los autores del modelo y del conjunto lo excluyen expresamente | La imagen de la ROI (`pipeline/visualizacion.py`, `scripts/generar_roi.py`) lleva impreso el aviso experimental; las pantallas de resultados lo mostrarán en el ciclo 6 |
+| Uso clínico | Fuera de alcance | Los autores del modelo y del conjunto lo excluyen expresamente | La imagen de la ROI (`pipeline/visualizacion.py`, `scripts/generar_roi.py`) lleva impreso el aviso experimental, y la aplicación web lo muestra en todas las pantallas y en el resultado (`AVISO_EXPERIMENTAL`, ciclo 6) |
 | Atribución | Bajo | Apache 2.0 y CC BY-SA 4.0 exigen reconocer la autoría | Se cita en `README.md`, en este documento, en `FICHA.md` y en los informes de evaluación. Incluir las citas en la presentación final |
 | Compartir bajo la misma licencia (CC BY-SA) | Bajo | Afectaría a material derivado de Task05 que se publique, por ejemplo imágenes con la ROI o un modelo ajustado con Task05 | Si se publican capturas con imágenes de Task05 o un modelo ajustado con ellas, hacerlo bajo CC BY-SA 4.0 y con atribución |
-| Sobreestimación de métricas | Medio (técnico, no legal) | No se puede descartar que el preentrenamiento haya visto datos parecidos a Task05 | Documentado en el informe de evaluación |
+| Sobreestimación de métricas | Medio (técnico, no legal) | No se puede descartar que el preentrenamiento haya visto datos parecidos a Task05 | Documentado en el informe de métricas del ciclo 5 (`reports/evaluacion/informe_metricas_ciclo5.md`) y en los riesgos residuales (RT-10) |
 | Cambio de la fuente | Bajo | El modelo se descarga de Hugging Face | La revisión está fijada y el hash SHA-256 se verifica en la ficha |
 
 **Obligaciones del equipo:**

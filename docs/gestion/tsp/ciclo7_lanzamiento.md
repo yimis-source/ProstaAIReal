@@ -4,7 +4,7 @@
 
 ## Replanificación (27/11)
 
-Registrada el 27/11/2026 a primera hora por Fernando (Gerente de planeación), siguiendo la sección 9 de la metodología. Donde esta sección y las siguientes no coincidan, vale esta; las secciones 3, 5 y 7 ya están actualizadas.
+Registrada el 27/11/2026 a primera hora por Fernando (Gerente de planeación), siguiendo la sección 9 de la metodología. Donde esta sección y las siguientes no coincidan, vale esta; las secciones 1, 3, 5, 6 y 7 ya están actualizadas (las secciones 1 y 6, el 28/11, por la revisión de calidad RC-17).
 
 | | Fechas originales (Acta) | Fechas del lanzamiento (25/11) | Fechas nuevas (27/11) |
 |---|---|---|---|
@@ -44,18 +44,20 @@ El ciclo 7 es el último del proyecto: documentación final, lecciones aprendida
 
 | Ciclo | Fechas del plan original (Acta) | Fechas nuevas | Hito |
 |---|---|---|---|
-| Ciclo 7 | 03/12–09/12 | 25/11–28/11, en paralelo con el ciclo 6 | H009: 09/12 → 28/11 |
+| Ciclo 7 | 03/12–09/12 | 25/11–27/11, en paralelo con el ciclo 6 (el lanzamiento del 25/11 decía 25/11–28/11) | H009: 09/12 → 28/11 → 27/11 |
 
-El ciclo 6 sigue en curso hasta el 27/11 y el código se congela la noche del 27/11 (`v0.6-ciclo6`). Por eso este ciclo tiene dos partes:
+El ciclo 6 sigue en curso hasta el 27/11 y el código se congela el 27/11 (`v0.6-ciclo6`). El lanzamiento del 25/11 partía este ciclo en dos partes (del 25/11 al 27/11 lo que no depende del código y el 28/11 lo que sí); con la replanificación del 27/11 las dos partes quedan ese mismo día:
 
-- **Del 25/11 al 27/11:** lo que no depende del código final (riesgos residuales, decisiones, el borrador de la documentación técnica a partir del contrato de la API). Son pocas horas, porque esos días el equipo está en el ciclo 6.
-- **El 28/11:** lo que sí depende del código, sobre la versión congelada: instrucciones de instalación y uso verificadas, reproducibilidad desde cero (RA-01), prueba corta de usabilidad (RU-01), acta de aceptación, informe de fin de proyecto, lecciones aprendidas, GitBook, README final, postmortem y cierre `v0.7-ciclo7`.
+- **Del 25/11 al 26/11:** lo que no depende del código final (lanzamiento, riesgos residuales y decisiones). Son pocas horas, porque esos días el equipo está en el ciclo 6.
+- **El 27/11, después del congelamiento:** lo que sí depende del código, sobre la versión congelada: documentación técnica verificada, reproducibilidad desde cero (RA-01), README, GitBook y la revisión de calidad de la documentación (que se hizo el 27/11 por la noche), postmortem y cierre `v0.7-ciclo7`. RU-01 no se hace (queda como riesgo residual) y el acta de aceptación, el informe de fin de proyecto y las lecciones aprendidas los prepara Yimis fuera del repositorio. El 28/11 queda como margen.
+
+Lo que pasó al final: las correcciones de la revisión de calidad, la trazabilidad T7 y los PR finales se integraron el 28/11, así que el ciclo cerró el 28/11, la fecha del lanzamiento del 25/11 (ver el postmortem del ciclo 7).
 
 Lo que dice el análisis de Juan para este ciclo:
 
-- **RA-01** (Should) se hace en el ciclo 7: un integrante distinto del autor sigue las instrucciones desde cero el 28/11.
-- **RU-01** (Should) queda reducido: prueba corta con 3 estudiantes el 28/11 sobre la versión congelada. Los hallazgos se registran y solo se corrigen textos que no toquen código; el resto queda como riesgo residual.
-- **Riesgo 10** (nuevo, Sergio, NR 12): que la documentación final no coincida con la versión congelada por hacerse en paralelo. Se maneja como dice el análisis: hasta el 27/11 se escribe lo que no depende del código y el 28/11 se completan instrucciones, evidencias y capturas sobre `v0.6-ciclo6`.
+- **RA-01** (Should) se hace en el ciclo 7: un integrante distinto del autor sigue las instrucciones desde cero. El análisis lo ponía el 28/11; con la replanificación se hizo el 27/11 (Fernando, `reports/reproducibilidad/ra01_2026-11-27.md`).
+- **RU-01** (Should): el análisis la dejaba reducida a una prueba corta con 3 estudiantes el 28/11. Con la replanificación del 27/11 no se realizó: queda como riesgo residual, registrado por Juan.
+- **Riesgo 10** (nuevo, Sergio, NR 12): que la documentación final no coincida con la versión congelada por hacerse en paralelo. El análisis lo manejaba completando el 28/11 instrucciones, evidencias y capturas sobre `v0.6-ciclo6`; con la replanificación eso se hizo el 27/11, después del congelamiento, y la revisión de calidad de la documentación se hizo esa misma noche.
 - El Entregable 8 debe incluir el recorte, lo que quedó fuera (CU06, visor 3D y lo condicionado que no entre) y los riesgos residuales.
 
 La respuesta del Propietario del Proyecto al informe del 24/11 (`informe_docente_ciclo6.md`) no está registrada en el repositorio. Este plan no depende de ella: el acta de aceptación (1803) y la matriz T7 marcan lo que quede fuera con la decisión que conste en ese momento.
@@ -180,12 +182,12 @@ Lo que muestra la tabla:
 
 | Riesgo | Qué hacemos en este ciclo |
 |---|---|
-| 10. Documentación final que no coincide con la versión congelada, por hacerse en paralelo (Sergio, NR 12; análisis de Juan) | Riesgo principal. Hasta el 27/11 solo se escribe lo que no depende del código; el 28/11 la documentación técnica se revisa contra `v0.6-ciclo6` y RA-01 (1807) se hace siguiendo esa documentación, así que cualquier diferencia aparece en la prueba |
+| 10. Documentación final que no coincide con la versión congelada, por hacerse en paralelo (Sergio, NR 12; análisis de Juan) | Riesgo principal. Antes del congelamiento solo se escribe lo que no depende del código; el 27/11, después de `v0.6-ciclo6`, la documentación técnica se revisa contra esa versión, RA-01 (1807) se hace siguiendo esa documentación, así que cualquier diferencia aparece en la prueba, y Juan revisa la documentación esa noche (1806) |
 | 6. Retrasos por baja disponibilidad de integrantes (Yimis, NR 12 en el Acta, 16 en el análisis de Juan) | Con la replanificación del 27/11 todo el cierre cae ese día, junto con el del ciclo 6. Las tareas se ordenan para que el acta y el informe no esperen a quien falte: si alguien no puede, la tarea compartida la termina la otra persona y se registra la ayuda. El 28/11 queda como margen |
 | 5. Que una salida experimental se interprete como uso médico (Sergio, NR 10 en el Acta, 15 en el análisis) | La documentación técnica, el README, el GitBook y las capturas llevan el aviso de uso no diagnóstico; las capturas de la 1802 se toman de pantallas de resultados que ya lo muestran. RU-01 queda como riesgo residual, así que no hay evidencia con usuarios de que vean el aviso |
 | 7. Problemas de integración entre frontend, backend y modelo (Yeison, NR 12 en el Acta, 16 en el análisis) | Lo que no quede integrado la noche del 27/11 no entra. RA-01 comprueba la integración en un equipo distinto; lo que falle queda como riesgo residual en la 1801 y en el acta |
 | 8. Agentes de IA con resultados no verificables o que amplíen el alcance (Juan, NR 9 en el Acta, 3 en el análisis) | CU06 está fuera de la versión entregada. Se documenta como trabajo futuro en la 1801, en el acta y en el Informe de Fin de Proyecto |
-| 12. Que el Propietario objete el recorte cuando ya no hay tiempo para cambiarlo (Yimis, NR 10; análisis de Juan) | El acta de aceptación muestra, criterio por criterio, qué se entrega y qué quedó fuera, con la decisión que conste el 28/11 |
+| 12. Que el Propietario objete el recorte cuando ya no hay tiempo para cambiarlo (Yimis, NR 10; análisis de Juan) | El acta de aceptación muestra, criterio por criterio, qué se entrega y qué quedó fuera, con la decisión que conste al cierre |
 | 14. Horas y defectos registrados tarde (Juan, NR 6; análisis de Juan) | Cada persona anota sus horas del ciclo 7 al terminar cada tarea, separadas de las del ciclo 6; Fernando revisa el LOGT cada noche hasta el 28/11 |
 
 ## 7. Entregable del ciclo

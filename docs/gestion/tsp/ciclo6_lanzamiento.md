@@ -63,7 +63,7 @@ Números verificados contra el SRS (`docs/ejecucion/fuentes/1.3.1.1_SRS_requisit
 Notas sobre la verificación de números:
 
 - CU02 incluye también RF-05 (quitar metadatos identificables o rechazar). El pipeline **no** lo cubre: `validators.py` solo revisa cortes, tamaño, espaciado y la forma de la referencia (RF-10). Se hace en la 1705: al admitir un NIfTI, la API vacía los campos de texto de la cabecera (`descrip`, `aux_file`, `intent_name`, `db_name`) antes de guardarlo, con su prueba.
-- **Punto de decisión de lo condicionado (26/11, 12:00):** se abre CU05 (1712) si la carga (1705, 1707) pasó las pruebas de integración (1708) y el procesamiento (1709) ya corre un caso por la API. DICOM se abre solo si además queda tiempo el 27/11 después de CU04 (1713) y RR-01 (1715); si no, queda fuera y se informa en el acta.
+- **Punto de decisión de lo condicionado (al mediodía del 26/11):** se abre CU05 (1712) si la carga (1705, 1707) pasó las pruebas de integración (1708) y el procesamiento (1709) ya corre un caso por la API. DICOM se abre solo si además queda tiempo el 27/11 después de CU04 (1713) y RR-01 (1715); si no, queda fuera y se informa en el acta.
 - CU05 son RF-18 y RF-19. El registro de cada estudio procesado (RF-18) sale de la persistencia (1707 y 1711); lo que queda en «si hay tiempo» es la consulta (RF-19).
 - Los límites de tamaño de RF-03 son 50 MB por archivo y 150 MB por estudio.
 
