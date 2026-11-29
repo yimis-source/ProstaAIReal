@@ -37,6 +37,12 @@ class CacheVolumenes:
                 self._datos.popitem(last=False)
         return vol
 
+    def descartar(self, id_trabajo: int) -> None:
+        """Olvida lo guardado de un trabajo (su estudio se eliminó)."""
+        with self._candado:
+            for clave in [c for c in self._datos if c[0] == id_trabajo]:
+                del self._datos[clave]
+
     def __len__(self) -> int:
         return len(self._datos)
 
@@ -62,6 +68,12 @@ class CacheMallas:
             while len(self._datos) > self._maximo:
                 self._datos.popitem(last=False)
         return cuerpo
+
+    def descartar(self, id_trabajo: int) -> None:
+        """Olvida lo guardado de un trabajo (su estudio se eliminó)."""
+        with self._candado:
+            for clave in [c for c in self._datos if c[0] == id_trabajo]:
+                del self._datos[clave]
 
     def __len__(self) -> int:
         return len(self._datos)

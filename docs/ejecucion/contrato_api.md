@@ -75,6 +75,7 @@ Cada etapa tiene estado `pendiente`, `en proceso`, `completado` o `fallido`. Si 
 | `GET /api/trabajos/{id_trabajo}/corte/{indice}` | 200 | CU04 · RF-13, RF-14 | Yeison (1713) | Sergio (1713) |
 | `GET /api/estudios` | 200 | CU05 · RF-19 (si hay tiempo) | Juan (1712) | Juan (1712) |
 | `POST /api/asistente` | 200 | CU06 · RF-20, RF-21, RF-22 | Juan (1823) | Juan (1823) |
+| `DELETE /api/estudios/{id_estudio}` | 204 | CU05 · RB-02 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
 
 Fernando prueba todas las rutas en 1708 (carga y acceso) y 1715 (flujo completo con los 5 casos, RR-01).
 
@@ -334,11 +335,20 @@ Respuesta `200`:
 
 Errores: `401` sin token; `404` «Trabajo no encontrado.» si `id_trabajo` no existe o es de otro usuario; `422` «Datos no válidos.» con `campos: ["pregunta"]` si la pregunta está vacía o pasa de 500 caracteres.
 
+### 4.12 `DELETE /api/estudios/{id_estudio}` (CU05)
+
+Elimina un estudio del usuario desde «Mis estudios». Pide token. Sin cuerpo.
+
+Borra en la base el estudio, sus archivos, sus trabajos con sus etapas y sus resultados, y en el almacenamiento la carpeta del estudio con las entradas y las salidas de cada trabajo (volumen, máscara e imagen de la ROI). La carpeta se aparta antes de confirmar en la base: si la base falla, vuelve a su sitio y no queda nada a medias.
+
+Respuesta `204` sin cuerpo.
+
+Errores: `404` «Estudio no encontrado.» (no existe o es de otro usuario); `409` «El estudio se está procesando; espere a que termine.» si tiene un trabajo `pendiente` o `en proceso`; `500` «No se pudo eliminar el estudio. Intente de nuevo.»
+
 ## 5. Fuera de este contrato
 
 | Ruta del proyecto de referencia | Por qué no está |
 |---|---|
-| `DELETE /api/estudios/{id_estudio}` | No está en el alcance MoSCoW del ciclo |
 | `GET /api/trabajos/{id_trabajo}/exportar` | No está en el alcance; la imagen de la ROI con aviso ya existe desde el ciclo 4 en el pipeline |
 | Visor 3D | Fuera del ciclo |
 
