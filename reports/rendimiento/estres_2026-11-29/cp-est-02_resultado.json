@@ -1,0 +1,141 @@
+{
+ "archivo_60mb": [
+  {
+   "i": 3,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 0,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 7,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 5,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 6,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 9,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 4,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 8,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.51
+  },
+  {
+   "i": 1,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.52
+  },
+  {
+   "i": 2,
+   "codigo": 422,
+   "detalle": "El archivo supera el máximo de 50 MB.",
+   "s": 0.52
+  }
+ ],
+ "archivo_60mb_total_s": 0.52,
+ "estudio_220mb_descomprimido": [
+  {
+   "i": 7,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.41
+  },
+  {
+   "i": 8,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.42
+  },
+  {
+   "i": 4,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  },
+  {
+   "i": 6,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  },
+  {
+   "i": 2,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  },
+  {
+   "i": 1,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  },
+  {
+   "i": 3,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  },
+  {
+   "i": 5,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  },
+  {
+   "i": 0,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.44
+  },
+  {
+   "i": 9,
+   "codigo": 422,
+   "detalle": "El archivo descomprimido es demasiado grande.",
+   "s": 0.43
+  }
+ ],
+ "estudio_220mb_descomprimido_total_s": 0.44,
+ "sondeo": {
+  "n": 19,
+  "ok": 19,
+  "no_ok": [],
+  "p50_ms": 3.9,
+  "p95_ms": 14.8,
+  "max_ms": 146.0
+ },
+ "historial_cuenta": 0,
+ "salud": {
+  "estado": "ok",
+  "version": "0.7.0"
+ }
+}
