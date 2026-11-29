@@ -1,8 +1,10 @@
 # Contrato de la API · Prosta-AI (ciclo 6)
 
-**Autor:** Fernando José Angulo Núñez (Tester, Gerente de planeación) · **Fecha:** 24/11/2026 · **Tarea:** 1700 · **Versión de la API:** 0.6.0
+**Autor:** Fernando José Angulo Núñez (Tester, Gerente de planeación) · **Fecha:** 24/11/2026 · **Tarea:** 1700 · **Versión de la API:** 0.7.0 (0.6.0 en el ciclo 6)
 
 Este contrato se define **antes de programar** para que la API (Yeison, Yimis) y la interfaz (Sergio) avancen en paralelo durante el ciclo 6. Está recortado al alcance MoSCoW del lanzamiento (`docs/gestion/tsp/ciclo6_lanzamiento.md`, sección 4): no incluye el asistente de CU06, el borrado de estudios, la exportación ni el visor 3D.
+
+En el ciclo 7 se agregaron el borrado de estudios (4.12) y la exportación del resultado (4.13), que la versión base del equipo ya tenía (tarea 1826).
 
 Si alguien necesita cambiar una ruta, un código o un campo, primero lo cambia en este documento dentro de su PR y avisa a quien consume la ruta. Las pruebas de integración (1708 y 1715) se escriben contra este documento.
 
@@ -74,6 +76,9 @@ Cada etapa tiene estado `pendiente`, `en proceso`, `completado` o `fallido`. Si 
 | `GET /api/trabajos/{id_trabajo}/resultado` | 200 | CU04 · RF-13, RF-15, RF-16, RF-17; RF-18 | Yeison (1713) | Sergio (1713) |
 | `GET /api/trabajos/{id_trabajo}/corte/{indice}` | 200 | CU04 · RF-13, RF-14 | Yeison (1713) | Sergio (1713) |
 | `GET /api/estudios` | 200 | CU05 · RF-19 (si hay tiempo) | Juan (1712) | Juan (1712) |
+| `POST /api/asistente` | 200 | CU06 · RF-20, RF-21, RF-22 | Juan (1823) | Juan (1823) |
+| `DELETE /api/estudios/{id_estudio}` | 204 | CU05 · RB-02 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
+| `GET /api/trabajos/{id_trabajo}/exportar` | 200 | CU04 · RF-15, RF-16; RB-01 (paridad con la versión base) | Yeison (1826) | Yeison (1826) |
 
 Fernando prueba todas las rutas en 1708 (carga y acceso) y 1715 (flujo completo con los 5 casos, RR-01).
 
@@ -84,7 +89,7 @@ Sin autenticación. Sirve para que la interfaz y las pruebas sepan que la API es
 Respuesta `200`:
 
 ```json
-{"estado": "ok", "version": "0.6.0"}
+{"estado": "ok", "version": "0.7.0"}
 ```
 
 ### 4.2 `POST /api/acceso/verificar` (CU01)
@@ -135,13 +140,15 @@ Carga un estudio. `multipart/form-data` con:
 
 | Campo | Obligatorio | Contenido |
 |---|---|---|
-| `archivos` | Sí | La imagen: un solo archivo `.nii` o `.nii.gz` |
+| `archivos` | Sí | La imagen: un solo archivo `.nii` o `.nii.gz`, o un `.zip` con una serie DICOM axial T2 |
 | `referencia` | No | Máscara de referencia `.nii` o `.nii.gz`, para calcular Dice e IoU (se usa en RR-01 con los casos de prueba) |
 
 Validación antes de guardar nada (RF-03, RF-04):
 
-- Formato: solo NIfTI (`.nii`, `.nii.gz`), comprobando la extensión y la cabecera del archivo, no solo el nombre. DICOM en `.zip` queda para «si hay tiempo»; mientras no exista, un `.zip` o `.dcm` se rechaza con un mensaje que diga que en esta versión solo se admite NIfTI.
-- Tamaño: máximo 50 MB por archivo y 150 MB por estudio (nota de RF-03). La configuración de la 1702 (variables `PROSTA_*`) debe usar estos límites.
+- Formato de la imagen: NIfTI (`.nii`, `.nii.gz`), comprobando la extensión y la cabecera del archivo, no solo el nombre, o DICOM en un `.zip` (tarea 1822). El `.zip` debe traer una sola serie axial; se valida contra zip slip, el tamaño al descomprimirse y el número de cortes (`pipeline/dicom.py`). Un `.dcm` suelto u otra extensión se rechaza.
+- Formato de la referencia: solo NIfTI.
+- DICOM: el `.zip` se convierte en memoria a un NIfTI (`.nii.gz`) que lleva solo la geometría y los vóxeles; ningún tag DICOM (nombre, identificador, fechas) pasa al NIfTI y nada del DICOM original se guarda en el almacenamiento. El estudio queda con `formato = "DICOM"` y su archivo guardado es `imagen.nii.gz`.
+- Tamaño: máximo 50 MB por archivo y 150 MB por estudio (nota de RF-03). En DICOM cuenta el `.zip` tal como se sube, no el NIfTI convertido. La configuración de la 1702 (variables `PROSTA_*`) debe usar estos límites.
 - Archivo corrupto o vacío: se rechaza con mensaje claro.
 - Metadatos (RF-05): al admitir, la API vacía los campos de texto de la cabecera NIfTI (`descrip`, `aux_file`, `intent_name`, `db_name`) antes de guardar el archivo. Tarea 1705.
 
@@ -153,15 +160,19 @@ Respuesta `201`:
 {"id": 12, "codigo": "EST-0012", "formato": "NIfTI", "estado": "listo para procesar"}
 ```
 
+Con un `.zip` DICOM, `formato` es `"DICOM"`.
+
 Errores:
 
 | Código | Ejemplo de `detalle` |
 |---|---|
 | 422 | «Seleccione al menos un archivo de imagen.» |
-| 422 | «Formato no admitido. En esta versión solo se aceptan archivos NIfTI (.nii o .nii.gz).» |
+| 422 | «Formato no admitido. Se aceptan archivos NIfTI (.nii o .nii.gz) o una serie DICOM en .zip.» |
+| 422 | «Formato no admitido. La máscara de referencia debe ser un archivo NIfTI (.nii o .nii.gz).» |
 | 422 | «El archivo supera el máximo de 50 MB.» |
 | 422 | «El estudio supera el máximo de 150 MB.» (imagen más referencia) |
 | 422 | «El archivo está dañado o no es un NIfTI válido.» |
+| 422 | Errores del `.zip` DICOM, por ejemplo «El archivo .zip contiene rutas no permitidas.», «El archivo .zip no contiene archivos DICOM.», «El archivo .zip contiene 2 series DICOM; debe contener una sola serie axial T2.», «El archivo no es un .zip válido o está dañado.» |
 | 500 | «No se pudo guardar el estudio. Intente de nuevo.» (se borra lo guardado a medias) |
 
 Si la validación rechaza el archivo, la API responde `422` y **no registra nada**: ni el estudio ni el archivo. Así se cumple «validación antes de guardar nada» y no hace falta un formato para lo rechazado. El estado `no compatible` queda para un estudio ya admitido que el control de calidad del pipeline rechaza al procesarlo.
@@ -292,15 +303,88 @@ Respuesta `200`:
 
 Si no hay estudios, devuelve `[]`.
 
+### 4.11 `POST /api/asistente` (CU06)
+
+Asistente de orientación sobre el uso de la aplicación (RF-20 a RF-22). Solo lee: no crea, cambia ni borra nada. Pide token.
+
+Cuerpo:
+
+```json
+{"pregunta": "¿Cómo vuelvo a procesar un estudio?", "pantalla": "estado", "id_trabajo": 7}
+```
+
+| Campo | Obligatorio | Regla |
+|---|---|---|
+| `pregunta` | Sí | Texto de 1 a 500 caracteres (sin contar espacios al inicio y al final) |
+| `pantalla` | No | Pantalla actual según la ruta de la interfaz: `inicio`, `acceso`, `cargar`, `estudios`, `estado` o `roi`. Una desconocida se ignora |
+| `id_trabajo` | No | Trabajo del usuario cuyos datos se usan para responder (estado, etapas, mensaje de error, Dice, IoU y número de cortes). Nunca se usa la imagen |
+
+Respuesta `200`:
+
+```json
+{
+  "respuesta": "Si el último procesamiento quedó fallido, en la pantalla de estado el botón cambia a «Procesar de nuevo»…",
+  "tema": "procesar_de_nuevo",
+  "sugerencias": ["¿Qué hago si el procesamiento falla?", "¿Cómo proceso un estudio?"],
+  "aviso": "Resultado experimental con fines académicos. No es un diagnóstico ni sustituye la valoración de un profesional de la salud.",
+  "fuente": "reglas"
+}
+```
+
+- `tema` es el identificador del tema de la base de conocimiento (`backend/prosta_ai/assistant/conocimiento.py`), `ctx_estado`, `ctx_metricas`, `ctx_cortes` o `ctx_falla` si respondió con los datos del trabajo, `no_entendido` o `clinico`.
+- **Filtro clínico (RF-22):** una pregunta de salud, diagnóstico, tratamiento o interpretación de imágenes recibe siempre la misma respuesta de rechazo con `tema: "clinico"`.
+- `fuente` es `reglas` (motor determinista, por defecto) o `llm` (redacción del proveedor opcional). Con `PROSTA_ASISTENTE_PROVEEDOR=ollama` la API llama a `PROSTA_OLLAMA_URL`; si la respuesta del modelo trae lenguaje clínico se reemplaza por el rechazo, y si Ollama falla responde el motor por reglas.
+- `aviso` va siempre (`AVISO_EXPERIMENTAL`).
+
+Errores: `401` sin token; `404` «Trabajo no encontrado.» si `id_trabajo` no existe o es de otro usuario; `422` «Datos no válidos.» con `campos: ["pregunta"]` si la pregunta está vacía o pasa de 500 caracteres.
+
+### 4.12 `DELETE /api/estudios/{id_estudio}` (CU05)
+
+Elimina un estudio del usuario desde «Mis estudios». Pide token. Sin cuerpo.
+
+Borra en la base el estudio, sus archivos, sus trabajos con sus etapas y sus resultados, y en el almacenamiento la carpeta del estudio con las entradas y las salidas de cada trabajo (volumen, máscara e imagen de la ROI). La carpeta se aparta antes de confirmar en la base: si la base falla, vuelve a su sitio y no queda nada a medias.
+
+Respuesta `204` sin cuerpo.
+
+Errores: `404` «Estudio no encontrado.» (no existe o es de otro usuario); `409` «El estudio se está procesando; espere a que termine.» si tiene un trabajo `pendiente` o `en proceso`; `500` «No se pudo eliminar el estudio. Intente de nuevo.»
+
+### 4.13 `GET /api/trabajos/{id_trabajo}/exportar` (CU04)
+
+Descarga el resultado de un trabajo `completado` desde la pantalla de la ROI (botón «Descargar resultado»). Pide token; la interfaz lo pide con `fetch` y lo descarga con un enlace temporal.
+
+Respuesta `200`: `Content-Type: application/zip` y `Content-Disposition: attachment; filename="EST-0012_trabajo-7.zip"` (código anónimo y número de trabajo). El `.zip` contiene:
+
+| Archivo | Contenido |
+|---|---|
+| `mascara_roi.nii.gz` | Máscara de la ROI en NIfTI, en la rejilla de la imagen original (misma forma y afín) |
+| `imagen_roi.png` | Corte representativo con la ROI superpuesta y el aviso impreso |
+| `resultado.json` | Resumen del procesamiento (abajo) |
+
+```json
+{
+  "codigo": "EST-0012",
+  "id_trabajo": 7,
+  "modelo": {"nombre": "prostate_mri_anatomy", "version": "<versión fijada>"},
+  "dice": 0.874,
+  "iou": 0.776,
+  "tiempo_total_s": 48.3,
+  "etapas": [{"nombre": "control de calidad", "duracion_s": 1.4}, "…"],
+  "archivos": {"mascara": "…", "imagen": "…"},
+  "aviso": "Resultado experimental con fines académicos. No es un diagnóstico ni sustituye la valoración de un profesional de la salud."
+}
+```
+
+- `dice` e `iou` son `null` si el estudio se cargó sin máscara de referencia.
+- Ni el `.zip` ni el resumen llevan datos del usuario (alias, id) ni el nombre original de los archivos cargados (RB-01, RB-02).
+
+Errores: `404` «Trabajo no encontrado.» (no existe o es de otro usuario); `404` «El trabajo no tiene resultado disponible.» (si no está `completado`).
+
 ## 5. Fuera de este contrato
 
 | Ruta del proyecto de referencia | Por qué no está |
 |---|---|
-| Asistente de IA (`/api/asistente/...`) | CU06 (RF-20 a RF-22) queda fuera del ciclo |
-| `DELETE /api/estudios/{id_estudio}` | No está en el alcance MoSCoW del ciclo |
-| `GET /api/trabajos/{id_trabajo}/exportar` | No está en el alcance; la imagen de la ROI con aviso ya existe desde el ciclo 4 en el pipeline |
 | Visor 3D | Fuera del ciclo |
 
 ## 6. Variables de configuración que usa la API
 
-Se leen de variables de entorno con prefijo `PROSTA_` o de un `.env` local que **no** se sube al repositorio (tarea 1702). Como mínimo: URL de PostgreSQL, carpeta de almacenamiento, límite de tamaño de carga, nombre y carpeta del modelo, orígenes CORS y la clave para firmar el token.
+Se leen de variables de entorno con prefijo `PROSTA_` o de un `.env` local que **no** se sube al repositorio (tarea 1702). Como mínimo: URL de PostgreSQL, carpeta de almacenamiento, límite de tamaño de carga, nombre y carpeta del modelo, orígenes CORS y la clave para firmar el token. El asistente (4.11) agrega `PROSTA_ASISTENTE_PROVEEDOR` (`reglas` por defecto u `ollama`), `PROSTA_OLLAMA_URL`, `PROSTA_OLLAMA_MODELO` y `PROSTA_OLLAMA_TIMEOUT_S`.

@@ -1,4 +1,7 @@
-"""CU03 y CU04: estado de un trabajo (contrato 4.7), su resultado (4.8) y sus cortes (4.9)."""
+"""CU03 y CU04: estado de un trabajo (contrato 4.7), su resultado (4.8), sus cortes (4.9), la malla 3D
+y la exportación del resultado en .zip (4.13)."""
+import json
+import zipfile
 from io import BytesIO
 from typing import Literal
 
@@ -8,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from prosta_ai.api.deps import almacenamiento, sesion, usuario_actual
 from prosta_ai.api.vistas import detalle_trabajo, num
-from prosta_ai.api.volumenes import CacheVolumenes
+from prosta_ai.api.volumenes import CacheMallas, CacheVolumenes
 from prosta_ai.constantes import AVISO_EXPERIMENTAL, COMPLETADO
 from prosta_ai.models import Resultado, Trabajo, Usuario
 from prosta_ai.pipeline.visualizacion import (
@@ -43,6 +46,13 @@ def _cache(request: Request) -> CacheVolumenes:
     if not hasattr(app.state, "cache_volumenes"):
         app.state.cache_volumenes = CacheVolumenes()
     return app.state.cache_volumenes
+
+
+def _cache_mallas(request: Request) -> CacheMallas:
+    app = request.app
+    if not hasattr(app.state, "cache_mallas"):
+        app.state.cache_mallas = CacheMallas()
+    return app.state.cache_mallas
 
 
 def _volumen(
@@ -110,3 +120,71 @@ def corte(
         raise HTTPException(404, MSG_SIN_MASCARA)
     png = _png(RENDERIZADORES[capa].render(vol, indice))
     return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=300"})
+
+
+@router.get("/{id_trabajo}/malla")
+def malla(
+    id_trabajo: int, request: Request, db: Session = Depends(sesion),
+    almacen: AlmacenamientoPrivado = Depends(almacenamiento),
+    usuario: Usuario = Depends(usuario_actual),
+) -> Response:
+    """Superficie de la máscara para el visor 3D: vértices en mm (RAS) y caras triangulares."""
+    trabajo = _trabajo_o_404(db, id_trabajo, usuario)
+    res = RepositorioResultados(db).del_trabajo(trabajo.id_trabajo)
+    if trabajo.estado != COMPLETADO or res is None:
+        raise HTTPException(404, MSG_SIN_RESULTADO)
+    if not res.ruta_mascara or not almacen.absoluta(res.ruta_mascara).exists():
+        raise HTTPException(404, MSG_SIN_MASCARA)
+    cuerpo = _cache_mallas(request).obtener(trabajo.id_trabajo, almacen.absoluta(res.ruta_mascara))
+    return Response(cuerpo, media_type="application/json", headers={"Cache-Control": "private, max-age=300"})
+
+
+# Nombres dentro del .zip: nunca el nombre original del archivo cargado
+ZIP_MASCARA = "mascara_roi.nii.gz"
+ZIP_IMAGEN = "imagen_roi.png"
+ZIP_RESUMEN = "resultado.json"
+
+
+def _resumen(trabajo: Trabajo, res: Resultado) -> dict:
+    """resultado.json: solo datos del procesamiento, ninguno del usuario."""
+    return {
+        "codigo": trabajo.estudio.codigo_anonimo,
+        "id_trabajo": trabajo.id_trabajo,
+        "modelo": {"nombre": trabajo.modelo.nombre, "version": trabajo.modelo.version},
+        "dice": num(res.dice),
+        "iou": num(res.iou),
+        "tiempo_total_s": num(res.tiempo_total_s),
+        "etapas": [{"nombre": e.nombre, "duracion_s": num(e.duracion_s)} for e in trabajo.etapas],
+        "archivos": {
+            "mascara": f"{ZIP_MASCARA}: ROI en la rejilla de la imagen original (misma forma y afín)",
+            "imagen": f"{ZIP_IMAGEN}: corte representativo con la ROI superpuesta y el aviso",
+        },
+        "aviso": AVISO_EXPERIMENTAL,
+    }
+
+
+@router.get("/{id_trabajo}/exportar")
+def exportar(
+    id_trabajo: int, db: Session = Depends(sesion),
+    almacen: AlmacenamientoPrivado = Depends(almacenamiento),
+    usuario: Usuario = Depends(usuario_actual),
+) -> Response:
+    """Resultado en .zip: máscara de la ROI en NIfTI, imagen de la ROI con el aviso y resumen."""
+    # Solo del usuario: uno ajeno da 404 como los demás recursos del trabajo
+    trabajo = _trabajo_o_404(db, id_trabajo, usuario)
+    res = RepositorioResultados(db).del_trabajo(trabajo.id_trabajo)
+    if trabajo.estado != COMPLETADO or res is None or not res.ruta_mascara or not res.ruta_roi:
+        raise HTTPException(404, MSG_SIN_RESULTADO)
+    mascara, imagen = almacen.absoluta(res.ruta_mascara), almacen.absoluta(res.ruta_roi)
+    if not mascara.exists() or not imagen.exists():
+        raise HTTPException(404, MSG_SIN_RESULTADO)
+    buf = BytesIO()
+    with zipfile.ZipFile(buf, "w", compression=zipfile.ZIP_DEFLATED) as z:
+        z.write(mascara, ZIP_MASCARA)
+        z.write(imagen, ZIP_IMAGEN)
+        z.writestr(ZIP_RESUMEN, json.dumps(_resumen(trabajo, res), ensure_ascii=False, indent=2))
+    nombre = f"{trabajo.estudio.codigo_anonimo}_trabajo-{trabajo.id_trabajo}.zip"
+    return Response(
+        buf.getvalue(), media_type="application/zip",
+        headers={"Content-Disposition": f'attachment; filename="{nombre}"', "Cache-Control": "private, no-store"},
+    )

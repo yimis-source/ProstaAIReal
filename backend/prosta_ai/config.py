@@ -1,6 +1,7 @@
 """Configuración de la aplicación web (variables PROSTA_* o archivo .env)."""
 from functools import lru_cache
 from pathlib import Path
+from typing import Literal
 
 from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -30,6 +31,11 @@ class Settings(BaseSettings):
     # Tarea en segundo plano (1709): se apaga en las pruebas
     worker_activo: bool = True
     worker_intervalo_s: float = 2.0
+    # Asistente de orientación (CU06): `reglas` no usa red; `ollama` llama a un modelo local
+    asistente_proveedor: Literal["reglas", "ollama"] = "reglas"
+    ollama_url: str = "http://localhost:11434"
+    ollama_modelo: str = "llama3.2"
+    ollama_timeout_s: float = 20.0
 
     @field_validator("storage_dir", "modelo_dir")
     @classmethod

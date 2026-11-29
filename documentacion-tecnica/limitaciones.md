@@ -23,19 +23,24 @@
 
 ## Límites de la aplicación web
 
-- **Solo NIfTI.** DICOM y `.zip` no entraron en la versión entregada: la API los rechaza con 422 y
-  `load_volume(..., "DICOM")` falla con un mensaje controlado.
-- **Visor 2D.** Un solo panel con la ROI que se puede ocultar, deslizador de corte y opacidad. No hay visor 3D,
-  ni zoom, ni los dos paneles lado a lado de `docs/diseno/visor_roi.md`. El PNG de la ROI con aviso (`roi.png`)
-  se guarda en el almacenamiento privado, pero no hay ruta para descargarlo.
-- **Sin borrar estudios** ni cambiar la contraseña; la cuenta es solo un alias académico.
-- **Procesamiento de uno en uno** en un hilo del proceso de la API: si la API se cierra a mitad de un trabajo,
-  queda `fallido` al volver a arrancar y hay que pulsar «Procesar» otra vez.
-- **Proxy de Vite fijo.** `frontend/vite.config.js` envía `/api` a `http://localhost:8000`: para usar la interfaz
-  en desarrollo la API debe ir en el puerto 8000, o hay que cambiar esa línea.
-- **Entorno no bloqueado.** Solo las dependencias directas están fijadas en `backend/pyproject.toml`; sin
-  `uv.lock` ni `.python-version` versionados, las transitivas se resuelven al instalar. Además, `uv sync` no
-  instala el paquete `prosta_ai` (ver [Instalación](instalacion.md)).
+- **DICOM acotado.** Solo una serie axial en escala de grises por `.zip` (hasta 2000 archivos y 1 GiB
+  descomprimido); un `.zip` con varias series, una serie no axial o cortes insuficientes se rechaza con 422. La
+  máscara de referencia sigue siendo solo NIfTI. Al convertir se descartan todos los tags: el estudio queda como
+  NIfTI y no conserva la fecha, el equipo ni ningún otro metadato del DICOM.
+- **CPU y un trabajo a la vez.** El procesamiento corre en CPU, en un hilo del proceso de la API, de uno en uno:
+  con varias personas procesando, los demás trabajos esperan en `pendiente`. Si la API se cierra a mitad de un
+  trabajo, queda `fallido` al volver a arrancar y hay que pulsar «Procesar» otra vez.
+- **Sin bloqueo de intentos de acceso.** `POST /api/acceso` no limita los intentos fallidos por alias ni por
+  dirección; la cuenta es solo un alias académico y no se puede cambiar la contraseña.
+- **Visor.** El visor 2D tiene un panel con la ROI que se puede ocultar, deslizador de corte y opacidad, sin zoom
+  ni los dos paneles lado a lado de `docs/diseno/visor_roi.md`. El visor 3D muestra solo la superficie de la
+  máscara (sin la imagen), y si pasa de 60 000 triángulos la máscara se submuestrea por bloques.
+- **Asistente acotado.** El motor por reglas responde solo los temas de su base de conocimiento
+  (`backend/prosta_ai/assistant/conocimiento.py`) y, si no reconoce la pregunta, lo dice. El proveedor Ollama es
+  opcional, necesita un servidor local y no se usa en la demostración.
+- **Demostración con disco efímero.** En el Space de Hugging Face la base SQLite, las cuentas, los estudios y los
+  resultados se pierden con cada reinicio o suspensión; la CPU gratuita es lenta y no hay copias de seguridad ni
+  monitoreo (`docs/despliegue/demo_huggingface.md`). Solo para casos públicos de prueba.
 - **Pruebas de la interfaz** solo manuales; no hay pruebas automatizadas del frontend.
 - **RU-01 no realizada.** La prueba de usabilidad con personas no se hizo; queda como riesgo residual.
 
@@ -43,16 +48,14 @@
 
 | Elemento | Requisito | Estado |
 |---|---|---|
-| Asistente (CU06) | RF-20 a RF-22 | No implementado |
-| Visor 3D | Diseño del visor | No implementado |
-| Carga de DICOM y `.zip`, desidentificación DICOM | RF-02, RF-03 | No implementado |
 | Prueba de usabilidad con personas | RU-01 | No realizada |
-| Exportar o descargar la imagen de la ROI desde la interfaz | Contrato de la API, sección 5 | No implementado |
+| Producción con alta disponibilidad, soporte y mantenimiento | Acta 3.1.2 (Won't) | Fuera del alcance; solo hay una demostración académica |
 
 ## Mejoras posibles
 
 - Evaluar con más casos y con datos de otros centros; probar un posproceso que prefiera la componente más
   cercana al centro del campo de visión (caso prostate_07), elegido con el conjunto de validación.
-- Lectura y desidentificación de DICOM, visor con zoom y vista lado a lado, descarga del PNG con aviso.
-- Fijar el entorno (`uv.lock`, `[build-system]`) y hacer configurable el destino del proxy de Vite.
+- Visor con zoom y vista lado a lado; la imagen en el visor 3D.
+- Límite de intentos de acceso y cambio de contraseña.
+- Más de un trabajo a la vez (otro proceso de trabajo, que `SKIP LOCKED` ya permite en PostgreSQL) o GPU.
 - Prueba de usabilidad RU-01 con usuarios de prueba.

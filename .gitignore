@@ -19,6 +19,8 @@
 __pycache__/
 *.py[cod]
 .venv/
+# Entorno aparte de Locust para la prueba de carga (tests/carga/README.md)
+.venv-carga/
 venv/
 *.egg-info/
 .pytest_cache/

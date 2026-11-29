@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { eliminarEstudio } from '../api/cliente.js';
 import { listarEstudios } from '../api/historial.js';
 import ErrorApi from '../components/ErrorApi.jsx';
 import { useAuth } from '../auth/AuthContext.jsx';
@@ -10,12 +11,15 @@ const METRICA = new Intl.NumberFormat('es-CO', { minimumFractionDigits: 3, maxim
 
 const fecha = (iso) => (iso ? FECHA.format(new Date(iso)) : '—');
 const metrica = (valor) => (valor === null || valor === undefined ? '—' : METRICA.format(valor));
+// Con un trabajo activo la API responde 409: el botón se deshabilita
+const procesando = (estado) => estado === 'pendiente' || estado === 'en proceso';
 
 // CU05 (RF-19): historial de los estudios del usuario, del más reciente al más antiguo
 export default function MisEstudios() {
   const { cerrar } = useAuth();
   const [estudios, setEstudios] = useState(null);
   const [error, setError] = useState(null);
+  const [eliminando, setEliminando] = useState(null);
 
   useEffect(() => {
     let activo = true;
@@ -31,6 +35,21 @@ export default function MisEstudios() {
       activo = false;
     };
   }, [cerrar]);
+
+  async function eliminar(estudio) {
+    if (!window.confirm(`¿Eliminar el estudio ${estudio.codigo}? Se borran sus archivos y resultados y no se puede deshacer.`)) return;
+    setEliminando(estudio.id);
+    setError(null);
+    try {
+      await eliminarEstudio(estudio.id);
+      setEstudios((lista) => lista.filter((e) => e.id !== estudio.id));
+    } catch (e) {
+      if (e.estado === 401) cerrar('Tu sesión terminó. Vuelve a ingresar.');
+      else setError(e);
+    } finally {
+      setEliminando(null);
+    }
+  }
 
   const vacio = estudios !== null && estudios.length === 0;
 
@@ -84,6 +103,16 @@ export default function MisEstudios() {
                     <td>{metrica(e.dice)}</td>
                     <td>
                       <Link to={`/estudios/${e.id}/estado`} aria-label={`Ver estado de ${e.codigo}`}>Ver estado</Link>
+                      <button
+                        type="button"
+                        className="historial-eliminar"
+                        onClick={() => eliminar(e)}
+                        disabled={procesando(e.estado) || eliminando !== null}
+                        title={procesando(e.estado) ? 'Espera a que termine el procesamiento' : undefined}
+                        aria-label={`Eliminar ${e.codigo}`}
+                      >
+                        {eliminando === e.id ? 'Eliminando…' : 'Eliminar'}
+                      </button>
                     </td>
                   </tr>
                 ))}

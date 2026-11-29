@@ -4,8 +4,9 @@
 
 Construir y documentar, con fines académicos, una ruta reproducible de segmentación 3D de la próstata en MRI
 (secuencia T2) usando datos públicos y anónimos, medir su calidad técnica con Dice e IoU y ofrecerla en una
-aplicación web sencilla: cargar un estudio NIfTI, procesarlo, ver la ROI sobre los cortes y consultar los
-estudios anteriores. Uso académico, no diagnóstico.
+aplicación web sencilla: cargar un estudio NIfTI o DICOM, procesarlo, ver la ROI sobre los cortes o en 3D,
+descargar el resultado y consultar los estudios anteriores, con un asistente que orienta sobre el uso. Uso
+académico, no diagnóstico.
 
 ## Alcance de la versión entregada
 
@@ -37,7 +38,27 @@ estudios anteriores. Uso académico, no diagnóstico.
 - **Interfaz React con Vite** (`frontend/`): pantallas de inicio, acceso, carga, estado, ROI con el panel
   «¿Qué estoy viendo?» y «Mis estudios», con el aviso de uso no diagnóstico en todas.
 - **Pruebas:** unitarias (pipeline, scripts, entrenamiento, almacenamiento, base y API con SQLite), de
-  integración con PostgreSQL y RR-01 medido por la API (`reports/rendimiento/rr01_api_2026-11-27.md`).
+  integración con PostgreSQL y RR-01 medido por la API (`reports/rendimiento/rr01_api_2026-11-27.md`). En el
+  ciclo 7 se suma una prueba de carga con Locust (`tests/carga/`).
 
-Fuera de la versión entregada: CU06 (asistente), visor 3D, carga de DICOM y `.zip`, y la prueba de usabilidad
-con personas (RU-01). Ver [Limitaciones](limitaciones.md).
+**Ampliación del ciclo 7 (28/11, noche; RD-36):**
+
+- **DICOM en `.zip` (RF-02, RF-03):** la imagen del estudio puede ser una serie DICOM axial en un único `.zip`
+  (la máscara de referencia sigue siendo NIfTI). La API la convierte en memoria a un NIfTI con solo la geometría
+  y los vóxeles (`backend/prosta_ai/pipeline/dicom.py`); no se guarda ningún tag ni metadato del DICOM.
+- **Asistente de orientación CU06 (RF-20 a RF-22):** `POST /api/asistente` responde dudas sobre el uso de la
+  aplicación con un motor por reglas sin red (`backend/prosta_ai/assistant/`), con un filtro clínico que rechaza
+  las preguntas de salud. Opcionalmente redacta con un modelo local de Ollama, detrás de los mismos filtros. En la
+  interfaz hay un panel flotante en todas las pantallas con sesión y una página propia (`/asistente`).
+- **Visor 3D:** en la pantalla de la ROI, «Vista 3D» dibuja con three.js la superficie de la máscara que entrega
+  `GET /api/trabajos/{id}/malla`.
+- **Paridad con la versión base del equipo:** eliminar estudios desde «Mis estudios»
+  (`DELETE /api/estudios/{id}`), descargar el resultado en `.zip` (`GET /api/trabajos/{id}/exportar`), inicio
+  con accesos rápidos y últimos estudios, y la página del asistente.
+- **Demostración:** un solo contenedor (`Dockerfile`) con la interfaz compilada servida por la propia API,
+  SQLite y los pesos descargados al construir; arranque con `scripts/arrancar_demo.sh` (guía en
+  `docs/despliegue/demo_huggingface.md`).
+- **Entorno bloqueado:** `backend/uv.lock` versionado y `[build-system]` en `backend/pyproject.toml`, así que
+  `uv sync --extra dev` instala las versiones exactas y el paquete `prosta_ai`.
+
+Fuera de la versión entregada: la prueba de usabilidad con personas (RU-01). Ver [Limitaciones](limitaciones.md).
