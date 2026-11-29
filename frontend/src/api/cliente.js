@@ -1,5 +1,5 @@
 // Cliente HTTP de la API de Prosta-AI (docs/ejecucion/contrato_api.md, secciones 1, 2 y 4)
-// En desarrollo, Vite envía /api a http://localhost:8000 (vite.config.js)
+// En desarrollo, Vite envía /api a VITE_API_URL, por defecto http://localhost:8000 (vite.config.js)
 const BASE = '/api';
 const CLAVE_TOKEN = 'prosta_token';
 const CLAVE_ALIAS = 'prosta_alias';
@@ -119,3 +119,7 @@ export const obtenerCorte = (idTrabajo, indice, capa = 'imagen') =>
     `/trabajos/${encodeURIComponent(idTrabajo)}/corte/${encodeURIComponent(indice)}?capa=${encodeURIComponent(capa)}`,
     { binario: true }
   );
+
+// GET /api/trabajos/{id_trabajo}/malla -> {vertices: [[x, y, z]...], caras: [[i, j, k]...], espaciado,
+// unidades: "mm"}: superficie de la ROI para el visor 3D; 404 si el trabajo no está `completado`
+export const obtenerMalla = (idTrabajo) => pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/malla`);

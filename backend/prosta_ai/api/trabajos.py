@@ -1,4 +1,4 @@
-"""CU03 y CU04: estado de un trabajo (contrato 4.7), su resultado (4.8) y sus cortes (4.9)."""
+"""CU03 y CU04: estado de un trabajo (contrato 4.7), su resultado (4.8), sus cortes (4.9) y la malla 3D."""
 from io import BytesIO
 from typing import Literal
 
@@ -8,7 +8,7 @@ from sqlalchemy.orm import Session
 
 from prosta_ai.api.deps import almacenamiento, sesion, usuario_actual
 from prosta_ai.api.vistas import detalle_trabajo, num
-from prosta_ai.api.volumenes import CacheVolumenes
+from prosta_ai.api.volumenes import CacheMallas, CacheVolumenes
 from prosta_ai.constantes import AVISO_EXPERIMENTAL, COMPLETADO
 from prosta_ai.models import Resultado, Trabajo, Usuario
 from prosta_ai.pipeline.visualizacion import (
@@ -43,6 +43,13 @@ def _cache(request: Request) -> CacheVolumenes:
     if not hasattr(app.state, "cache_volumenes"):
         app.state.cache_volumenes = CacheVolumenes()
     return app.state.cache_volumenes
+
+
+def _cache_mallas(request: Request) -> CacheMallas:
+    app = request.app
+    if not hasattr(app.state, "cache_mallas"):
+        app.state.cache_mallas = CacheMallas()
+    return app.state.cache_mallas
 
 
 def _volumen(
@@ -110,3 +117,20 @@ def corte(
         raise HTTPException(404, MSG_SIN_MASCARA)
     png = _png(RENDERIZADORES[capa].render(vol, indice))
     return Response(png, media_type="image/png", headers={"Cache-Control": "private, max-age=300"})
+
+
+@router.get("/{id_trabajo}/malla")
+def malla(
+    id_trabajo: int, request: Request, db: Session = Depends(sesion),
+    almacen: AlmacenamientoPrivado = Depends(almacenamiento),
+    usuario: Usuario = Depends(usuario_actual),
+) -> Response:
+    """Superficie de la máscara para el visor 3D: vértices en mm (RAS) y caras triangulares."""
+    trabajo = _trabajo_o_404(db, id_trabajo, usuario)
+    res = RepositorioResultados(db).del_trabajo(trabajo.id_trabajo)
+    if trabajo.estado != COMPLETADO or res is None:
+        raise HTTPException(404, MSG_SIN_RESULTADO)
+    if not res.ruta_mascara or not almacen.absoluta(res.ruta_mascara).exists():
+        raise HTTPException(404, MSG_SIN_MASCARA)
+    cuerpo = _cache_mallas(request).obtener(trabajo.id_trabajo, almacen.absoluta(res.ruta_mascara))
+    return Response(cuerpo, media_type="application/json", headers={"Cache-Control": "private, max-age=300"})
