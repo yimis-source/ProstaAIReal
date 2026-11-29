@@ -51,7 +51,11 @@ académico, no diagnóstico.
   las preguntas de salud. Opcionalmente redacta con un modelo local de Ollama, detrás de los mismos filtros. En la
   interfaz hay un panel flotante en todas las pantallas con sesión y una página propia (`/asistente`).
 - **Visor 3D:** en la pantalla de la ROI, «Vista 3D» dibuja con three.js la superficie de la máscara que entrega
-  `GET /api/trabajos/{id}/malla`.
+  `GET /api/trabajos/{id}/malla`, ubicada dentro del volumen de la imagen con un corte axial navegable (29/11,
+  RD-43).
+- **Interfaz igual a las pantallas originales (29/11, RD-43):** barra lateral «Espacio de trabajo» con el logo de
+  Prosta-AI, comparador de la ROI con dos paneles sincronizados, procesamiento con barra de avance, «Mis estudios»
+  con cifras y filtros, fuente Inter y animaciones breves.
 - **Paridad con la versión base del equipo:** eliminar estudios desde «Mis estudios»
   (`DELETE /api/estudios/{id}`), descargar el resultado en `.zip` (`GET /api/trabajos/{id}/exportar`), inicio
   con accesos rápidos y últimos estudios, y la página del asistente.

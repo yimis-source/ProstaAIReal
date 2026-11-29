@@ -92,7 +92,7 @@ otro, se arranca la interfaz con `VITE_API_URL=http://localhost:<puerto> npm run
 | `/acceso` | Acceso (CU01) | Alias; crea la cuenta en el primer acceso o pide la contraseña |
 | `/cargar` | Cargar estudio (CU02) | Imagen NIfTI o serie DICOM en `.zip` y máscara de referencia NIfTI opcional; al cargar va al estado |
 | `/estudios/:id/estado` | Estado (CU03) | Botón «Procesar» y avance de las 5 etapas, consultado cada 2 s; «Ver resultado» al completar |
-| `/estudios/:id/roi` | ROI (CU04) | Visor de cortes con la ROI, opacidad, «Vista 3D», «Descargar resultado» y panel «¿Qué estoy viendo?» |
+| `/estudios/:id/roi` | ROI (CU04) | Comparador «Original» / «Original + ROI» con corte, opacidad y zoom sincronizados; «Vista 3D» con la ROI dentro del volumen y un corte axial; «Descargar resultado» y panel «¿Qué estoy viendo?» |
 | `/estudios` | Mis estudios (CU05) | Historial con estado y Dice del último trabajo; «Eliminar» con confirmación |
 | `/asistente` | Asistente (CU06) | Conversación con el asistente de orientación, sugerencias por tema y su alcance |
 
@@ -192,9 +192,10 @@ salen en menos de 10 ms una vez cargado el volumen y, en el corte 12 (el de más
 ### Vista 3D y descarga del resultado (CU04)
 
 ```bash
-# Superficie de la ROI para el visor 3D: vértices en mm (RAS) y caras triangulares
+# Superficie de la ROI para el visor 3D: vértices en mm (RAS), caras triangulares y el volumen donde se ubica
 curl -s localhost:8000/api/trabajos/1/malla -H "Authorization: Bearer $TOKEN"
-# {"vertices":[[...],...],"caras":[[...],...],"espaciado":[0.625,0.625,3.6],"unidades":"mm"}
+# {"vertices":[[...],...],"caras":[[...],...],"espaciado":[0.625,0.625,3.6],"unidades":"mm",
+#  "volumen":{"forma":[320,320,20],"afin":[[...],...]}}   forma en vóxeles y afín RAS del volumen completo
 
 # Resultado en .zip: mascara_roi.nii.gz, imagen_roi.png (con el aviso) y resultado.json
 curl -s localhost:8000/api/trabajos/1/exportar -H "Authorization: Bearer $TOKEN" -OJ   # EST-0001_trabajo-1.zip
