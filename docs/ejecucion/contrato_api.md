@@ -74,6 +74,7 @@ Cada etapa tiene estado `pendiente`, `en proceso`, `completado` o `fallido`. Si 
 | `GET /api/trabajos/{id_trabajo}/resultado` | 200 | CU04 · RF-13, RF-15, RF-16, RF-17; RF-18 | Yeison (1713) | Sergio (1713) |
 | `GET /api/trabajos/{id_trabajo}/corte/{indice}` | 200 | CU04 · RF-13, RF-14 | Yeison (1713) | Sergio (1713) |
 | `GET /api/estudios` | 200 | CU05 · RF-19 (si hay tiempo) | Juan (1712) | Juan (1712) |
+| `POST /api/asistente` | 200 | CU06 · RF-20, RF-21, RF-22 | Juan (1823) | Juan (1823) |
 
 Fernando prueba todas las rutas en 1708 (carga y acceso) y 1715 (flujo completo con los 5 casos, RR-01).
 
@@ -292,15 +293,49 @@ Respuesta `200`:
 
 Si no hay estudios, devuelve `[]`.
 
+### 4.11 `POST /api/asistente` (CU06)
+
+Asistente de orientación sobre el uso de la aplicación (RF-20 a RF-22). Solo lee: no crea, cambia ni borra nada. Pide token.
+
+Cuerpo:
+
+```json
+{"pregunta": "¿Cómo vuelvo a procesar un estudio?", "pantalla": "estado", "id_trabajo": 7}
+```
+
+| Campo | Obligatorio | Regla |
+|---|---|---|
+| `pregunta` | Sí | Texto de 1 a 500 caracteres (sin contar espacios al inicio y al final) |
+| `pantalla` | No | Pantalla actual según la ruta de la interfaz: `inicio`, `acceso`, `cargar`, `estudios`, `estado` o `roi`. Una desconocida se ignora |
+| `id_trabajo` | No | Trabajo del usuario cuyos datos se usan para responder (estado, etapas, mensaje de error, Dice, IoU y número de cortes). Nunca se usa la imagen |
+
+Respuesta `200`:
+
+```json
+{
+  "respuesta": "Si el último procesamiento quedó fallido, en la pantalla de estado el botón cambia a «Procesar de nuevo»…",
+  "tema": "procesar_de_nuevo",
+  "sugerencias": ["¿Qué hago si el procesamiento falla?", "¿Cómo proceso un estudio?"],
+  "aviso": "Resultado experimental con fines académicos. No es un diagnóstico ni sustituye la valoración de un profesional de la salud.",
+  "fuente": "reglas"
+}
+```
+
+- `tema` es el identificador del tema de la base de conocimiento (`backend/prosta_ai/assistant/conocimiento.py`), `ctx_estado`, `ctx_metricas`, `ctx_cortes` o `ctx_falla` si respondió con los datos del trabajo, `no_entendido` o `clinico`.
+- **Filtro clínico (RF-22):** una pregunta de salud, diagnóstico, tratamiento o interpretación de imágenes recibe siempre la misma respuesta de rechazo con `tema: "clinico"`.
+- `fuente` es `reglas` (motor determinista, por defecto) o `llm` (redacción del proveedor opcional). Con `PROSTA_ASISTENTE_PROVEEDOR=ollama` la API llama a `PROSTA_OLLAMA_URL`; si la respuesta del modelo trae lenguaje clínico se reemplaza por el rechazo, y si Ollama falla responde el motor por reglas.
+- `aviso` va siempre (`AVISO_EXPERIMENTAL`).
+
+Errores: `401` sin token; `404` «Trabajo no encontrado.» si `id_trabajo` no existe o es de otro usuario; `422` «Datos no válidos.» con `campos: ["pregunta"]` si la pregunta está vacía o pasa de 500 caracteres.
+
 ## 5. Fuera de este contrato
 
 | Ruta del proyecto de referencia | Por qué no está |
 |---|---|
-| Asistente de IA (`/api/asistente/...`) | CU06 (RF-20 a RF-22) queda fuera del ciclo |
 | `DELETE /api/estudios/{id_estudio}` | No está en el alcance MoSCoW del ciclo |
 | `GET /api/trabajos/{id_trabajo}/exportar` | No está en el alcance; la imagen de la ROI con aviso ya existe desde el ciclo 4 en el pipeline |
 | Visor 3D | Fuera del ciclo |
 
 ## 6. Variables de configuración que usa la API
 
-Se leen de variables de entorno con prefijo `PROSTA_` o de un `.env` local que **no** se sube al repositorio (tarea 1702). Como mínimo: URL de PostgreSQL, carpeta de almacenamiento, límite de tamaño de carga, nombre y carpeta del modelo, orígenes CORS y la clave para firmar el token.
+Se leen de variables de entorno con prefijo `PROSTA_` o de un `.env` local que **no** se sube al repositorio (tarea 1702). Como mínimo: URL de PostgreSQL, carpeta de almacenamiento, límite de tamaño de carga, nombre y carpeta del modelo, orígenes CORS y la clave para firmar el token. El asistente (4.11) agrega `PROSTA_ASISTENTE_PROVEEDOR` (`reglas` por defecto u `ollama`), `PROSTA_OLLAMA_URL`, `PROSTA_OLLAMA_MODELO` y `PROSTA_OLLAMA_TIMEOUT_S`.

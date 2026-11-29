@@ -10,6 +10,7 @@ from difflib import get_close_matches
 
 from prosta_ai.constantes import AVISO_EXPERIMENTAL
 
+from .contexto import ContextoTrabajo, intencion, responder_con_contexto
 from .conocimiento import PANTALLAS, POR_ID, SUGERENCIAS_BASE, TEMAS, Tema
 from .filtro import RESPUESTA_RECHAZO, es_clinica, normalizar
 
@@ -128,9 +129,20 @@ class MotorReglas:
 
     nombre = "reglas"
 
-    def responder(self, pregunta: str, pantalla: str | None = None) -> dict:
+    def responder(
+        self, pregunta: str, pantalla: str | None = None, contexto: ContextoTrabajo | None = None
+    ) -> dict:
         if es_clinica(pregunta):
             return rechazo()
+
+        # Preguntas sobre el trabajo abierto: se responden con sus datos, no con la base
+        if contexto is not None:
+            texto = normalizar(pregunta)
+            palabras = set(texto.split()) | ({"porque"} if "por que" in texto else set())
+            tipo = intencion(palabras)
+            if tipo:
+                tema, respuesta = responder_con_contexto(tipo, contexto)
+                return _salida(tema, respuesta, _sugerencias(("metricas", "ver_roi", "procesar_de_nuevo")))
 
         datos_pantalla = PANTALLAS.get(pantalla or "")
         ranking = clasificar(pregunta)
@@ -157,5 +169,5 @@ class MotorReglas:
 _MOTOR = MotorReglas()
 
 
-def responder(pregunta: str, pantalla: str | None = None) -> dict:
-    return _MOTOR.responder(pregunta, pantalla)
+def responder(pregunta: str, pantalla: str | None = None, contexto: ContextoTrabajo | None = None) -> dict:
+    return _MOTOR.responder(pregunta, pantalla, contexto)
