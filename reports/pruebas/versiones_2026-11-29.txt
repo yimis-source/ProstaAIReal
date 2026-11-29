@@ -1,0 +1,76 @@
+# Prosta-AI · versiones exactas del ambiente de pruebas (tarea 1810) · 29/11/2026
+# Versión probada: commit fc70c4d (integración local de desarrollo con las ramas de Yimis, Yeison, Juan y Sergio), API 0.7.0
+# Uso académico y no diagnóstico.
+
+## Equipo y sistema
+CPU: AMD Ryzen 5 5600G with Radeon Graphics (12 hilos), sin GPU (inferencia en CPU)
+RAM: 30 GB
+SO: Arch Linux, núcleo 7.3.6-arch1-1
+Python: 3.12.14 (entorno creado desde cero con 'uv sync --extra dev --locked' de backend/uv.lock)
+uv: 0.13.10
+Node: v24.21.0  npm: 12.2.1
+PostgreSQL: 18.7
+Playwright (tests/e2e): 1.65.1  Chromium: 159.0.8154.6
+
+## pip freeze del entorno del backend
+alembic==1.14.0
+annotated-types==0.8.0
+anyio==4.16.0
+bcrypt==4.2.1
+certifi==2026.11.20
+click==8.5.1
+fastapi==0.115.6
+filelock==4.3.2
+fsspec==2026.9.0
+greenlet==3.5.6
+h11==0.16.0
+httpcore==1.0.9
+httptools==0.9.0
+httpx==0.28.1
+idna==3.20
+iniconfig==2.3.1
+jinja2==3.1.6
+mako==1.4.3
+markupsafe==3.0.4
+monai==1.4.0
+mpmath==1.3.0
+networkx==3.7
+nibabel==5.3.2
+numpy==1.26.4
+packaging==26.4
+pillow==11.1.0
+pluggy==1.7.0
+-e file:///…/backend   (prosta-ai 0.7.0, editable)
+psycopg==3.2.3
+psycopg-binary==3.2.3
+pydantic==2.14.4
+pydantic-core==2.50.5
+pydantic-settings==2.7.1
+pyjwt==2.10.1
+pytest==8.3.4
+python-dotenv==1.2.4
+python-multipart==0.0.20
+pyyaml==6.0.4
+scipy==1.14.1
+setuptools==84.2.1
+simpleitk==2.4.0
+sqlalchemy==2.0.36
+starlette==0.41.3
+sympy==1.13.1
+torch==2.5.1+cpu
+typing-extensions==4.16.0
+typing-inspection==0.4.5
+uvicorn==0.34.0
+uvloop==0.23.0
+watchfiles==1.3.0
+websockets==17.4
+
+## npm ls --depth=0 (frontend/, después de npm ci)
+prosta-ai-frontend@0.1.0 frontend/
+├── @vitejs/plugin-react@4.7.0
+├── react-dom@18.3.1
+├── react-router-dom@6.30.6
+├── react@18.3.1
+├── three@0.187.0
+└── vite@5.4.21
+

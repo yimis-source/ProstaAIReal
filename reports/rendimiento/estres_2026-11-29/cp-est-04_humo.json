@@ -1,0 +1,93 @@
+[
+  {
+    "navegador": "chromium",
+    "resolucion": "1366x768",
+    "version": "159.0.8154.6",
+    "lanzado": true,
+    "pasos": [
+      {
+        "id": "CU01 acceso",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "«Cargar estudio» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU02 carga NIfTI con referencia",
+        "ok": true,
+        "detalle": "EST-0245"
+      },
+      {
+        "id": "«Procesar» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU03 procesar",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 corte e imagen de la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 Dice visible",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Aviso no diagnóstico visible en la ROI",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU04 «Mostrar ROI» oculta y muestra la capa",
+        "ok": true,
+        "detalle": "oculta=true visible=true"
+      },
+      {
+        "id": "Vista 3D (canvas)",
+        "ok": true,
+        "detalle": "782x420"
+      },
+      {
+        "id": "«Descargar resultado» sin tapar por otros elementos",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "Descargar resultado (.zip)",
+        "ok": true,
+        "detalle": "EST-0245_trabajo-244.zip"
+      },
+      {
+        "id": "CU06 asistente responde sobre el Dice",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU06 asistente rechaza la pregunta clínica",
+        "ok": true,
+        "detalle": ""
+      },
+      {
+        "id": "CU05 «Mis estudios» lista el estudio",
+        "ok": true,
+        "detalle": "filas=1 EST-0245"
+      },
+      {
+        "id": "Sin errores en la consola",
+        "ok": true,
+        "detalle": ""
+      }
+    ],
+    "errores": [],
+    "captura": "roi_chromium_1366x768.png (carpeta temporal, borrada)",
+    "segundos": 28
+  }
+]
