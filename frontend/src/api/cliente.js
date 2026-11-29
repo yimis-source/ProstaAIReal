@@ -123,3 +123,22 @@ export const obtenerCorte = (idTrabajo, indice, capa = 'imagen') =>
 // GET /api/trabajos/{id_trabajo}/malla -> {vertices: [[x, y, z]...], caras: [[i, j, k]...], espaciado,
 // unidades: "mm"}: superficie de la ROI para el visor 3D; 404 si el trabajo no está `completado`
 export const obtenerMalla = (idTrabajo) => pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/malla`);
+
+// 4.12 DELETE /api/estudios/{id_estudio} -> 204 sin cuerpo; 409 si tiene un trabajo pendiente o en proceso
+export const eliminarEstudio = (idEstudio) =>
+  pedir(`/estudios/${encodeURIComponent(idEstudio)}`, { metodo: 'DELETE' });
+
+// 4.13 GET /api/trabajos/{id_trabajo}/exportar -> .zip con la máscara, la imagen de la ROI y resultado.json.
+// La ruta pide token: el .zip se pide con fetch y se descarga con un enlace temporal que luego se libera.
+export async function descargarResultado(idTrabajo, nombre) {
+  const zip = await pedir(`/trabajos/${encodeURIComponent(idTrabajo)}/exportar`, { binario: true });
+  const url = URL.createObjectURL(zip);
+  const enlace = document.createElement('a');
+  enlace.href = url;
+  enlace.download = nombre;
+  document.body.appendChild(enlace);
+  enlace.click();
+  enlace.remove();
+  // Se libera después de que el navegador empiece la descarga
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}

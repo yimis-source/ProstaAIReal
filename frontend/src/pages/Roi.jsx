@@ -1,6 +1,6 @@
 import { Suspense, lazy, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { obtenerEstudio, obtenerResultado } from '../api/cliente.js';
+import { descargarResultado, obtenerEstudio, obtenerResultado } from '../api/cliente.js';
 import ErrorApi from '../components/ErrorApi.jsx';
 import Mensaje from '../components/Mensaje.jsx';
 import PanelExplicativo from '../components/PanelExplicativo.jsx';
@@ -24,6 +24,7 @@ export default function Roi() {
   const [sinResultado, setSinResultado] = useState(false);
   const [error, setError] = useState(null);
   const [vista3D, setVista3D] = useState(false);
+  const [descargando, setDescargando] = useState(false);
 
   useEffect(() => {
     let activo = true;
@@ -44,6 +45,19 @@ export default function Roi() {
       activo = false;
     };
   }, [id]);
+
+  // .zip con la máscara, la imagen de la ROI y el resumen; el nombre lleva el código anónimo
+  async function descargar() {
+    setDescargando(true);
+    setError(null);
+    try {
+      await descargarResultado(resultado.id_trabajo, `${resultado.codigo}_trabajo-${resultado.id_trabajo}.zip`);
+    } catch (e) {
+      setError(e);
+    } finally {
+      setDescargando(false);
+    }
+  }
 
   return (
     <section>
@@ -72,6 +86,12 @@ export default function Roi() {
             <button type="button" className={`btn${vista3D ? ' btn-primario' : ''}`} aria-pressed={vista3D} onClick={() => setVista3D(true)}>
               Vista 3D
             </button>
+          </div>
+          <div className="roi-vistas">
+            <button type="button" className="btn" onClick={descargar} disabled={descargando}>
+              {descargando ? 'Preparando la descarga…' : 'Descargar resultado'}
+            </button>
+            <span className="nota">Máscara de la ROI (NIfTI), imagen con el aviso y resumen, en un .zip.</span>
           </div>
           <div className="roi">
             {/* Al volver a 2D se desmonta el visor 3D y libera la geometría y el renderizador */}

@@ -10,3 +10,5 @@
 .historial-vacio { text-align: center; padding: 40px 24px; }
 .historial-vacio .acciones { justify-content: center; }
 .oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.historial-eliminar { margin-left: 16px; padding: 0; border: none; background: none; color: #b42318; font: inherit; cursor: pointer; text-decoration: underline; }
+.historial-eliminar:disabled { color: var(--suave); cursor: not-allowed; text-decoration: none; }
