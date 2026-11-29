@@ -30,8 +30,8 @@ def cliente(tmp_path):
 def test_salud_responde_ok(cliente):
     r = cliente.get("/api/salud")
     assert r.status_code == 200
-    assert r.json() == {"estado": "ok", "version": "0.7.0"}
-    assert __version__ == "0.7.0"
+    assert r.json() == {"estado": "ok", "version": "0.7.1"}
+    assert __version__ == "0.7.1"
 
 
 def test_salud_fuera_de_prefijo_no_existe(cliente):
