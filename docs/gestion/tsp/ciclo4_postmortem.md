@@ -2,6 +2,8 @@
 
 **Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha:** 12/11/2026 · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2
 
+> Nota (29/11/2026): el LOGT corrigió el 21/11/2026 las horas reales de Yeison y de Sergio de los ciclos 1 a 4, con estimaciones retrospectivas (la parte de Sergio se registró la noche del 20/11 y la de Yeison el 21/11; el LOGT fecha la corrección el 21/11). Este postmortem conserva las cifras y las horas registradas al cierre del ciclo; las cifras vigentes son las del LOGT L19 (`LOGT_registro_tiempos.md`).
+
 
 ## 1. Resumen
 

@@ -1,6 +1,6 @@
 # Lanzamiento del ciclo 7 · Cierre académico
 
-**Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha del lanzamiento:** 25/11/2026 (miércoles) · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2
+**Autor:** Fernando José Angulo Núñez (Gerente de planeación) · **Fecha del lanzamiento:** 25/11/2026 (miércoles) · **Última actualización:** 29/11/2026 (suma de porcentajes por persona y referencia al LOGT L19) · **Proyecto:** Prosta-AI, Universidad Santiago de Cali 2026-2
 
 ## Replanificación (27/11)
 
@@ -225,9 +225,9 @@ Reparto por persona (plan; las tareas compartidas se reparten así: 1802 2,75 h 
 | Yimis | 1804, 1806, 1808 (cierre) | 7 | 23,3 % |
 | Fernando | 1800, 1807 (RA-01), 1808 (postmortem y LOGT) | 5 | 16,7 % |
 | Yeison | 1802 (instalación y API) | 2,75 | 9,2 % |
-| **Total** | | **30** | **100,0 %** |
+| **Total** | | **30** | **100,1 %** (redondeo; sin redondear, 100 %) |
 
-Por el redondeo, los porcentajes por persona suman 100,1 %. Nadie pasa del 30 % de las horas del ciclo. Yeison sigue con la menor carga: el ciclo 6 le pide 21 h entre el 24/11 y el 27/11.
+Por el redondeo, los porcentajes por persona suman 100,1 % (26,7 + 24,2 + 23,3 + 16,7 + 9,2); sin redondear suman 100 % (8 + 7,25 + 7 + 5 + 2,75 = 30 h). Este es el reparto del plan en esta fecha: el 27/11 la parte de Sergio en la 1802 pasó a Yeison, y el LOGT (desde L19) cuenta el plan de la 1802 entero para Yeison (Yeison 5,5 h, 18,3 %; Sergio 4,5 h, 15,0 %). Nadie pasa del 30 % de las horas del ciclo. Yeison sigue con la menor carga: el ciclo 6 le pide 21 h entre el 24/11 y el 27/11.
 
 Valor planificado por tarea (horas plan / 30): 2 h = 6,7 %; 3 h = 10,0 %; 3,5 h = 11,7 %; 5 h = 16,7 %; 5,5 h = 18,3 %. Por el redondeo, la suma de las nueve tareas da 100,1 %. El detalle por tarea está en el LOGT.
 
@@ -288,4 +288,4 @@ Etiqueta de cierre: `v0.7-ciclo7`.
 
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
 
-*Las horas son las del registro de tiempos (`LOGT_registro_tiempos.md`, versión L13, del 27/11/2026; con la ampliación del 28/11, versión L16). Las horas reales del ciclo 7 las registra cada integrante en sus filas al terminar su tarea.*
+*Las horas son las del registro de tiempos (`LOGT_registro_tiempos.md`, versión L13, del 27/11/2026; con la ampliación del 28/11, versión L16). Las cifras vigentes del ciclo 7, con la fase C y con la 1827 de después de la fase C (RD-43), están en el LOGT L19, del 29/11/2026. Las horas reales del ciclo 7 las registra cada integrante en sus filas al terminar su tarea.*
