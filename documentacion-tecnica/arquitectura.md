@@ -64,8 +64,8 @@ almacenamiento/, .pgdata/   archivos de la aplicación y clúster PostgreSQL loc
   aparta antes de confirmar en la base y vuelve a su sitio si la base falla.
 - **Frontend (`frontend/`):** aplicación React de una sola página. En desarrollo, Vite envía `/api` a
   `VITE_API_URL` (por defecto `http://localhost:8000`); en la demostración la sirve la propia API. Pide el estado
-  del trabajo cada 2 s, los cortes de la ROI como PNG y, en la vista 3D, la malla en JSON que dibuja con
-  three.js. El asistente aparece como panel flotante en las pantallas con sesión y como página propia en `/asistente`.
+  del trabajo cada 2 s, los cortes de la ROI como PNG y, en la vista 3D, la malla en JSON (con la forma y la afín
+  del volumen) que dibuja con three.js dentro del volumen, junto a un corte axial. El asistente aparece como panel flotante en las pantallas con sesión y como página propia en `/asistente`.
 - **Demostración:** el `Dockerfile` compila la interfaz (Node 24), instala el backend con `uv sync --locked`,
   descarga los pesos al construir y arranca `scripts/arrancar_demo.sh`: migraciones en SQLite y uvicorn en el
   puerto 7860, un solo proceso con la interfaz y la API en el mismo origen.

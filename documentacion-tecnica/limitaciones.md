@@ -32,9 +32,10 @@
   trabajo, queda `fallido` al volver a arrancar y hay que pulsar «Procesar» otra vez.
 - **Sin bloqueo de intentos de acceso.** `POST /api/acceso` no limita los intentos fallidos por alias ni por
   dirección; la cuenta es solo un alias académico y no se puede cambiar la contraseña.
-- **Visor.** El visor 2D tiene un panel con la ROI que se puede ocultar, deslizador de corte y opacidad, sin zoom
-  ni los dos paneles lado a lado de `docs/diseno/visor_roi.md`. El visor 3D muestra solo la superficie de la
-  máscara (sin la imagen), y si pasa de 60 000 triángulos la máscara se submuestrea por bloques.
+- **Visor.** El comparador 2D muestra los dos paneles lado a lado («Original» y «Original + ROI») con zoom de
+  100 % a 300 %, solo en cortes axiales. El visor 3D muestra la superficie de la máscara dentro del volumen con un
+  único corte axial (no sagital ni coronal de la imagen); la superficie se suaviza solo para mostrarla y, si pasa
+  de 60 000 triángulos, la máscara se submuestrea por bloques.
 - **Asistente acotado.** El motor por reglas responde solo los temas de su base de conocimiento
   (`backend/prosta_ai/assistant/conocimiento.py`) y, si no reconoce la pregunta, lo dice. El proveedor Ollama es
   opcional, necesita un servidor local y no se usa en la demostración.
@@ -55,7 +56,7 @@
 
 - Evaluar con más casos y con datos de otros centros; probar un posproceso que prefiera la componente más
   cercana al centro del campo de visión (caso prostate_07), elegido con el conjunto de validación.
-- Visor con zoom y vista lado a lado; la imagen en el visor 3D.
+- Cortes sagital y coronal de la imagen en el visor 2D y en el 3D.
 - Límite de intentos de acceso y cambio de contraseña.
 - Más de un trabajo a la vez (otro proceso de trabajo, que `SKIP LOCKED` ya permite en PostgreSQL) o GPU.
 - Prueba de usabilidad RU-01 con usuarios de prueba.

@@ -205,8 +205,8 @@ Space y se pierden al reiniciarlo: es solo una demostración, con casos público
 backend/.venv/bin/python -m pytest -q
 ```
 
-En la versión integrada del ciclo 7 (29/11), sin variables de entorno, pasan 391 pruebas y se omiten 13 (las 12
-de PostgreSQL y la del modelo real). Carpetas:
+En la versión integrada del ciclo 7 (29/11, `v0.7.1`), sin variables de entorno, hay 407 pruebas: pasan 394 y se
+omiten 13 (las 12 de PostgreSQL y la del modelo real). Carpetas:
 
 - `tests/`: scripts de datos (anonimización, control de calidad, división, inventario) y de medición
   (`medir_rendimiento.py`, `medir_rr01_api.py`).

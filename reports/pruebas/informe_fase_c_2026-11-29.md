@@ -7,14 +7,15 @@ públicos y anónimos (MSD Task05) o archivos sintéticos, y cuentas con alias d
 | Dato | Valor |
 |---|---|
 | Informe | Informe de pruebas de la fase C y estado final de los 79 casos |
-| Plan | Plan de Pruebas v1.2 (casos y criterios del v1.1) |
+| Plan | Plan de Pruebas v1.2 (casos y criterios del v1.1); la v1.3 del 29/11/2026 aclara qué trae la 0.7.1 (RD-43) |
 | Tarea | Fase C del Plan de Pruebas, adelantada al 29/11 (RD-40) |
 | Responsable | Fernando José Angulo Núñez (Tester, Líder de pruebas): ambiente, regresión, carga, estrés e informe |
 | Aportes | Juan (seguridad); Yeison (carga, estrés y PostgreSQL 16); Sergio (compatibilidad y usabilidad); Yimis (aceptación y decisiones RD-40 a RD-42) |
 | Versión probada | Etiqueta `v0.7-ciclo7`, commit `2e7c6b9` (fusión del PR #117 en `main`); API `0.7.0`. Su código es idéntico al de `c51cfc6`, la versión final del Plan v1.1; solo cambian documentos |
-| Versión resultante | `0.7.1` con las correcciones de la fase C (D-055, D-056, D-058 a D-061), etiqueta `v0.7.1` (RD-40) |
+| Versión resultante | `0.7.1`, etiqueta `v0.7.1` (RD-40 y RD-43): las correcciones de la fase C (D-055, D-056, D-058 a D-061), el rediseño de la interfaz según las pantallas originales, el visor 3D con la ROI dentro del volumen (con el cambio de la malla en el backend) y D-062. Después de la etiqueta entraron el logo y los ajustes de las animaciones (sección 8); la versión sigue siendo 0.7.1 |
 | Equipo | AMD Ryzen 5 5600G (12 hilos), 30,7 GB de RAM, sin GPU; Arch Linux, núcleo 7.3.6. Versiones exactas en `reports/pruebas/versiones_2026-11-29_fase_c.txt` |
 | Ejecución | 29/11/2026, de 11:15 a 13:10 (hora de Colombia); verificación de D-058 a D-060 de 13:13:33 a 13:19:16 |
+| Actualización | 29/11/2026: contenido real de `v0.7.1`, D-062 y verificación final sobre `73e5b9c` (RD-43, sección 8) y esfuerzo (sección 9) |
 
 *Prosta-AI es de uso académico y experimental. Sus resultados no son un diagnóstico, no sustituyen la valoración de
 un profesional de la salud y la aplicación no es un dispositivo médico.*
@@ -55,6 +56,12 @@ Defectos nuevos: D-055 a D-061, todos de severidad baja. Se corrigieron 6 el mis
 código de la interfaz, D-060 en un texto de la interfaz, D-055 en el generador de archivos de prueba y D-061 en
 `scripts/verificar_fuga.py`. Se aceptó 1,
 D-057, como riesgo residual (RT-17 ampliado, RD-41).
+
+Esas correcciones no son lo único de la 0.7.1. Por RD-43, la etiqueta `v0.7.1` trae además el rediseño de la
+interfaz, el visor 3D con la ROI dentro del volumen (la malla de la API devuelve también la forma y el afín del
+volumen) y la corrección de D-062, que salió después de la fase C. Después de la etiqueta entraron el logo y los
+ajustes de las animaciones. Con D-062 el proyecto suma 62 defectos. Los 79 casos y sus resultados no cambian
+(sección 8).
 
 Queda solo la firma y la decisión del Propietario del Proyecto en el acta de aceptación
 (`reports/pruebas/aceptacion_2026-11-29.md`).
@@ -287,11 +294,73 @@ cosméticos de la evaluación heurística.
 La versión 0.7.1 cumple los 12 criterios del plan en lo que depende del equipo. La regresión pasa completa
 (405 de 405), el flujo de CU01 a CU06 funciona en Chromium, Firefox, WebKit y Edge, el Dice medio es 0,8925, la carga
 y el estrés no dejaron respuestas 5xx fuera de la caída provocada de la base, y la revisión no encontró datos
-personales. La fase C no dejó defectos críticos, altos ni medios nuevos: de los 6 encontrados, 5 se corrigieron el
-mismo día y 1 quedó aceptado en RT-17.
+personales. La fase C no dejó defectos críticos, altos ni medios nuevos: de los 7 encontrados, 6 se corrigieron el
+mismo día y 1 quedó aceptado en RT-17. Después de la fase C se corrigió D-062, también de severidad baja (sección 8).
 
 Solo falta la firma y la decisión del Propietario del Proyecto, Ing. Jair Enrique Sanclemente Castro, en el acta
 `reports/pruebas/aceptacion_2026-11-29.md`.
+
+## 8. Después de la fase C (RD-43)
+
+El 29/11, después de la fase C, se integró en la 0.7.1 lo que autoriza RD-43 (decide Yimis como Director): el rediseño
+de la interfaz, el visor 3D con la ROI en el volumen (con el cambio de la malla en el backend, después del
+congelamiento de RD-27) y D-062. Después se integraron el logo y los ajustes de animación, porque no cambian el flujo
+ni los criterios. La condición de RD-43: compilación y recorrido en verde y pruebas del backend en verde (407).
+
+| Cambio | Commits | Dónde queda |
+|---|---|---|
+| Rediseño de la interfaz igual a las pantallas originales, con animaciones (Sergio, PR #119) | `2dcdcf7`, `65d5b1a`, `4db4fa5` | Dentro de `v0.7.1` |
+| Visor 3D que ubica la malla de la ROI dentro del volumen, con un corte axial navegable. `GET .../malla` devuelve también `"volumen": {"forma", "afin"}` (contrato de la API, sección 4.14); pruebas nuevas en `backend/tests/api/test_malla.py` (Sergio) | `616d75d` | Dentro de `v0.7.1` |
+| D-062 (Yimis) | `aadd413` | Dentro de `v0.7.1` |
+| Logo con el emblema en alta resolución y `favicon.ico` solo con el emblema; al entrar solo se mueven las barras; la barra de avance y las etapas quedan fijas al procesar y vuelve el control de opacidad de la ROI; en cola solo se mueve el relleno (Sergio, PR #123 a #125) | `9cb9b55`, `745c710`, `d2f27d1`, `1134571` | Después de `v0.7.1`; `desarrollo → main` con el PR #126 (`73e5b9c`) |
+
+La versión de la aplicación sigue siendo 0.7.1; no hay v0.7.2. El backend no cambia después de `v0.7.1`.
+
+**Defecto posterior a la fase C:**
+
+| Id | Severidad | Tipo | Caso | Descripción | Estado |
+|---|---|---|---|---|---|
+| D-062 | Baja | 50 Interfaz | CP-COM-01 (WebKit) | Con el acceso fuera del marco, el indicador de la API pedía `/api/salud` al entrar y WebKit registraba un error de consola al cancelarse la petición | Corregido (Yimis, `aadd413`): la consulta espera 600 ms y se cancela al salir |
+
+Con D-062 el proyecto suma 62 defectos (D-001 a D-062). D-062 no cambia el conteo de los 79 casos ni sus resultados de
+la sección 3.
+
+**Verificación final sobre `73e5b9c`:**
+
+| Verificación | Resultado |
+|---|---|
+| Compilación de la interfaz (`npm run build`) | Limpia |
+| Recorrido de 16 pasos con el modelo real a 1366×768 | 16 de 16 pasos en Chromium 159, Firefox 159 y WebKit 27.2, sin errores de consola (WebKit ya sin el de D-062); Edge no se repitió porque el ejecutable usado en la fase C ya no estaba en el equipo. Pruebas: 407 de 407 (366 del backend con PostgreSQL 18 y el modelo real, y 41 de `tests/`) |
+
+Con las pruebas nuevas de `test_malla.py`, la suite del backend pasa de 405 a 407 pruebas.
+
+## 9. Esfuerzo
+
+Horas de la fase C según el LOGT (bloque «Fase C»): plan 8 h, real 9,25 h (+16 %); valor ganado 8 h (100 %).
+
+| Persona | Plan h | Real h | Desviación | Real por tarea |
+|---|---:|---:|---:|---|
+| Yimis | 1 | 1 | 0 % | C1 0,5; informe 0,5 |
+| Juan | 0,75 | 1,5 | +100 % | C2 1; informe 0,5 |
+| Sergio | 1,5 | 1,75 | +17 % | C4 1,25; correcciones 0,5 |
+| Yeison | 2,75 | 1,75 | -36 % | C3 0,75; C4 0,75; correcciones 0,25 |
+| Fernando | 2 | 3,25 | +63 % | C2 0,25; C3 1,75; correcciones 0,25; informe 1 |
+| **Equipo** | **8** | **9,25** | **+16 %** | |
+
+Lo de RD-43 se registra en la tarea 1827 del ciclo 7, sin plan (0 h plan), el 29/11:
+
+| Bloque | Quién | Real h |
+|---|---|---:|
+| Rediseño de la interfaz según las pantallas originales, con animaciones | Sergio | 3 |
+| Visor 3D con la ROI dentro del volumen (malla con «volumen», contrato y pruebas) | Sergio 1 · Yeison 0,5 | 1,5 |
+| Logo, favicon y ajustes de las animaciones y de la opacidad | Sergio | 1 |
+| D-062 (consulta de salud en WebKit) | Yimis | 0,25 |
+| Revisión e integración de los PR #119 a #126 y verificación (compilación y recorrido) | Yimis 0,5 · Fernando 0,5 | 1 |
+| Corrección de la documentación (L19, RD-43, T10, informes) | Fernando 0,75 · Juan 0,75 · Yimis 0,5 · Yeison 0,25 | 2,25 |
+| **Total 1827** | | **9** |
+
+Por persona en la 1827: Sergio 5 h; Yimis 1,25 h; Fernando 1,25 h; Juan 0,75 h; Yeison 0,75 h. Al no tener plan, no
+cambia el valor ganado (ciclo 7: 53 h de 64, 82,8 %).
 
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un
 profesional de la salud y la aplicación no es un dispositivo médico.*

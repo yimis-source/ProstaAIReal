@@ -1,6 +1,6 @@
 # Metodología TSP adaptada al curso · Prosta-AI
 
-**Autor:** Yimis Buenaventura (Líder) · **Fecha:** 03/10/2026 · **Versión:** 1.0 · Universidad Santiago de Cali, Gestión de Proyectos de TI, 2026-2
+**Autor:** Yimis Buenaventura (Líder) · **Fecha:** 29/11/2026 (v1.0 del 03/10/2026) · **Versión:** 1.1 (fechas reales de los ciclos 3 a 7 en la sección 1) · Universidad Santiago de Cali, Gestión de Proyectos de TI, 2026-2
 
 Este documento explica cómo vamos a usar el Team Software Process (TSP) en Prosta-AI. El Acta de Constitución (02/10/2026) dice que el desarrollo se hace con TSP en siete ciclos y la gestión con PMBOK 6; aquí bajamos eso a reglas concretas. No es el TSP completo: lo adaptamos a un equipo de cinco estudiantes con dedicación parcial.
 
@@ -12,11 +12,11 @@ Trabajamos de forma incremental: cada ciclo deja algo que funciona o está docum
 |---|---|---|---|---|
 | 1 | 13/10–25/10 | Adquisición y comprensión de datos (parte del Entregable 2) | H003 · 25/10 | `v0.1-ciclo1` |
 | 2 | 26/10–30/10 | Preprocesamiento, división por paciente (Entregable 2) y diseño de la solución (Entregable 3) | H004 · 30/10 | `v0.2-ciclo2` |
-| 3 | 31/10–13/11 | Segmentación 3D, modelo e inferencia (Entregable 4) | H005 · 13/11 | `v0.3-ciclo3` |
-| 4 | 14/11–20/11 | Generación del mapa/ROI (Entregable 5) | H006 · 20/11 | `v0.4-ciclo4` |
-| 5 | 21/11–25/11 | Evaluación técnica del modelo: métricas, errores y limitaciones | H007 · 25/11 | `v0.5-ciclo5` |
+| 3 | 31/10–13/11 · **replanificado: 31/10–10/11**; cerrado el 10/11 (`tsp/ciclo3_postmortem.md`) | Segmentación 3D, modelo e inferencia (Entregable 4) | H005 · 13/11 → **10/11** | `v0.3-ciclo3` |
+| 4 | 14/11–20/11 · **replanificado: 08/11–12/11** (adelantado); cerrado el 12/11 (`tsp/ciclo4_postmortem.md`) | Generación del mapa/ROI (Entregable 5) | H006 · 20/11 → **12/11** | `v0.4-ciclo4` |
+| 5 | 21/11–25/11 · **replanificado: 16/11–25/11** (con el colchón del adelanto del ciclo 4); real 16/11–23/11, cerrado el 23/11 (`tsp/ciclo5_postmortem.md`) | Evaluación técnica del modelo: métricas, errores y limitaciones | H007 · 25/11 → **23/11** | `v0.5-ciclo5` |
 | 6 | 26/11–02/12 · **replanificado: 24/11–27/11** (código congelado el 27/11 en la noche) | Desarrollo web e integración completa (Entregables 6 y 7) | H008 · 02/12 → **27/11** | `v0.6-ciclo6` |
-| 7 | 03/12–09/12 · **replanificado: 25/11–28/11** (en paralelo con el ciclo 6) y **27/11: 25/11–27/11**; cerrado el 28/11 (`tsp/ciclo7_postmortem.md`) | Cierre académico: documentación final, lecciones aprendidas y acta de aceptación (Entregable 8) | H009 · 09/12 → 28/11 → **27/11** | `v0.7-ciclo7` |
+| 7 | 03/12–09/12 · **replanificado: 25/11–28/11** (en paralelo con el ciclo 6) y **27/11: 25/11–27/11**; ampliado la noche del 28/11 (RD-36) y cerrado el 29/11 con `v0.7-ciclo7` (`tsp/ciclo7_postmortem.md`); después del cierre, la fase C y `v0.7.1` (RD-40, RD-43) | Cierre académico: documentación final, lecciones aprendidas y acta de aceptación (Entregable 8) | H009 · 09/12 → 28/11 → **27/11**; real 29/11 | `v0.7-ciclo7` y `v0.7.1` |
 
 Hitos del Acta (sección 4.2) que enmarcan los ciclos:
 
@@ -24,9 +24,9 @@ Hitos del Acta (sección 4.2) que enmarcan los ciclos:
 |---|---|---|
 | H001 | 05/10 | Aprobación del Acta, registro de interesados y requisitos iniciales |
 | H002 | 12/10 | Plan de dirección y especificación de requisitos (Entregable 1) |
-| H003 a H009 | 25/10, 30/10, 13/11, 20/11, 25/11, 02/12, 09/12 | Cierre de los ciclos 1 a 7 (replanificados el 24/11/2026: H008 → 27/11 y H009 → 28/11; el 27/11/2026, H009 → 27/11) |
+| H003 a H009 | 25/10, 30/10, 13/11, 20/11, 25/11, 02/12, 09/12 | Cierre de los ciclos 1 a 7 (replanificados el 24/11/2026: H008 → 27/11 y H009 → 28/11; el 27/11/2026, H009 → 27/11). Cierres reales: H005 10/11, H006 12/11, H007 23/11, H008 27/11 y H009 29/11 |
 
-Las fechas del Acta son tentativas. Si un ciclo se replanifica, se sigue la sección 9. Los ciclos 6 y 7 se replanificaron el 24/11/2026 porque el docente adelantó la entrega final al 28/11/2026; el detalle está en `tsp/ciclo6_lanzamiento.md` (sección 2). El 27/11/2026 el equipo adelantó el cierre del ciclo 7 al 27/11, junto con el del ciclo 6 (`tsp/ciclo7_lanzamiento.md`, «Replanificación (27/11)»). Los ciclos 1 a 7 están cerrados: el 6 cerró el 27/11/2026 y el 7 el 28/11/2026, porque las correcciones de la revisión de calidad, la trazabilidad T7 y los PR finales se integraron ese día.
+Las fechas del Acta son tentativas. Si un ciclo se replanifica, se sigue la sección 9. Los ciclos 6 y 7 se replanificaron el 24/11/2026 porque el docente adelantó la entrega final al 28/11/2026; el detalle está en `tsp/ciclo6_lanzamiento.md` (sección 2). El 27/11/2026 el equipo adelantó el cierre del ciclo 7 al 27/11, junto con el del ciclo 6 (`tsp/ciclo7_lanzamiento.md`, «Replanificación (27/11)»). Los ciclos 3, 4 y 5 cerraron antes de su hito porque el trabajo avanzó antes de lo previsto; cada postmortem mide contra las fechas replanificadas y contra las originales. Los ciclos 1 a 7 están cerrados: el 6 cerró el 27/11/2026 y el 7 el 29/11/2026 con `v0.7-ciclo7`: el 28/11 se integraron las correcciones de la revisión de calidad, la trazabilidad T7 y los PR finales, y la ampliación de esa noche (RD-36) y la fase B se terminaron en la madrugada del 29/11. Ese mismo día, después del cierre, la fase C (RD-40) y lo aprobado en RD-43 (rediseño de la interfaz, visor 3D en el volumen y D-062) formaron la versión 0.7.1 (`v0.7.1`).
 
 ## 2. Fases de cada ciclo
 

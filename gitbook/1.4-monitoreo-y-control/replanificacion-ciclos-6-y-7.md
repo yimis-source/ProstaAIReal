@@ -22,7 +22,7 @@ Control de cambios por el adelanto de la entrega final al 28/11/2026: análisis 
 * **Calidad reducida:** RU-01 queda en una prueba corta, que al final no se hizo, y no hay pruebas automatizadas de la interfaz.
 * **Informe al Propietario:** qué cambia, por qué se recorta, qué se entrega el 28/11, qué queda condicionado o fuera y el efecto en los criterios de aceptación del Acta. Su respuesta no está registrada en el repositorio.
 * **Después del cierre del 28/11:** la ampliación del ciclo 7 de esa noche (RD-36) volvió a meter DICOM, CU06 y el visor 3D, y dejó RU-01 preparada para hacerse con personas; ver [Lanzamientos y postmortems](ciclos-tsp.md).
-* **Seguimiento:** el resultado del recorte se mide en la [trazabilidad T6, T7 y T8](trazabilidad-t6.md) y en el [postmortem del ciclo 6](ciclos-tsp.md); los riesgos que deja están en [Riesgos residuales](../1.5-cierre/riesgos-residuales.md).
+* **Seguimiento:** el resultado del recorte se mide en la [trazabilidad T6 a T10](trazabilidad-t6.md) y en el [postmortem del ciclo 6](ciclos-tsp.md); los riesgos que deja están en [Riesgos residuales](../1.5-cierre/riesgos-residuales.md).
 
 ## Documento original
 

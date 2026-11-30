@@ -1,6 +1,6 @@
 # Pruebas de la fase C
 
-Resultados de la fase C del Plan de Pruebas, ejecutada el 29/11/2026 después del cierre del ciclo 7 (RD-40), sobre la versión `v0.7-ciclo7`. Resuelve lo que la fase B dejó a cargo del equipo: Edge, WebKit, PostgreSQL 16 y la usabilidad RU-01. Sus correcciones forman la versión 0.7.1 (etiqueta `v0.7.1`).
+Resultados de la fase C del Plan de Pruebas, ejecutada el 29/11/2026 después del cierre del ciclo 7 (RD-40), sobre la versión `v0.7-ciclo7`. Resuelve lo que la fase B dejó a cargo del equipo: Edge, WebKit, PostgreSQL 16 y la usabilidad RU-01. Sus correcciones entran en la versión 0.7.1 (etiqueta `v0.7.1`), junto con lo que se integró después por RD-43 (ver «Después de la fase C»).
 
 ## Ficha
 
@@ -8,7 +8,7 @@ Resultados de la fase C del Plan de Pruebas, ejecutada el 29/11/2026 después de
 |---|---|
 | Paquete EDT | 1.3.4 (pruebas del producto) |
 | Fecha y versión | 29/11/2026, entre media mañana y el inicio de la tarde; `v0.7-ciclo7`, commit `2e7c6b9` (mismo código que `c51cfc6`, API 0.7.0). Las correcciones pasan a la versión 0.7.1 |
-| Autores | Fernando José Angulo Núñez (ambiente, regresión, carga y estrés); Juan David Riascos Erazo (seguridad); Sergio Gabriel Meneses Silva (compatibilidad y correcciones de la interfaz); Yeison Bolaños Ruiz (carga, estrés y PostgreSQL 16); Yimis Buenaventura (decisiones y trazabilidad T9) |
+| Autores | Fernando José Angulo Núñez (ambiente, regresión, carga y estrés); Juan David Riascos Erazo (seguridad); Sergio Gabriel Meneses Silva (compatibilidad y correcciones de la interfaz); Yeison Bolaños Ruiz (carga, estrés y PostgreSQL 16); Yimis Buenaventura (decisiones y trazabilidad T9 y T10) |
 | Plan | Plan de Pruebas v1.1 y v1.2 (`docs/docsf/1.2 Planeación/`) |
 | Formato | Markdown en el repositorio, con los CSV, JSON y capturas de cada prueba |
 
@@ -52,15 +52,24 @@ Se ejecutaron 78 de 79 casos y 77 se aprueban (98,7 %). El único que no pasa (C
 | D-060 | Baja, 10 (texto) | «Mis estudios» vacío decía «Solo archivos NIfTI» | Corregido (Sergio) |
 | D-061 | Baja, 60 (herramienta de prueba) | Sin los NIfTI de PROMISE12, `verificar_fuga.py` informaba «0 casos compartidos» como si hubiera comparado; ahora escribe «No se comparó» | Corregido (Fernando) |
 
+## Después de la fase C (RD-43)
+
+El mismo 29/11, después de la fase C, el Director aceptó integrar en la 0.7.1 el rediseño de la interfaz igual a las pantallas originales (barra lateral, comparador de la ROI con dos visores sincronizados, animaciones), el visor 3D que ubica la ROI dentro del volumen con un corte axial (la malla de la API devuelve también `"volumen": {"forma", "afin"}`, un cambio del backend después del congelamiento RD-27) y la corrección de D-062; después de la etiqueta entraron el logo y ajustes de las animaciones, sin cambiar la versión. Condición: compilación, recorrido y pruebas del backend en verde. Sobre `73e5b9c`: `npm run build` limpio, 407 pruebas del backend (394 pasan y 13 se omiten) y recorrido de 16 pasos con el modelo real a 1366×768: 16 de 16 pasos en Chromium 159, Firefox 159 y WebKit 27.2, sin errores de consola (WebKit ya sin el de D-062); Edge no se repitió porque el ejecutable usado en la fase C ya no estaba en el equipo. Pruebas: 407 de 407 (366 del backend con PostgreSQL 18 y el modelo real, y 41 de `tests/`). Los casos de la fase C de arriba se hicieron antes del rediseño.
+
+| Id | Severidad y tipo | Qué pasó | Estado |
+|---|---|---|---|
+| D-062 | Baja, 50 (interfaz) | Con el acceso fuera del marco, el indicador de la API pedía `/api/salud` al entrar y WebKit registraba un error de consola al cancelarse | Corregido: espera 600 ms y se cancela al salir (Yimis, tarea 1827) |
+
 ## Decisiones
 
 * **RD-40:** la fase C se adelanta al 29/11, después del cierre del ciclo 7, sobre `v0.7-ciclo7`; sus correcciones y la versión 0.7.1 se etiquetan `v0.7.1`.
 * **RD-41:** CP-COM-03 (Windows 11 con WSL2) no se ejecuta, por no tener un equipo con Windows 11 (no ejecución justificada); D-057 se acepta como riesgo residual en RT-17.
 * **RD-42:** RU-01 se cierra con el método alterno (prueba interna y evaluación heurística). Las sesiones con 5 estudiantes ajenos y el SUS quedan como mejora posterior.
+* **RD-43:** se integran en la 0.7.1 el rediseño, el visor 3D en el volumen y D-062, y después el logo y los ajustes de animación, porque no cambian el flujo ni los criterios.
 
 ## Qué queda
 
-Solo la firma y la decisión del Propietario del Proyecto en el acta de aceptación (`reports/pruebas/aceptacion_2026-11-29.md`, tarea 1820). Es el único riesgo abierto (riesgo 12) en los [riesgos residuales](../1.5-cierre/riesgos-residuales.md) v1.4. Cada caso está enlazado a su requisito en la [matriz T9](../1.4-monitoreo-y-control/trazabilidad-t6.md); la fase anterior está en [Pruebas de la fase B](pruebas-fase-b.md).
+Solo la firma y la decisión del Propietario del Proyecto en el acta de aceptación (`reports/pruebas/aceptacion_2026-11-29.md`, tarea 1820). Es el único riesgo abierto (riesgo 12) en los [riesgos residuales](../1.5-cierre/riesgos-residuales.md) v1.5. Cada caso está enlazado a su requisito en la [matriz T10](../1.4-monitoreo-y-control/trazabilidad-t6.md); la fase anterior está en [Pruebas de la fase B](pruebas-fase-b.md).
 
 ## Documento original
 
