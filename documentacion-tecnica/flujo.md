@@ -33,11 +33,14 @@ NIfTI al cargarlo, y, opcionalmente, una máscara de referencia NIfTI. Salida: `
 4. **Ver la ROI (CU04).** En `/estudios/:id/roi` la interfaz toma el último trabajo `completado` del estudio y
    pide `GET /api/trabajos/{id}/resultado` (Dice, IoU, modelo, tiempo, número de cortes y aviso). El visor pide
    cada corte como dos PNG del mismo tamaño, `capa=imagen` en gris y `capa=mascara` con la ROI sobre fondo
-   transparente, y los apila; el deslizador cambia de corte, el interruptor muestra u oculta la ROI y otro
+   transparente, y los muestra en un comparador con dos paneles sincronizados («Original» y «Original + ROI»,
+   mismo corte y mismo zoom); el deslizador cambia de corte, el interruptor muestra u oculta la ROI y otro
    deslizador cambia su opacidad. La API lee el volumen una vez y lo guarda en un caché de los últimos 4
    trabajos. Al lado, el panel «¿Qué estoy viendo?» explica la ROI, Dice e IoU y los límites del modelo.
    «Vista 3D» pide `GET /api/trabajos/{id}/malla` (superficie de la máscara: vértices en mm y caras triangulares,
-   en caché para los últimos 4 trabajos) y la dibuja con three.js, que permite rotar y acercar. «Descargar
+   y `volumen` con la forma y la afín del volumen completo; en caché para los últimos 4 trabajos) y la dibuja con
+   three.js dentro de la caja del volumen, con un plano que muestra el corte axial elegido (los mismos PNG de
+   `/corte/{i}`, ubicados con la afín); permite rotar, acercar y cambiar de corte. «Descargar
    resultado» pide `GET /api/trabajos/{id}/exportar`: un `.zip` `EST-0001_trabajo-<id>.zip` con la máscara de la
    ROI en NIfTI, la imagen de la ROI con el aviso impreso y `resultado.json` (código, modelo, Dice, IoU, tiempos
    por etapa y aviso), sin ningún dato del usuario.
@@ -83,7 +86,7 @@ sequenceDiagram
     A-->>W: métricas, aviso y PNG de los cortes
     opt Vista 3D o descarga
         W->>A: GET /api/trabajos/1/malla o /exportar
-        A-->>W: malla JSON (mm) o .zip con máscara, imagen con aviso y resumen
+        A-->>W: malla JSON (mm, con volumen) o .zip con máscara, imagen con aviso y resumen
     end
 ```
 

@@ -33,6 +33,8 @@ aviso; evaluación técnica (Dice medio 0,8925 ± 0,0340 en los 5 casos de prueb
 web con CU01 a CU05 y RR-01 medido por la API (máximo 17,5 s de procesamiento y 24,0 s de punta a punta en los 5
 casos de prueba). El ciclo 7 es el cierre: la noche del 28/11 (RD-36) se reincorporaron la carga de DICOM en
 `.zip`, el asistente CU06, el visor 3D, la demostración y lo que la versión base del equipo ya tenía (eliminar
-estudios, exportar el resultado, la pantalla de inicio con accesos y la página del asistente). Paquete
+estudios, exportar el resultado, la pantalla de inicio con accesos y la página del asistente). El 29/11 (RD-43)
+la 0.7.1 sumó la interfaz igual a las pantallas originales (barra lateral, comparador con dos visores,
+animaciones), el visor 3D con la ROI dentro del volumen y un corte axial, y D-062; después, el logo. Paquete
 `prosta-ai` versión 0.7.1, esquema de base en la revisión `0002` de Alembic (el ciclo 7 no cambió el esquema) y
 `backend/uv.lock` versionado. RU-01 no se realizó con personas.
