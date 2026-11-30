@@ -27,7 +27,11 @@ la 0.7.0 (etiqueta `v0.7-ciclo7`, en el merge de cierre `desarrollo → main`). 
 adelantó la entrega final al 28/11 y los ciclos 6 y 7 se replanificaron con recorte de alcance. La noche del 28/11
 el equipo amplió el ciclo 7 (RD-36): volvieron DICOM, el asistente CU06 y el visor 3D, se preparó una demostración
 en un contenedor y se ejecutó la fase B del Plan de Pruebas v1.0 sobre la versión final. El 29/11, después del
-cierre, se ejecutó la fase C del Plan de Pruebas sobre `v0.7-ciclo7` (RD-40); sus correcciones forman la 0.7.1.
+cierre, se ejecutó la fase C del Plan de Pruebas sobre `v0.7-ciclo7` (RD-40). La 0.7.1 trae sus correcciones y,
+por RD-43, el rediseño de la interfaz igual a las pantallas originales (barra lateral, comparador de la ROI con dos
+visores sincronizados, animaciones), el visor 3D que ubica la ROI dentro del volumen con un corte axial y la
+corrección de D-062. Después de la etiqueta, sin cambiar la versión, entraron el logo con el emblema y ajustes de
+las animaciones.
 
 | Hito / ciclo | Contenido | Estado |
 |---|---|---|
@@ -37,9 +41,9 @@ cierre, se ejecutó la fase C del Plan de Pruebas sobre `v0.7-ciclo7` (RD-40); s
 | Ciclo 2 | Control de calidad, formato NIfTI, división por paciente, preprocesamiento y diseño | Cerrado (30/10, `v0.2-ciclo2`) |
 | Ciclo 3 | Segmentación 3D con el modelo preentrenado, inferencia y evaluación preliminar | Cerrado (10/11, `v0.3-ciclo3`; replanificado desde el 13/11) |
 | Ciclo 4 | Generación de la región de interés (ROI) e imagen con aviso no clínico | Cerrado (12/11, `v0.4-ciclo4`; replanificado desde el 20/11) |
-| Ciclo 5 | Evaluación técnica del modelo: métricas, análisis de errores, ajuste fino y límites | Cerrado (23/11, `v0.5-ciclo5`) |
+| Ciclo 5 | Evaluación técnica del modelo: métricas, análisis de errores, ajuste fino y límites | Cerrado (23/11, `v0.5-ciclo5`; replanificado desde el 25/11) |
 | Ciclo 6 | Aplicación web integrada (Entregables 6 y 7) | Cerrado (27/11, `v0.6-ciclo6`; replanificado desde el 02/12) |
-| Ciclo 7 | Cierre académico (Entregable 8), ampliado con DICOM, CU06, visor 3D, demostración y fase B de pruebas | Cerrado (29/11, `v0.7-ciclo7`; replanificado desde el 09/12) |
+| Ciclo 7 | Cierre académico (Entregable 8), ampliado con DICOM, CU06, visor 3D, demostración y fase B de pruebas; después del cierre, fase C y 0.7.1 | Cerrado (29/11, `v0.7-ciclo7` y `v0.7.1`; replanificado desde el 09/12) |
 
 ## Qué hace la aplicación
 
@@ -49,11 +53,11 @@ cierre, se ejecutó la fase C del Plan de Pruebas sobre `v0.7-ciclo7` (RD-40); s
 | CU01 · Acceso | Alias y contraseña; el primer acceso pide confirmar la contraseña y solo se guardan el alias y su hash. Sin registro de cuentas ni roles |
 | CU02 · Cargar estudio | NIfTI (`.nii`, `.nii.gz`) o una serie DICOM axial en `.zip`, con máscara de referencia NIfTI opcional. Valida formato y tamaño (50 MB por archivo, 150 MB por estudio) y rechaza archivos dañados. El DICOM se convierte a NIfTI sin ningún metadato y del NIfTI se vacían los campos de texto de la cabecera (RF-05) |
 | CU03 · Procesar | Botón «Procesar»; el trabajo corre en segundo plano por las cinco etapas (control de calidad, preparación, segmentación, ROI y evaluación) y la pantalla de estado muestra cada una y los errores |
-| CU04 · Ver la ROI | Visor por cortes con la máscara superpuesta e interruptor «Mostrar ROI», vista 3D de la superficie de la ROI, panel «¿Qué estoy viendo?» con Dice e IoU (si hay referencia) y límites, y **descarga del resultado** en `.zip` (máscara de la ROI, imagen con el aviso y resumen) |
+| CU04 · Ver la ROI | Comparador por cortes con dos visores sincronizados («Original» y «Original + ROI», mismo corte y zoom), interruptor «ROI» y opacidad; vista 3D que ubica la superficie de la ROI dentro del volumen con un corte axial navegable; panel «¿Qué estoy viendo?» con Dice e IoU (si hay referencia) y límites, y **descarga del resultado** en `.zip` (máscara de la ROI, imagen con el aviso y resumen) |
 | CU05 · Mis estudios | Historial con el estado y el Dice de cada estudio; **eliminar** un estudio con sus archivos y resultados |
 | CU06 · Asistente | Orientación sobre el uso de la aplicación en un panel en todas las pantallas y en la pantalla «Asistente». Motor por reglas con base de conocimiento fija; responde con los datos del trabajo abierto, rechaza con un texto fijo toda pregunta de salud y no cambia nada. Proveedor LLM local (Ollama) opcional, apagado por defecto |
 
-El detalle de cada requisito, con su evidencia y su prueba, está en la [trazabilidad T9](docs/gestion/trazabilidad.md):
+El detalle de cada requisito, con su evidencia y su prueba, está en la [trazabilidad T10](docs/gestion/trazabilidad.md):
 los 29 Must y los 3 Could implementados; de los 7 Should, 5 implementados, RA-01 cumplido y RU-01 cumplido con un
 método alterno (RD-42).
 
@@ -106,6 +110,14 @@ Sobre `v0.7-ciclo7` (RD-40), en el mismo equipo. Resumen en
 
 Defectos nuevos: D-055 a D-061, todos de severidad baja. Seis se corrigieron en la 0.7.1 y D-057 se aceptó como
 riesgo residual (RD-41).
+
+### Después de la fase C (29/11, RD-43)
+
+Sobre `desarrollo` en `73e5b9c`, con el rediseño, el visor 3D en el volumen (la malla de la API devuelve también
+`"volumen": {"forma", "afin"}`, contrato 4.14) y D-062 (la consulta de salud registraba un error de consola en
+WebKit; severidad baja, corregido en la 0.7.1): `npm run build` limpio, 407 pruebas del backend (394 pasan y 13 se
+omiten sin PostgreSQL ni el modelo real) y recorrido de 16 pasos con el modelo real a 1366×768:
+16 de 16 pasos en Chromium 159, Firefox 159 y WebKit 27.2, sin errores de consola (WebKit ya sin el de D-062); Edge no se repitió porque el ejecutable usado en la fase C ya no estaba en el equipo. Pruebas: 407 de 407 (366 del backend con PostgreSQL 18 y el modelo real, y 41 de `tests/`). El LOGD queda con 62 defectos.
 
 ## Demostración
 
@@ -178,8 +190,8 @@ usabilidad con 5 estudiantes ajenos y el SUS quedan como mejora posterior (RD-42
 backend/               API FastAPI (prosta_ai/api), persistencia (models, repositories, migrations), almacenamiento,
                        procesamiento en segundo plano (processing), pipeline de segmentación, ROI, DICOM y malla 3D
                        (pipeline) y asistente de orientación (assistant)
-frontend/              Interfaz en React con Vite: inicio, acceso, carga, estado, ROI con visor 2D y 3D y panel,
-                       historial y asistente
+frontend/              Interfaz en React con Vite, con la barra lateral de las pantallas originales: inicio, acceso,
+                       carga, procesamiento, ROI con comparador 2D, visor 3D en el volumen y panel, historial y asistente
 entrenamiento/         División por paciente, evaluación (evaluar.py) y ajuste fino (entrenar.py, cuaderno de Colab)
 scripts/               Descarga, inventario, anonimización, control de calidad, conversión, fuga, ROI, rendimiento,
                        PostgreSQL local y arranque de la demostración (arrancar_demo.sh)
@@ -224,16 +236,17 @@ postmortem en [`docs/gestion/tsp/`](docs/gestion/tsp/).
 | 4 | [ciclo4_lanzamiento.md](docs/gestion/tsp/ciclo4_lanzamiento.md) | [ciclo4_postmortem.md](docs/gestion/tsp/ciclo4_postmortem.md) |
 | 5 | [ciclo5_lanzamiento.md](docs/gestion/tsp/ciclo5_lanzamiento.md) | [ciclo5_postmortem.md](docs/gestion/tsp/ciclo5_postmortem.md) |
 | 6 | [ciclo6_lanzamiento.md](docs/gestion/tsp/ciclo6_lanzamiento.md) (replanificación del 24/11) | [ciclo6_postmortem.md](docs/gestion/tsp/ciclo6_postmortem.md): 88 h reales frente a 81 h plan (+9 %), valor ganado 100 %, 21 defectos |
-| 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11; ampliación del 28/11, RD-36: 56 h) | [ciclo7_postmortem.md](docs/gestion/tsp/ciclo7_postmortem.md) (cierre documental del 28/11) |
+| 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11; ampliación del 28/11, RD-36; fase C, RD-40: 64 h de plan) | [ciclo7_postmortem.md](docs/gestion/tsp/ciclo7_postmortem.md): 76,75 h reales con la tarea 1827 (L19), valor ganado 82,8 % (53 de 64 h); cerrado el 29/11 con `v0.7-ciclo7`, y `v0.7.1` el mismo día |
 
-- Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md).
-- [Trazabilidad T9](docs/gestion/trazabilidad.md), con la fase C: los 39 requisitos de la SRS con su evidencia y
+- Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) (versión L19) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md) (D7.4, 62 defectos).
+  Valor ganado del proyecto: 97,6 % (440 de 451 h de plan); real 511,75 h en total, con la 1820 y las tareas sin plan.
+- [Trazabilidad T10](docs/gestion/trazabilidad.md), con la fase C y lo integrado después (RD-43): los 39 requisitos de la SRS con su evidencia y
   cada caso de las fases B y C con su requisito y su informe; 37 implementados, RA-01 cumplido y RU-01 cumplido con
   método alterno (RD-42).
 - Replanificación de los ciclos 6 y 7: [análisis de impacto](docs/gestion/replanificacion/impacto_ciclo6.md) e
   [informe al Propietario del Proyecto](docs/gestion/replanificacion/informe_docente_ciclo6.md).
 - Cierre: [riesgos residuales](docs/gestion/cierre/riesgos_residuales.md) y
-  [registro de decisiones](docs/gestion/cierre/registro_decisiones.md) (la ampliación es RD-36; la fase C, RD-40 a RD-42). El acta de aceptación, el Informe de Fin de
+  [registro de decisiones](docs/gestion/cierre/registro_decisiones.md) (43 decisiones; la ampliación es RD-36; la fase C, RD-40 a RD-42; lo integrado en la 0.7.1 después de la fase C, RD-43). El acta de aceptación, el Informe de Fin de
   Proyecto y las lecciones aprendidas son entregables del curso que se preparan fuera del repositorio.
 - Contrato de la API: [`docs/ejecucion/contrato_api.md`](docs/ejecucion/contrato_api.md).
 

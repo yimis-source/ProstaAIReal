@@ -23,7 +23,7 @@ Resultados de la fase B del Plan de Pruebas v1.0, ejecutada el 29/11/2026 sobre 
 * **Usabilidad (RU-01):** preparada con guion de 5 tareas, cuestionario SUS y plantilla de resultados. Las sesiones con personas reales están pendientes, a cargo del equipo.
 * **Aceptación:** la revisión de la versión final con el Propietario del Proyecto (tarea 1820) está pendiente.
 * **Defectos:** H1 (versión 0.6.0), H2 (menú con sesión), D-01 a D-03 y D-REN-01 quedaron cerrados en la versión final; D-EST-01, D-EST-02 y D-SEG-01 a D-SEG-06 quedan como riesgos residuales o aceptados.
-* **Trazabilidad:** cada caso está enlazado a su requisito en la [matriz T8](../1.4-monitoreo-y-control/trazabilidad-t6.md); el modelo y RR-01 se resumen en [Evaluación del modelo y rendimiento](evaluacion-y-rendimiento.md).
+* **Trazabilidad:** cada caso está enlazado a su requisito en la [matriz de trazabilidad](../1.4-monitoreo-y-control/trazabilidad-t6.md) (desde T8; hoy T10); el modelo y RR-01 se resumen en [Evaluación del modelo y rendimiento](evaluacion-y-rendimiento.md).
 * **Después de la fase B:** la fase C del mismo 29/11 resolvió Edge, WebKit, PostgreSQL 16 y RU-01, y dejó pendiente solo la firma de la aceptación. Ver [Pruebas de la fase C](pruebas-fase-c.md).
 
 ## Documento original

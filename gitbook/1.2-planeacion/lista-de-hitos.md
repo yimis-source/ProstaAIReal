@@ -29,7 +29,7 @@ Todos los hitos son obligatorios. H001 a H009 coinciden con las fechas del [Acta
 
 Cada ciclo se cierra con una etiqueta de versión del repositorio (v0.1 a v0.6 y versión final).
 
-**Replanificación:** el 24/11/2026, por el adelanto de la entrega final al 28/11, H008 pasó del 02/12 al 27/11 y H009 del 09/12 al 28/11; el 27/11 el equipo adelantó H009 al 27/11. Ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md).
+**Replanificación:** el 24/11/2026, por el adelanto de la entrega final al 28/11, H008 pasó del 02/12 al 27/11 y H009 del 09/12 al 28/11; el 27/11 el equipo adelantó H009 al 27/11. Con la ampliación de la noche del 28/11 (RD-36), H009 cerró el 29/11 con `v0.7-ciclo7`, y la versión final es la 0.7.1 (`v0.7.1`, RD-40 y RD-43); la aceptación del docente está pendiente. Ver [Replanificación de los ciclos 6 y 7](../1.4-monitoreo-y-control/replanificacion-ciclos-6-y-7.md).
 
 ## Documento original
 

@@ -7,7 +7,7 @@ Estado de cada riesgo al cierre y lo que queda como riesgo residual en la versi�
 | Campo | Detalle |
 |---|---|
 | Paquete EDT | 1.5 (cierre: documentación completa) |
-| Fecha y versión | Versión 1.4 del 29/11/2026, después de la fase C del Plan de Pruebas (RD-40); la 1.3 era del cierre del ciclo 7 ampliado, la 1.1 del 27/11 y la 1.0 del 26/11; tareas 1801 y 1819 del ciclo 7 |
+| Fecha y versión | Versión 1.5 del 29/11/2026, con lo integrado en la 0.7.1 después de la fase C (RD-43); la 1.4 era de la fase C del Plan de Pruebas (RD-40), la 1.3 era del cierre del ciclo 7 ampliado, la 1.1 del 27/11 y la 1.0 del 26/11; tareas 1801 y 1819 del ciclo 7 |
 | Autor | Juan David Riascos Erazo (Analista, Monitoreo y control; Gerente de calidad y proceso) |
 | Formato | Markdown en el repositorio |
 
