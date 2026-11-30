@@ -172,7 +172,7 @@ también three.js, que usa el visor 3D. Detalle de rutas y pantallas en `fronten
 
 Para mostrar la aplicación sin PostgreSQL ni Vite, `scripts/arrancar_demo.sh` aplica las migraciones en SQLite y
 arranca uvicorn en `0.0.0.0`; la API sirve además la interfaz compilada en `/`. Lo usa el `Dockerfile` de la raíz
-(Hugging Face Spaces, guía en `docs/despliegue/demo_huggingface.md`) y sirve también sin contenedor:
+(publicado en Azure Container Apps; guía de Hugging Face Spaces en `docs/despliegue/demo_huggingface.md`) y sirve también sin contenedor:
 
 ```bash
 (cd frontend && npm ci && npm run build)                 # interfaz en frontend/dist
@@ -195,7 +195,7 @@ scripts/arrancar_demo.sh                                 # http://localhost:7860
 | `PYTHON` | `python` | Intérprete con el entorno del backend |
 
 El asistente queda en `reglas` (no llama a ningún servicio). En el contenedor los datos viven en el disco del
-Space y se pierden al reiniciarlo: es solo una demostración, con casos públicos de prueba.
+contenedor y se pierden al reiniciarlo: es solo una demostración, con casos públicos de prueba.
 
 ## Pruebas
 

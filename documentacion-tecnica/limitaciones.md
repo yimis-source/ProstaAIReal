@@ -39,7 +39,7 @@
 - **Asistente acotado.** El motor por reglas responde solo los temas de su base de conocimiento
   (`backend/prosta_ai/assistant/conocimiento.py`) y, si no reconoce la pregunta, lo dice. El proveedor Ollama es
   opcional, necesita un servidor local y no se usa en la demostración.
-- **Demostración con disco efímero.** En el Space de Hugging Face la base SQLite, las cuentas, los estudios y los
+- **Demostración con disco efímero.** En la demostración publicada (Azure Container Apps) la base SQLite, las cuentas, los estudios y los
   resultados se pierden con cada reinicio o suspensión; la CPU gratuita es lenta y no hay copias de seguridad ni
   monitoreo (`docs/despliegue/demo_huggingface.md`). Solo para casos públicos de prueba.
 - **Pruebas de la interfaz** solo manuales; no hay pruebas automatizadas del frontend.

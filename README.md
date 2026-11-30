@@ -124,8 +124,8 @@ omiten sin PostgreSQL ni el modelo real) y recorrido de 16 pasos con el modelo r
 La aplicación se puede levantar en un solo contenedor (`Dockerfile` en la raíz): la API sirve la interfaz
 compilada, usa SQLite y el asistente por reglas, y no arranca sin una `PROSTA_SECRET_KEY` propia. La guía
 [`docs/despliegue/demo_huggingface.md`](docs/despliegue/demo_huggingface.md) explica cómo publicarla en un Space de
-Hugging Face (SDK Docker, CPU gratuita) y cómo probarla en local sin Docker. Se recomienda un Space **privado**
-mientras el equipo lo revisa. Es una demostración académica: los datos se pierden al reiniciar y solo deben usarse
+Hugging Face y cómo probarla en local sin Docker. La demostración quedó publicada en Azure Container Apps
+(Azure for Students), en <https://prosta-ai.kindsmoke-07c196e5.canadacentral.azurecontainerapps.io>, porque Hugging Face ya pide la suscripción PRO para los Spaces con Docker. Es una demostración académica: los datos se pierden al reiniciar y solo deben usarse
 casos públicos de prueba.
 
 ## Instalar y arrancar
@@ -175,7 +175,6 @@ Lo que queda a cargo del equipo después de la fase C:
 
 - **Aceptación:** la firma del Propietario del Proyecto en `reports/pruebas/aceptacion_2026-11-29.md`. La parte del equipo
   en la tarea 1820 está terminada (acta preparada y 9 casos ensayados) y el desarrollo está al 100 % (LOGT L20).
-- **Demostración:** crear el Space con la guía de `docs/despliegue/`.
 
 Windows 11 con WSL2 (CP-COM-03) no se ejecutó, por no tener un equipo con Windows 11 (RD-41). Las sesiones de
 usabilidad con 5 estudiantes ajenos y el SUS quedan como mejora posterior (RD-42).
