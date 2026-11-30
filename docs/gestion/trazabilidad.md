@@ -219,7 +219,7 @@ La fase C resolvió lo que T8 dejaba a cargo del equipo: Edge (CP-COM-02), WebKi
 | Aceptación de la versión final con el Propietario del Proyecto | Todos (criterios del Acta 3.2) | Ensayada por el equipo (CP-ACE-01 a 09, 9 de 9, dato del equipo); **falta la firma del Propietario**. Es lo único pendiente de las pruebas (riesgo 12) | `reports/pruebas/aceptacion_2026-11-29.md` | Yimis y Fernando (1820) |
 | Windows 11 con WSL2 | RA-01 | No ejecutado, sin un equipo con Windows 11; no ejecución justificada (RD-41) | RD-41 | — |
 | Sesiones de usabilidad con 5 estudiantes ajenos y el SUS | RU-01 (ya cumplido con método alterno); comprensión del panel de RF-17 | Mejora posterior, no pendiente del proyecto (RD-42) | `reports/usabilidad/guion_usabilidad.md` y `cuestionario_SUS.md` | — |
-| Space de la demostración en Hugging Face | — (no es requisito de la SRS) | Guía lista; el Space no está creado. Se recomienda privado mientras el equipo lo revisa | `docs/despliegue/demo_huggingface.md` (`d26be61`) | Equipo |
+| Space de la demostración en Hugging Face | — (no es requisito de la SRS) | Publicada en Azure Container Apps (https://prosta-ai.kindsmoke-07c196e5.canadacentral.azurecontainerapps.io); el Space de Hugging Face no se creó porque ya pide PRO para Docker | `docs/despliegue/demo_huggingface.md` (`d26be61`) | Equipo |
 | Producción con alta disponibilidad, soporte y mantenimiento | Acta 3.1.2 (Won't) | Fuera de alcance; solo hay una demostración académica | `documentacion-tecnica/limitaciones.md` | — |
 
 ## Cambios frente a T9

@@ -4,7 +4,7 @@ Documentación del proyecto Prosta-AI (uso académico y experimental, no diagnó
 
 | Carpeta | Contenido |
 |---|---|
-| `docsf/` | Documentos originales entregados (Acta, planes, requisitos, diseño, arquitectura y artefactos TSP), organizados por grupo de procesos: 1.1 Inicio, 1.2 Planeación, 1.3 Ejecución y 1.4 Monitoreo y control. |
+| `docsf/` | Documentos originales entregados (Acta, planes, requisitos, diseño, arquitectura y artefactos TSP), organizados por grupo de procesos: 1.1 Inicio, 1.2 Planeación, 1.3 Ejecución, 1.4 Monitoreo y control y 1.5 Cierre. |
 | `ejecucion/` | Resúmenes en Markdown de los requisitos y del diseño, con las copias de los documentos fuente en `fuentes/`. |
 | `gestion/` | Metodología TSP, trazabilidad y registros de cada ciclo (lanzamientos, postmortems, tiempos y defectos). |
 | `datos/` | Criterios, elección y fichas de licencia de los conjuntos de datos, y revisiones de los datos. |
