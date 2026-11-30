@@ -9,6 +9,9 @@ Esta guía publica Prosta-AI como **demostración académica** en un Space de Hu
 gratuita). No es un despliegue de producción: el plan de alcance deja fuera la producción con alta
 disponibilidad, el soporte y el mantenimiento (Won't, Acta 3.1.2; `docs/ejecucion/01_requisitos.md`).
 
+> **Estado (30/11/2026):** el Space no se creó, porque Hugging Face ya pide la suscripción PRO para los Spaces con
+> Docker. La demostración se publicó con el mismo `Dockerfile` en Azure Container Apps: <https://prosta-ai.kindsmoke-07c196e5.canadacentral.azurecontainerapps.io>.
+
 ## Qué hay en el contenedor
 
 Un solo contenedor (`Dockerfile` en la raíz):
