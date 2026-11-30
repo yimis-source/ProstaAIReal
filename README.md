@@ -173,8 +173,8 @@ Prostate158 y PROMISE12 se descargan a mano (ver `docs/datos/procedimiento_desca
 
 Lo que queda a cargo del equipo después de la fase C:
 
-- **Aceptación:** la firma del Propietario del Proyecto en `reports/pruebas/aceptacion_2026-11-29.md` (tarea 1820).
-  El equipo ya ensayó los 9 casos.
+- **Aceptación:** la firma del Propietario del Proyecto en `reports/pruebas/aceptacion_2026-11-29.md`. La parte del equipo
+  en la tarea 1820 está terminada (acta preparada y 9 casos ensayados) y el desarrollo está al 100 % (LOGT L20).
 - **Demostración:** crear el Space con la guía de `docs/despliegue/`.
 
 Windows 11 con WSL2 (CP-COM-03) no se ejecutó, por no tener un equipo con Windows 11 (RD-41). Las sesiones de
@@ -236,10 +236,10 @@ postmortem en [`docs/gestion/tsp/`](docs/gestion/tsp/).
 | 4 | [ciclo4_lanzamiento.md](docs/gestion/tsp/ciclo4_lanzamiento.md) | [ciclo4_postmortem.md](docs/gestion/tsp/ciclo4_postmortem.md) |
 | 5 | [ciclo5_lanzamiento.md](docs/gestion/tsp/ciclo5_lanzamiento.md) | [ciclo5_postmortem.md](docs/gestion/tsp/ciclo5_postmortem.md) |
 | 6 | [ciclo6_lanzamiento.md](docs/gestion/tsp/ciclo6_lanzamiento.md) (replanificación del 24/11) | [ciclo6_postmortem.md](docs/gestion/tsp/ciclo6_postmortem.md): 88 h reales frente a 81 h plan (+9 %), valor ganado 100 %, 21 defectos |
-| 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11; ampliación del 28/11, RD-36; fase C, RD-40: 64 h de plan) | [ciclo7_postmortem.md](docs/gestion/tsp/ciclo7_postmortem.md): 76,75 h reales con la tarea 1827 (L19), valor ganado 82,8 % (53 de 64 h); cerrado el 29/11 con `v0.7-ciclo7`, y `v0.7.1` el mismo día |
+| 7 | [ciclo7_lanzamiento.md](docs/gestion/tsp/ciclo7_lanzamiento.md) (replanificación del 27/11; ampliación del 28/11, RD-36; fase C, RD-40: 64 h de plan) | [ciclo7_postmortem.md](docs/gestion/tsp/ciclo7_postmortem.md): 76,75 h reales con la tarea 1827 (L19), valor ganado 100 % (64 de 64 h, L20); cerrado el 29/11 con `v0.7-ciclo7`, y `v0.7.1` el mismo día |
 
-- Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) (versión L19) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md) (D7.4, 62 defectos).
-  Valor ganado del proyecto: 97,6 % (440 de 451 h de plan); real 511,75 h en total, con la 1820 y las tareas sin plan.
+- Registros: [LOGT, tiempos](docs/gestion/tsp/LOGT_registro_tiempos.md) (versión L20) y [LOGD, defectos](docs/gestion/tsp/LOGD_registro_defectos.md) (D7.4, 62 defectos).
+  Valor ganado del proyecto: **100 %** (451 de 451 h de plan, L20; en L19, 97,6 %): el desarrollo está terminado y los entregables de cierre (1803 a 1805) entregados; real 511,75 h en total, con la 1820 y las tareas sin plan.
 - [Trazabilidad T10](docs/gestion/trazabilidad.md), con la fase C y lo integrado después (RD-43): los 39 requisitos de la SRS con su evidencia y
   cada caso de las fases B y C con su requisito y su informe; 37 implementados, RA-01 cumplido y RU-01 cumplido con
   método alterno (RD-42).

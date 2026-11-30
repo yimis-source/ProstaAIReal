@@ -401,6 +401,21 @@ Por persona: Sergio 5 h, Yimis 1,25 h, Fernando 1,25 h, Juan 0,75 h y Yeison 0,7
 
 **Qué aprendimos.** Lo que se integra después de una etiqueta de cierre, aunque no cambie el flujo, necesita su decisión, su tarea en el LOGT y la misma verificación que la versión etiquetada. La 1827 son 9 h sin plan, el 12 % del real del ciclo 7 (9 de 76,75 h), y Sergio puso 5 de ellas.
 
+## 15. Adenda: cierre del valor ganado (LOGT L20)
+
+**Fecha de la adenda:** 29/11/2026 · **Autor:** Yimis Buenaventura (Director del proyecto, Líder TSP). Horas del LOGT L20.
+
+Yimis registra la entrega de los entregables de cierre que se hacen fuera del repositorio, como preveía la sección 12.8: la 1803 (acta de aceptación), la 1804 (Informe de Fin de Proyecto) y la 1805 (lecciones aprendidas). La 1820 queda terminada en la parte del equipo: el acta está preparada y los 9 casos de aceptación están ensayados. La firma del Propietario es su decisión de aceptación y no es trabajo del equipo.
+
+| Indicador | Antes (L19) | Al cierre (L20) |
+|---|---|---|
+| Valor ganado del ciclo 7 | 53 h plan de 64 (82,8 %) | 64 h plan de 64 (100 %) |
+| Valor ganado del proyecto | 440 h plan de 451 (97,6 %) | 451 h plan de 451 (100 %) |
+| Horas reales del ciclo 7 | 76,75 h | 76,75 h (sin cambio; las horas de la 1803 a la 1805 no se registran en el repositorio) |
+| Desviación en tareas terminadas con plan | ciclo 7 +7 %, proyecto +12 % | sin cambio (la 1820 tiene 0 %) |
+
+Con esto el desarrollo del proyecto queda al 100 % y listo para la entrega. Solo queda la firma del Propietario en el acta de aceptación.
+
 *Uso académico y experimental. Los resultados de Prosta-AI no son un diagnóstico, no sustituyen la valoración de un profesional de la salud y la aplicación no es un dispositivo médico.*
 
 *Las horas plan son las del lanzamiento con la replanificación del 27/11 (`ciclo7_lanzamiento.md`); las reales, las del LOGT (`LOGT_registro_tiempos.md`, versión L15, en las secciones 1 a 11; L18 en las secciones 12 y 13 y L19 en la 14). Los defectos, los del LOGD versión D6.4. La revisión de calidad, los riesgos residuales v1.1, el registro de decisiones v1.1 y la trazabilidad T7 se leyeron en las ramas de Juan y de Yimis.*
