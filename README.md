@@ -4,6 +4,9 @@ Aplicación web académica y experimental para la segmentación 3D de la prósta
 (MRI) y la visualización de la región de interés (ROI). Proyecto del curso Gestión de Proyectos de TI,
 Ingeniería de Sistemas, Universidad Santiago de Cali, periodo 2026-2.
 
+**Demostración en línea:** <https://prosta-ai.kindsmoke-07c196e5.canadacentral.azurecontainerapps.io>
+(versión 0.7.1 en Azure Container Apps; la primera visita puede tardar de 30 a 60 s mientras arranca).
+
 > **Uso académico y experimental. Los resultados no son un diagnóstico, no sustituyen la evaluación de un
 > profesional de la salud y la aplicación no es un dispositivo médico.**
 
